@@ -75,7 +75,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 const LV=[['socle','Socle','Phase socle'],['appro','Approfondissement','2ᵉ à 4ᵉ année'],['conso','Consolidation','Docteur junior']];
 const MODS=[
  {n:'Ventilation et voies aériennes',sims:[['Ventilation','ventilation/'],['Fibroscopie','fibroscopie/']],
-  lv:{socle:{id:'ventilation-socle',url:'ventilation-socle/',d:"Mécanique respiratoire, premiers réglages, oxygénation et CO₂, alarmes, SDRA."},appro:{d:"Patient obstructif et auto-PEP, modes assistés, asynchronies, sevrage."},conso:{d:"SDRA sévère, décubitus ventral, ECMO veino-veineuse, situations piégeuses."}}},
+  lv:{socle:{id:'ventilation-socle',url:'ventilation-socle/',d:"Mécanique respiratoire, premiers réglages, oxygénation et CO₂, alarmes, SDRA."},appro:{id:'ventilation-appro',url:'ventilation-appro/',d:"Patient obstructif et auto-PEP, pression contrôlée, aide inspiratoire, asynchronies, sevrage et extubation."},conso:{d:"SDRA sévère, décubitus ventral, ECMO veino-veineuse, situations piégeuses."}}},
  {n:'Hémodynamique et circulation',sims:[['Choc cardiogénique','choc-cardiogenique/'],['ECMO','ecmo/']],
   lv:{socle:{d:"Reconnaître un état de choc, remplissage, noradrénaline, lactate."},appro:{d:"Choc cardiogénique, échographie, dobutamine, assistances."},conso:{d:"ECMO VA, décharge du VG, sevrage d'assistance."}}},
  {n:'Rein et métabolisme',sims:[['Épuration extrarénale','epuration-extrarenale/']],

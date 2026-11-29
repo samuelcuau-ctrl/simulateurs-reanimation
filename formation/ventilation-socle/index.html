@@ -74,11 +74,13 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}th,td{bord
 .vvals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
 .vvals div{background:var(--panel);border-radius:8px;padding:6px 8px;font:600 26px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .vvals small{display:block;font:500 12.5px Barlow,sans-serif;color:var(--mut);margin-bottom:3px}.vvals em{font:400 11.5px Barlow,sans-serif;color:var(--mut);margin-left:3px;font-style:normal}
-.vvals .p{color:var(--p)}.vvals .v{color:var(--v)}.vvals .q{color:var(--q)}.vvals .s{color:var(--ok)}
+.vvals .p{color:var(--p)}.vvals .v{color:var(--v)}.vvals .r{color:#ff8a80}
+.modes{display:grid;grid-template-columns:1fr;gap:4px;margin-bottom:8px}.modes button{min-height:36px;font-size:14px}.modes button.on{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}.mname{font-weight:600;color:var(--q);margin:0 0 8px}
+.sbtbox{margin-top:10px}.sbtbox:empty{display:none}.sbtclock{font-size:16px;margin:6px 0}.dec{display:flex;flex-wrap:wrap;gap:8px}.vvals .q{color:var(--q)}.vvals .s{color:var(--ok)}
 .vbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.vbtns button{font-size:14px;padding:6px 12px}
 .gas{margin-top:8px;font-size:15px;color:#d6e2e5}.gas:empty{display:none}
 .sethead{font-weight:600;margin-bottom:8px}
-.stp{display:grid;grid-template-columns:52px 44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-bottom:6px}
+.stp{display:grid;grid-template-columns:66px 44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-bottom:6px}
 .stp .sl{font:600 18px "Barlow Condensed",sans-serif;color:var(--p)}.stp output{text-align:center;font:600 21px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .stp button{padding:0;font-size:20px;min-height:40px}
 .derived{font-size:13.5px;margin-top:8px}.pend{font-size:13.5px;color:var(--q);min-height:1em;margin-top:6px}.warn{color:#ffb35c}
@@ -578,8 +580,12 @@ function chapter(i,step){
   if(step==='cours'){B.innerHTML=`<article class="cours">${c.html}</article><button class="primary" id="bRead">J'ai lu : passer à l'exercice</button>`;
     document.getElementById('bRead').onclick=()=>{p.read=true;save();go(c.id+'/ex');};}
   else if(step==='ex'){B.innerHTML=`<div id="vent"></div><p class="mut small">Pour aller plus loin en dehors du parcours : <a href="../../ventilation/">ouvrir le simulateur de ventilation complet</a>.</p><div id="next"></div>`;
-    mountVent(document.getElementById('vent'),EX[c.id](false),{onDone(){p.sim=true;save();sidebar(c.id);
-      document.getElementById('next').innerHTML=`<a class="primary btn" href="#${c.id}/quiz">Passer au quiz</a>`;}});}
+    const ex0=EX[c.id](false),list=Array.isArray(ex0)?ex0:[ex0];let n=0;
+    const mountNext=()=>{const box=document.getElementById('vent');box.innerHTML='';if(list.length>1)box.insertAdjacentHTML('beforebegin','');
+      const hold=document.createElement('div');box.appendChild(hold);if(list.length>1)hold.insertAdjacentHTML('beforebegin',`<p class="kick">Cas ${n+1} sur ${list.length}</p>`);
+      mountVent(hold,list[n],{onDone(){n++;if(n<list.length){document.getElementById('next').innerHTML='<button class="primary" id="bCase">Cas suivant</button>';document.getElementById('bCase').onclick=()=>{document.getElementById('next').innerHTML='';mountNext();window.scrollTo(0,0);};return;}
+        p.sim=true;save();sidebar(c.id);document.getElementById('next').innerHTML=`<a class="primary btn" href="#${c.id}/quiz">Passer au quiz</a>`;}});};
+    mountNext();}
   else quiz(i,B);
 }
 
