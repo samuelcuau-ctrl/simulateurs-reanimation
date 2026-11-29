@@ -81,7 +81,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}th,td{bord
 .stp{display:grid;grid-template-columns:52px 44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-bottom:6px}
 .stp .sl{font:600 18px "Barlow Condensed",sans-serif;color:var(--p)}.stp output{text-align:center;font:600 21px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
 .stp button{padding:0;font-size:20px;min-height:40px}
-.derived{font-size:13.5px;margin-top:8px}.pend{font-size:13.5px;color:var(--q);min-height:1em;margin-top:6px}
+.derived{font-size:13.5px;margin-top:8px}.pend{font-size:13.5px;color:var(--q);min-height:1em;margin-top:6px}.warn{color:#ffb35c}
 .shape{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;align-items:center;margin-top:4px}.shape .sl{font:600 18px "Barlow Condensed",sans-serif;color:var(--p)}.shape button{padding:4px 6px;min-height:40px;font-size:14px}.shape button.on{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}
 .inp{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}.inp input,#nm{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:110px;margin-left:6px}#nm{width:260px}
 .diag{margin-top:12px}.dqt{font-weight:600;margin:12px 0 4px}
@@ -116,7 +116,11 @@ const MOD={id:'ventilation-socle',title:'Ventilation mécanique',level:'Socle',
   "Formalised guidelines: management of acute respiratory distress syndrome. Papazian L et al. (SRLF). Ann Intensive Care 2019;9:69.",
   "ARDS Network. Ventilation with lower tidal volumes. N Engl J Med 2000;342:1301-1308.",
   "Guérin C et al. Prone positioning in severe ARDS (PROSEVA). N Engl J Med 2013;368:2159-2168.",
-  "Amato MBP et al. Driving pressure and survival in ARDS. N Engl J Med 2015;372:747-755."
+  "Amato MBP et al. Driving pressure and survival in ARDS. N Engl J Med 2015;372:747-755.",
+  "Papazian L et al. Neuromuscular blockers in early ARDS (ACURASYS). N Engl J Med 2010;363:1107-1116.",
+  "NHLBI PETAL Network (Moss M et al.). Early neuromuscular blockade in ARDS (ROSE). N Engl J Med 2019;380:1997-2008.",
+  "Alhazzani W et al. Neuromuscular blockade in patients with ARDS: a rapid practice guideline. Intensive Care Med 2020;46:1977-1986.",
+  "Qadir N et al. An update on management of adult patients with ARDS: an official ATS clinical practice guideline. Am J Respir Crit Care Med 2024;209:24-36."
  ]};
 
 const CH=[
@@ -161,7 +165,7 @@ const CH=[
 <h4>5. FiO₂</h4>
 <p>Souvent 100 % juste après l'intubation, puis <b>réduite rapidement</b> pour viser une SpO₂ d'environ 92 à 96 %. L'hyperoxie n'apporte pas de bénéfice et a ses propres effets délétères.</p>
 <h4>6. Temps inspiratoire</h4>
-<h4 style="margin-top:10px">6 bis. Débit inspiratoire et forme du débit</h4><p>En VC, on règle souvent le <b>débit inspiratoire de pointe</b>, habituellement <b>40 à 60 L/min</b>. Avec le Vt, il fixe le temps inspiratoire (Ti = Vt / débit en débit carré) et donc le rapport I:E, habituellement autour de 1:2.</p><ul><li><b>Augmenter le débit</b> raccourcit le Ti et allonge l'expiration (utile chez l'obstructif), mais fait monter la Ppic (part résistive).</li><li><b>Un débit trop bas</b> allonge le Ti, raccourcit l'expiration et peut créer une « faim de débit » chez un patient qui respire.</li><li><b>Débit carré</b> : constant pendant l'insufflation ; c'est lui qui permet de calculer la résistance. <b>Débit décélérant</b> : maximal au début puis décroissant ; à débit de pointe égal, il allonge le Ti et abaisse la Ppic. La Pplat ne dépend pas de la forme du débit.</li></ul>
+<h4 style="margin-top:10px">6 bis. Débit inspiratoire et temps inspiratoire</h4><p>En VC, on règle un <b>débit inspiratoire constant (débit carré)</b>, habituellement <b>40 à 60 L/min</b>, et un <b>temps inspiratoire (Ti)</b>, habituellement <b>0,8 à 1,2 s</b>.</p><ul><li>Le débit fixe la durée de l'insufflation : <b>Vt / débit</b> (500 mL à 60 L/min, soit 1 L/s : 0,5 s).</li><li>Si le Ti réglé est plus long, le respirateur maintient l'insufflation fermée : un <b>plateau télé-inspiratoire</b> apparaît, sans changer le Vt.</li><li>Si le débit est trop bas pour délivrer le Vt dans le Ti, l'insufflation déborde : augmenter le débit ou le Ti.</li><li><b>Augmenter le débit</b> fait monter la Ppic (part résistive), pas la Pplat.</li><li><b>Allonger le Ti</b> raccourcit l'expiration (rapport I:E habituel autour de 1:2) : attention à l'auto-PEP, surtout chez l'obstructif, qui a besoin d'un Ti court et d'une expiration longue.</li></ul>
 <h4>7. Contrôler</h4>
 <ul><li>Pause télé-inspiratoire : Pplat ≤ 30 cmH₂O, pression motrice ≤ 15 cmH₂O.</li><li>Pause télé-expiratoire : pas d'auto-PEP significative.</li><li>Gaz du sang 20 à 30 minutes après les réglages.</li><li>Limites d'alarme adaptées (pression haute, volume expiré, ventilation minute, FR).</li></ul>`},
 {id:'c3',t:'Oxygénation et CO₂',
@@ -216,10 +220,17 @@ const CH=[
 <h4>Si l'hypoxémie persiste</h4>
 <ul>
 <li><b>Décubitus ventral</b> si P/F &lt; 150 après optimisation : séances d'au moins 16 heures (essai PROSEVA)</li>
-<li>Curares : pas en routine ; discutés en cas de SDRA sévère précoce avec asynchronies</li>
+<li>Curares : pas de façon systématique ; voir l'encadré ci-dessous</li>
 <li>Pas de manœuvres de recrutement prolongées à haute pression</li>
 <li>ECMO veino-veineuse : SDRA sévère réfractaire, discutée avec un centre expert</li>
-</ul>`}
+</ul>
+<h4>Curares : pourquoi plus de façon systématique ?</h4>
+<ul>
+<li><b>ACURASYS (2010)</b> : 340 patients avec P/F &lt; 150, sédation profonde dans les deux groupes. 48 heures de cisatracurium précoce ont réduit la mortalité. Les recommandations françaises de 2019 proposaient donc d'<b>envisager</b> un curare si P/F &lt; 150 : perfusion continue débutée dans les 48 premières heures, pas plus de 48 heures, réévaluée au moins chaque jour (recommandation faible, GRADE 2+). Elles ont été rédigées avant les résultats de ROSE.</li>
+<li><b>ROSE (2019)</b> : 1 006 patients avec P/F &lt; 150 et PEP élevée. Le groupe témoin n'avait plus de sédation profonde mais une <b>sédation légère</b>, avec des bolus de curare si besoin. La mortalité à 90 jours était identique (42,5 % contre 42,8 %) ; l'essai a été arrêté pour futilité.</li>
+<li>Conclusion des méta-analyses et recommandations suivantes (ESICM 2020 et 2023, ATS 2023) : <b>pas de perfusion continue systématique</b> ; les données restent de faible niveau, et une réduction du barotraumatisme est possible. L'ATS suggère encore les curares dans le SDRA sévère précoce (recommandation conditionnelle).</li>
+</ul>
+<div class="key"><b>En pratique</b> : un curare se discute, sur une durée courte (le plus souvent 48 heures au plus) et réévaluée chaque jour, quand la ventilation protectrice ne peut pas être tenue malgré une sédation profonde et des réglages adaptés : asynchronies ou efforts inspiratoires violents, Pplat ou pression motrice trop hautes, décubitus ventral, hypoxémie sévère. Toujours sous sédation profonde, avec surveillance de la curarisation.</div>`}
 ];
 
 // Questions : o = [texte, juste], e = explication
@@ -246,13 +257,13 @@ const QB=[
 {c:'c2',q:"Vt 450 mL et FR 18 /min. Quelle est la ventilation minute ?",o:[["8,1 L/min",1],["4,5 L/min",0],["18 L/min",0],["6,3 L/min",0]],e:"Ventilation minute = Vt × FR = 0,45 × 18 = 8,1 L/min."},
 {c:'c2',q:"Quand contrôler le premier gaz du sang après les réglages ?",o:[["Environ 20 à 30 minutes après",1],["Dans les deux minutes qui suivent",0],["Seulement le lendemain matin",0],["Uniquement si la SpO₂ chute",0]],e:"Le temps que la PaCO₂ s'équilibre ; avant, on se fie à la SpO₂ et à l'EtCO₂."},
 {c:'c2',q:"En VC, on augmente le débit inspiratoire à Vt constant. Que se passe-t-il ?",o:[["La Ppic monte, le Ti raccourcit et l'expiration s'allonge",1],["La Pplat monte, parce que le volume entre plus vite",0],["La PEP intrinsèque augmente, car l'expiration raccourcit",0],["Aucune pression ne change, puisque le Vt est identique",0]],e:"Le même volume passe plus vite : la part résistive (R × débit) monte, donc la Ppic ; la Pplat ne change pas ; le temps expiratoire s'allonge, ce qui réduit l'auto-PEP."},
-{c:'c2',q:"À débit de pointe égal, passer d'un débit carré à un débit décélérant :",o:[["Allonge le Ti et abaisse la Ppic, sans changer la Pplat",1],["Raccourcit le Ti et augmente la Ppic comme la Pplat",0],["Abaisse la Pplat, donc améliore la protection du poumon",0],["Rend impossible la mesure de la pression de plateau",0]],e:"Le débit diminue en fin d'insufflation : la part résistive est faible au moment où le volume est maximal. La Pplat, mesurée débit nul, ne dépend que du Vt et de la compliance."},
+{c:'c2',q:"En VC, le Ti réglé est plus long que la durée d'insufflation (Vt / débit). Que se passe-t-il ?",o:[["Un plateau télé-inspiratoire apparaît, sans changer le Vt délivré",1],["Le respirateur augmente le Vt pour remplir tout le Ti réglé",0],["Le débit baisse automatiquement et la Ppic augmente d'autant",0],["La PEP augmente pendant l'expiration pour compenser le Ti",0]],e:"Le volume est délivré pendant l'insufflation ; le reste du Ti est une pause, débit nul. L'expiration est raccourcie d'autant."},
 // ---- c3
 {c:'c3',q:"La PaCO₂ dépend surtout :",o:[["De la ventilation alvéolaire",1],["De la FiO₂ réglée au départ",0],["Du niveau de PEP réglé",0],["Du débit inspiratoire réglé",0]],e:"PaCO₂ ≈ production de CO₂ / ventilation alvéolaire, et ventilation alvéolaire = FR × (Vt − espace mort)."},
 {c:'c3',q:"SDRA, Vt 6 mL/kg, Pplat 28 cmH₂O, pH 7,24, PaCO₂ 60 mmHg. Quel réglage modifier ?",o:[["Augmenter la fréquence respiratoire seule",1],["Augmenter le Vt à 10 mL/kg de poids prédit",0],["Baisser la PEP pour faire baisser la Pplat",0],["Augmenter la FiO₂ pour améliorer l'acidose",0]],e:"Le Vt est déjà au maximum protecteur ; on augmente la FR en surveillant l'auto-PEP."},
 {c:'c3',q:"À Vt et espace mort constants, doubler la fréquence respiratoire :",o:[["Divise environ la PaCO₂ par deux",1],["Divise environ la PaO₂ par deux",0],["Ne modifie pas du tout la PaCO₂",0],["Double environ la PaCO₂ mesurée",0]],e:"La ventilation alvéolaire double, la PaCO₂ est divisée par deux environ (à production de CO₂ constante)."},
 {c:'c3',q:"Pourquoi augmenter la FR avec prudence chez un patient BPCO ?",o:[["Le temps expiratoire raccourcit et l'auto-PEP augmente",1],["La FiO₂ délivrée baisse quand la fréquence augmente",0],["L'espace mort diminue trop et la PaCO₂ chute brutalement",0],["Le débit inspiratoire baisse et la Pplat devient fausse",0]],e:"L'obstructif a besoin d'un long temps expiratoire ; le raccourcir piège du gaz, augmente les pressions et peut faire chuter la pression artérielle."},
-{c:'c3',q:"Quels réglages agissent surtout sur l'oxygénation ?",o:[["La FiO₂ et la PEP",1],["La FR et le Vt",0],["Le débit et sa forme",0],["Le trigger et la pente",0]],e:"La FiO₂ augmente la PO₂ alvéolaire ; la PEP rouvre des alvéoles et diminue le shunt."},
+{c:'c3',q:"Quels réglages agissent surtout sur l'oxygénation ?",o:[["La FiO₂ et la PEP",1],["La FR et le Vt",0],["Le débit et le Ti",0],["Le trigger et la pente",0]],e:"La FiO₂ augmente la PO₂ alvéolaire ; la PEP rouvre des alvéoles et diminue le shunt."},
 {c:'c3',q:"Comment la PEP améliore-t-elle l'oxygénation ?",o:[["Elle maintient ouvertes des alvéoles et diminue le shunt",1],["Elle augmente la FiO₂ réellement délivrée au patient",0],["Elle augmente le débit cardiaque et le transport d'O₂",0],["Elle accélère la diffusion de l'O₂ à travers la membrane",0]],e:"La PEP tend plutôt à réduire le débit cardiaque, ce qui peut limiter son bénéfice sur le transport d'O₂."},
 {c:'c3',q:"Quel est le risque principal d'une PEP trop élevée ?",o:[["Une hypotension et une surdistension des zones déjà ouvertes",1],["Une hypercapnie par baisse de la production de CO₂",0],["Une alcalose métabolique par perte rénale de bicarbonates",0],["Un dérecrutement des bases pulmonaires en position couchée",0]],e:"La PEP diminue le retour veineux et, si le poumon n'est pas recrutable, augmente surtout la Pplat."},
 {c:'c3',q:"Pourquoi éviter une hyperoxie prolongée ?",o:[["Elle est toxique et favorise les atélectasies, sans bénéfice démontré",1],["Elle provoque une hypercapnie sévère chez tous les patients ventilés",0],["Elle rend la SpO₂ inexacte et empêche toute surveillance fiable",0],["Elle augmente la PEP intrinsèque et la pression de plateau",0]],e:"L'azote retiré des alvéoles mal ventilées favorise leur collapsus (atélectasies de dénitrogénation)."},
@@ -276,7 +287,8 @@ const QB=[
 {c:'c5',q:"Quelle pression de plateau maximale vise-t-on ?",o:[["30 cmH₂O",1],["40 cmH₂O",0],["20 cmH₂O",0],["35 cmH₂O",0]],e:"Si la Pplat dépasse 30 à 6 mL/kg, on baisse le Vt (jusqu'à 4 mL/kg) en surveillant le pH."},
 {c:'c5',q:"Que viser pour la pression motrice (Pplat − PEP) ?",o:[["≤ 15 cmH₂O, car elle est associée à la mortalité",1],["≥ 20 cmH₂O pour garder le poumon bien recruté",0],["Elle n'a d'intérêt que si la Pplat dépasse 35",0],["Une valeur égale à la PEP réglée, quelle qu'elle soit",0]],e:"La pression motrice rapporte le Vt à la compliance, donc à la taille du poumon aéré (Amato, 2015)."},
 {c:'c5',q:"Quand proposer le décubitus ventral ?",o:[["P/F < 150 malgré l'optimisation, séances d'au moins 16 heures",1],["Dès le diagnostic de SDRA léger, séances de 2 heures maximum",0],["Seulement après échec de l'ECMO veino-veineuse en centre expert",0],["Uniquement en cas d'hypercapnie isolée sans hypoxémie associée",0]],e:"PROSEVA : décubitus ventral précoce, longues séances, réduction de la mortalité dans le SDRA modéré à sévère."},
-{c:'c5',q:"Les curares dans le SDRA :",o:[["Pas en routine ; discutés si SDRA sévère précoce avec asynchronies",1],["Systématiques pendant 48 heures dès que le P/F passe sous 300",0],["Contre-indiqués dans tous les cas en raison de la neuromyopathie",0],["Réservés aux patients sous ventilation non invasive mal tolérée",0]],e:"L'ESICM ne recommande pas leur usage systématique ; l'ATS les suggère dans le SDRA sévère précoce."},
+{c:'c5',q:"Pourquoi la curarisation n'est-elle plus systématique dans le SDRA modéré à sévère ?",o:[["Dans ROSE, aucun bénéfice face à une sédation légère sans curarisation systématique",1],["Dans ACURASYS, une surmortalité liée à la neuromyopathie acquise en réanimation",0],["Elle est contre-indiquée en décubitus ventral, à cause du risque d'escarres",0],["Elle fait monter la Pplat en supprimant les efforts inspiratoires du patient",0]],e:"ACURASYS (2010) montrait un bénéfice face à une sédation profonde. ROSE (2019, 1 006 patients) a comparé les curares à une sédation légère : mortalité à 90 jours identique. Les recommandations ont suivi : pas de perfusion continue systématique."},
+{c:'c5',q:"Dans quelle situation une curarisation courte est-elle la plus justifiée ?",o:[["SDRA sévère précoce, ventilation protectrice non tenue malgré la sédation",1],["SDRA léger, pour faciliter les soins et la toilette quotidienne du patient",0],["Tout SDRA, dès l'intubation et pendant au moins une semaine complète",0],["Pendant le sevrage, pour éviter une auto-extubation chez un patient très agité",0]],e:"Le curare sert alors à rendre la ventilation protectrice possible (asynchronies, efforts violents, Pplat ou pression motrice élevées), pour une durée courte réévaluée chaque jour, toujours sous sédation profonde."},
 {c:'c5',q:"Les manœuvres de recrutement prolongées à haute pression :",o:[["Sont déconseillées par les recommandations récentes",1],["Sont recommandées toutes les heures chez tous les SDRA",0],["Remplacent le décubitus ventral dans le SDRA sévère",0],["Sont le traitement de référence de l'hypercapnie",0]],e:"Elles exposent au barotraumatisme et à l'instabilité hémodynamique, sans bénéfice de survie démontré."},
 {c:'c5',q:"Quelle place pour l'ECMO veino-veineuse ?",o:[["SDRA sévère réfractaire malgré le décubitus ventral, en centre expert",1],["SDRA léger avec hypercapnie modérée, sous ventilation protectrice bien conduite",0],["Tout SDRA dès l'intubation, pour éviter d'emblée la ventilation invasive",0],["Uniquement les SDRA d'origine cardiaque avec un choc cardiogénique associé",0]],e:"Elle se discute après optimisation (dont le décubitus ventral), selon des critères proches de ceux de l'essai EOLIA."},
 {c:'c5',q:"Comment régler la PEP dans le SDRA ?",o:[["Pas de méthode unique validée : on l'adapte à l'oxygénation, la Pplat et l'hémodynamique",1],["Toujours 5 cmH₂O, car une PEP plus haute augmente la mortalité dans tous les cas",0],["Toujours 20 cmH₂O, car une PEP très haute recrute tout le poumon dans tous les cas",0],["Le plus haut possible tant que la pression artérielle reste stable",0]],e:"L'ESICM 2023 ne recommande ni PEP haute ni PEP basse en routine ; l'ATS suggère une PEP plus haute dans le SDRA modéré à sévère."}
@@ -296,7 +308,7 @@ c1:()=>{const P={sex:'H',h:175,w:78,C:0.042,R:12,Vd:0.15,K:200,hco3:24,pf:380,ga
  return {title:'Mesurer la mécanique respiratoire',
   ctx:"Homme de 62 ans, 175 cm, intubé pour une chirurgie digestive, sédaté et sans effort respiratoire. Les réglages sont imposés.",
   task:"Faites une pause télé-inspiratoire et une pause télé-expiratoire (elles s'appliquent au cycle suivant), puis calculez la compliance et la résistance. Le débit est carré, à 30 L/min.",
-  P,S:{Vt:500,FR:16,PEP:5,FiO2:0.4,Q:30,shape:'sq'},lock:true,
+  P,S:{Vt:500,FR:16,PEP:5,FiO2:0.4,Q:30,Ti:1.0},lock:true,
   inputs:[['C','Compliance (mL/cmH₂O)'],['R','Résistance (cmH₂O/L/s)']],
   check(S,M,st,inp){const Ct=S.Vt/(M.pplat-M.peptot),Rt=(M.ppic-M.pplat)/(S.Q/60);
    const c=+String(inp.C).replace(',','.'),r=+String(inp.R).replace(',','.');
@@ -309,7 +321,7 @@ c2:(v)=>{const sex=v?pick(['H','F']):'H',h=v?Math.round(rnd(158,190)):180,w=v?Ma
  return {title:'Premiers réglages après intubation',
   ctx:`${sex==='H'?'Homme':'Femme'} de 58 ans, ${h} cm, ${w} kg, intubé pour un coma toxique. Radiographie de thorax normale. Le respirateur a été réglé en hâte sur le poids réel.`,
   task:"Corrigez les réglages : Vt adapté au poids prédit, pH normal, PEP suffisante, FiO₂ sans hyperoxie. Validez quand tout est en place.",
-  P,S:{Vt:r5(w*7),FR:12,PEP:2,FiO2:1.0,Q:50,shape:'sq'},
+  P,S:{Vt:r5(w*7),FR:12,PEP:2,FiO2:1.0,Q:50,Ti:1.0},
   check(S,M){const v=S.Vt/p;return [crit(`Vt entre 6 et 8 mL/kg de poids prédit (poids prédit ${Math.round(p)} kg ; actuellement ${v.toFixed(1).replace('.',',')} mL/kg)`,v>=5.95&&v<=8.05),
    crit('PEP au moins 5 cmH₂O',S.PEP>=5),crit(`pH entre 7,35 et 7,45 (actuellement ${M.ph.toFixed(2).replace('.',',')})`,M.ph>=7.35&&M.ph<=7.45),
    crit(`SpO₂ entre 92 et 96 % (actuellement ${Math.round(M.spo2)} %)`,M.spo2>=91.5&&M.spo2<=96.5),crit('Pas d\'auto-PEP significative (< 2 cmH₂O)',M.pepi<2)];},
@@ -319,7 +331,7 @@ c3:(v)=>{const sex=v?pick(['H','F']):'F',h=v?Math.round(rnd(155,185)):165,p=pbw(
  return {title:'Hypoxémie et acidose respiratoire',
   ctx:`${sex==='H'?'Homme':'Femme'} de 49 ans, ${h} cm, pneumonie à pneumocoque bilatérale, intubé(e) depuis 2 heures. Hémodynamique stable sans amine.`,
   task:"Faites remonter la SpO₂ à au moins 92 % avec une FiO₂ ≤ 60 %, et le pH à au moins 7,30, sans quitter la ventilation protectrice.",
-  P,S:{Vt:r5(p*6.5),FR:14,PEP:5,FiO2:0.6,Q:40,shape:'sq'},
+  P,S:{Vt:r5(p*6.5),FR:14,PEP:5,FiO2:0.6,Q:40,Ti:1.0},
   check(S,M){const v=S.Vt/p;return [crit(`SpO₂ ≥ 92 % (actuellement ${Math.round(M.spo2)} %)`,M.spo2>=91.5),crit(`FiO₂ ≤ 60 % (actuellement ${Math.round(S.FiO2*100)} %)`,S.FiO2<=0.605),
    crit(`pH ≥ 7,30 (actuellement ${M.ph.toFixed(2).replace('.',',')})`,M.ph>=7.295),crit(`Vt ≤ 8 mL/kg de poids prédit (actuellement ${v.toFixed(1).replace('.',',')})`,v<=8.05),
    crit(`Pplat ≤ 30 cmH₂O (actuellement ${Math.round(M.pplat)})`,M.pplat<=30.4),crit('Auto-PEP < 2 cmH₂O',M.pepi<2)];},
@@ -334,7 +346,7 @@ c4:(v)=>{const kind=v?pick(['res','res','comp']):'res';const P={sex:'H',h:172,w:
  return {title:'Alarme de pression haute',
   ctx:"Homme de 66 ans, intubé depuis 3 jours pour une pneumopathie, sédaté. L'infirmière vous appelle : l'alarme de pression haute sonne en continu.",
   task:"Faites la mesure qui permet de trancher, puis choisissez le mécanisme et la conduite.",
-  P,S:{Vt:450,FR:18,PEP:6,FiO2:0.4,Q:30,shape:'sq'},lock:true,diag:D,
+  P,S:{Vt:450,FR:18,PEP:6,FiO2:0.4,Q:30,Ti:0.9},lock:true,diag:D,
   check(S,M,st){return [crit('Pause télé-inspiratoire faite avant de conclure',!!st.piAtDx),crit('Mécanisme identifié',st.dxOk),crit('Conduite adaptée',st.actOk)];},
   debrief:kind==='res'?"Ppic haute et Pplat normale : le problème est dans les voies aériennes (résistance), pas dans le poumon. La pause télé-inspiratoire tranche en quelques secondes.":"Ppic et Pplat montent ensemble : la compliance a baissé. Toujours vérifier le repère de la sonde à l'arcade, ausculter et chercher un pneumothorax."};},
 c5:(v)=>{const sex=v?pick(['H','F']):'H',h=v?Math.round(rnd(160,188)):170,p=pbw(sex,h),C=v?+(rnd(0.026,0.031)).toFixed(3):0.028;
@@ -342,7 +354,7 @@ c5:(v)=>{const sex=v?pick(['H','F']):'H',h=v?Math.round(rnd(160,188)):170,p=pbw(
  return {title:'SDRA : ventilation protectrice',
   ctx:`${sex==='H'?'Homme':'Femme'} de 54 ans, ${h} cm, SDRA sur pneumonie grippale, intubé(e) cette nuit. Opacités bilatérales. L'équipe de nuit a réglé un Vt de 8 mL/kg de poids réel.`,
   task:"Mettez en place une ventilation protectrice : Vt autour de 6 mL/kg de poids prédit, Pplat ≤ 30, pression motrice ≤ 15, pH ≥ 7,25, SpO₂ entre 88 et 95 %.",
-  P,S:{Vt:r5((p+15)*8),FR:16,PEP:10,FiO2:0.7,Q:45,shape:'sq'},
+  P,S:{Vt:r5((p+15)*8),FR:16,PEP:10,FiO2:0.7,Q:45,Ti:1.0},
   check(S,M,st){const v=S.Vt/p,dp=M.pplat-M.peptot;return [crit(`Vt entre 4 et 6,5 mL/kg de poids prédit (poids prédit ${Math.round(p)} kg ; actuellement ${v.toFixed(1).replace('.',',')})`,v>=3.95&&v<=6.55),
    crit(`Pplat ≤ 30 cmH₂O, vérifiée par une pause (${st.pi?Math.round(M.pplat):'pause à faire'})`,st.pi&&M.pplat<=30.4),
    crit(`Pression motrice ≤ 15 cmH₂O (${st.pi&&st.pe?Math.round(dp):'pauses à faire'})`,st.pi&&st.pe&&dp<=15.4),
@@ -352,29 +364,28 @@ c5:(v)=>{const sex=v?pick(['H','F']):'H',h=v?Math.round(rnd(160,188)):170,p=pbw(
 const EXAM_EX=['c2','c3','c4','c5'];
 
 // ===== Respirateur intégré : modèle et interface en temps réel =====
-// Réglages S : Vt (mL), FR (/min), Q (débit inspiratoire de pointe, L/min), shape ('sq' carré | 'dec' décélérant), PEP, FiO2
-function tiOf(S){const Qs=S.Q/60,Vt=S.Vt/1000;return S.shape==='dec'?2*Vt/Qs:Vt/Qs;}
-function flowAt(S,t,Ti){const Qs=S.Q/60;return S.shape==='dec'?Qs*(1-t/Ti):Qs;}
-function volAt(S,t,Ti){const Qs=S.Q/60;return S.shape==='dec'?Qs*(t-t*t/(2*Ti)):Qs*t;}
+// Réglages S : Vt (mL), FR (/min), Q (débit inspiratoire carré, L/min), Ti (s), PEP, FiO2
+// Insufflation = Vt / débit ; si le Ti réglé est plus long, le reste du Ti est un plateau télé-inspiratoire.
+function tinsOf(S){return (S.Vt/1000)/(S.Q/60);}
 function model(P,S){
-  const Vt=S.Vt/1000,Ttot=60/S.FR,Ti=Math.min(tiOf(S),Ttot-0.15),Te=Ttot-Ti,tau=P.R*P.C;
+  const Vt=S.Vt/1000,Ttot=60/S.FR,Tins=Math.min(tinsOf(S),Ttot-0.15),Ti=Math.min(Math.max(S.Ti,Tins),Ttot-0.15),Te=Ttot-Ti,tau=P.R*P.C,Qs=Vt/Tins;
   const e=Math.exp(-Te/tau),Vtrap=Vt*e/(1-e),pepi=Vtrap/P.C,peptot=S.PEP+pepi;
-  const pplat=peptot+Vt/P.C;let ppic=0;for(let i=0;i<=40;i++){const t=Ti*i/40;ppic=Math.max(ppic,peptot+P.R*flowAt(S,t,Ti)+volAt(S,t,Ti)/P.C);}
+  const pplat=peptot+Vt/P.C,ppic=pplat+P.R*Qs;
   const ve=Vt*S.FR,va=Math.max(0.3,S.FR*(Vt-P.Vd)),paco2=Math.min(140,P.K/va),ph=6.1+Math.log10(P.hco3/(0.03*paco2));
   const d=S.PEP-5;let pf=P.pf+P.gain*Math.max(-3,Math.min(d,P.popt-5));if(S.PEP>P.popt)pf-=(P.over||4)*(S.PEP-P.popt);
   if(pplat>32)pf-=2*(pplat-32);
   pf=Math.max(45,pf);const pao2=Math.min(600,pf*S.FiO2);
   const spo2=100/(23400/(pao2**3+150*pao2)+1);
   const etco2=Math.max(8,paco2-4-25*Math.max(0,P.Vd/Vt-0.3));
-  return {Vt,Ti,Te,tau,Vtrap,pepi,peptot,pplat,ppic,ve,paco2,ph,pao2,pf,spo2,etco2,ie:Te/Ti};
+  return {Vt,Ti,Tins,Qs,plat:Ti-Tins,short:S.Ti<tinsOf(S)-0.005,Te,tau,Vtrap,pepi,peptot,pplat,ppic,ve,paco2,ph,pao2,pf,spo2,etco2,ie:Te/Ti};
 }
 const fmt=(x,d=0)=>x.toFixed(d).replace('.',',');
 
 function mountVent(root,ex,opt){
-  const P=Object.assign({},ex.P),S=Object.assign({shape:'sq'},ex.S),st={pi:false,pe:false,gas:false,dxOk:false,actOk:false,dxTried:0,actTried:0,validated:false};
+  const P=Object.assign({},ex.P),S=Object.assign({Ti:1},ex.S),st={pi:false,pe:false,gas:false,dxOk:false,actOk:false,dxTried:0,actTried:0,validated:false};
   if(!P.pbw)P.pbw=pbw(P.sex,P.h);
   const lock=!!ex.lock,exam=!!opt.exam,ALARM=35;
-  const ctl=[['Vt','Vt','mL',10,200,900],['FR','FR','/min',1,6,40],['Q','Débit','L/min',5,20,120],['PEP','PEP','cmH₂O',1,0,20],['FiO2','FiO₂','%',0.05,0.21,1]];
+  const ctl=[['Vt','Vt','mL',10,200,900],['FR','FR','/min',1,6,40],['Q','Débit','L/min',5,20,120],['Ti','Ti','s',0.1,0.5,2.5],['PEP','PEP','cmH₂O',1,0,20],['FiO2','FiO₂','%',0.05,0.21,1]];
   root.innerHTML=`<div class="excard"><div class="exhead"><span class="tag">Au respirateur</span><h3>${ex.title}</h3></div>
   <p>${ex.ctx}</p><p class="task"><b>Objectif.</b> ${ex.task}</p></div>
   <div class="vent"><div class="vscreen">
@@ -386,7 +397,6 @@ function mountVent(root,ex,opt){
   </div>
   <div class="vset"><div class="sethead">Réglages · volume contrôlé${lock?' <span class="mut">(imposés)</span>':''}</div>
     ${ctl.map(c=>`<div class="stp" data-k="${c[0]}"><span class="sl">${c[1]}</span><button data-d="-1" ${lock?'disabled':''} aria-label="Diminuer ${c[1]}">−</button><output></output><button data-d="1" ${lock?'disabled':''} aria-label="Augmenter ${c[1]}">+</button></div>`).join('')}
-    <div class="shape"><span class="sl">Forme</span><button data-s="sq" ${lock?'disabled':''}>Carré</button><button data-s="dec" ${lock?'disabled':''}>Décélérant</button></div>
     <div class="pend mut"></div>
     <div class="derived mut"></div>
   </div></div>
@@ -406,11 +416,12 @@ function mountVent(root,ex,opt){
     if(JSON.stringify(A)!==JSON.stringify(S)){A=Object.assign({},S);meas.pplat=meas.peptot=null;settingsUI();}
     M=model(P,A);
     const hi=want.pi?0.6:0,he=want.pe?0.6:0;want.pi=want.pe=false;
-    breath={t0:tSim,Ti:M.Ti,hi,Te:M.Te,he,dur:M.Ti+hi+M.Te+he,pk:0};
+    breath={t0:tSim,Tins:M.Tins,Ti:M.Ti,hi,Te:M.Te,he,dur:M.Ti+hi+M.Te+he,pk:0};
   }
   function sample(t){
     const b=breath,Vt=M.Vt,Vtr=M.Vtrap,tau=M.tau;
-    if(t<b.Ti){const q=flowAt(A,t,b.Ti),v=volAt(A,t,b.Ti);return [M.peptot+P.R*q+v/P.C,q,v];}
+    if(t<b.Tins){const v=M.Qs*t;return [M.peptot+P.R*M.Qs+v/P.C,M.Qs,v];}
+    if(t<b.Ti)return [M.pplat+P.R*M.Qs*Math.exp(-(t-b.Tins)/0.04),0,Vt];
     if(t<b.Ti+b.hi)return [M.pplat,0,Vt];
     if(t<b.Ti+b.hi+b.Te){const te=t-b.Ti-b.hi,ex=Math.exp(-te/tau);return [A.PEP+(M.pplat-A.PEP)*Math.exp(-te/0.04),-(Vt+Vtr)/tau*ex,(Vt+Vtr)*ex-Vtr];}
     return [M.peptot,0,-Vtr*0];
@@ -442,7 +453,7 @@ function mountVent(root,ex,opt){
   function draw(){
     ctx.clearRect(0,0,W,H);
     const hP=H*0.42,hQ=H*0.33,hV=H-hP-hQ,pmax=pmaxOf();
-    const qmax=Math.max(60,A.Q*1.15,((M.Vt+M.Vtrap)/M.tau*60)*1.1),vmax=Math.max(0.6,M.Vt*1.25);
+    const qmax=Math.max(60,M.Qs*60*1.15,((M.Vt+M.Vtrap)/M.tau*60)*1.1),vmax=Math.max(0.6,M.Vt*1.25);
     ctx.font='12px Barlow,sans-serif';ctx.lineWidth=1;
     const band=(y0,label,col,ticks)=>{ctx.strokeStyle='rgba(147,168,175,.12)';ticks.forEach(([y,l])=>{ctx.beginPath();ctx.moveTo(X0,y);ctx.lineTo(W,y);ctx.stroke();if(l!==null){ctx.fillStyle='#93a8af';ctx.fillText(l,2,y+4);}});ctx.fillStyle=col;ctx.fillText(label,X0+4,y0+13);};
     const yP=p=>hP-6-(p/pmax)*(hP-22),yQ=q=>hP+hQ/2-(q*60/qmax)*(hQ/2-8),yV=v=>hP+hQ+hV-6-(v/vmax)*(hV-22);
@@ -467,16 +478,16 @@ function mountVent(root,ex,opt){
   }
   function settingsUI(){
     root.querySelectorAll('.stp').forEach(d=>{const k=d.dataset.k,v=S[k];d.querySelector('output').textContent=(k==='FiO2'?Math.round(v*100):Math.round(v))+' '+ctl.find(c=>c[0]===k)[2];});
-    root.querySelectorAll('.shape button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.shape));
+    root.querySelectorAll('.stp').forEach(d=>{if(d.dataset.k==='Ti')d.querySelector('output').textContent=fmt(S.Ti,1)+' s';});
     const Mn=model(P,S);
-    $('.derived').innerHTML=`Ti ${fmt(Mn.Ti,2)} s · I:E 1:${fmt(Mn.ie,1)} · ${P.sex==='H'?'homme':'femme'} ${P.h} cm, ${P.w} kg`;
+    $('.derived').innerHTML=`Insufflation ${fmt(Mn.Tins,2)} s · plateau ${fmt(Mn.plat,2)} s · expiration ${fmt(Mn.Te,2)} s · I:E 1:${fmt(Mn.ie,1)}<br>${P.sex==='H'?'Homme':'Femme'} ${P.h} cm, ${P.w} kg`+
+      (Mn.short?`<br><span class="warn">Débit trop bas pour délivrer le Vt dans le Ti réglé : l'insufflation dure ${fmt(Mn.Tins,2)} s. Augmentez le débit ou le Ti.</span>`:'');
     $('.pend').textContent=JSON.stringify(A)!==JSON.stringify(S)?'Nouveaux réglages : appliqués au prochain cycle.':'';
   }
   const gasTxt=Mn=>`<b>Gaz du sang</b> (20 min après ces réglages) · pH ${fmt(Mn.ph,2)} · PaCO₂ ${fmt(Mn.paco2)} mmHg · PaO₂ ${fmt(Mn.pao2)} mmHg · P/F ${fmt(Mn.pf)} · HCO₃⁻ ${P.hco3} mmol/L`;
   root.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{if(st.validated&&exam)return;const k=b.closest('.stp').dataset.k,c=ctl.find(x=>x[0]===k);
     let v=+(S[k]+c[3]*b.dataset.d).toFixed(2);v=Math.max(c[4],Math.min(c[5],v));if(k==='FiO2'&&S[k]===0.21&&b.dataset.d>0)v=0.25;if(k==='FiO2'&&v<0.25&&b.dataset.d<0)v=0.21;
     S[k]=v;st.pi=st.pe=st.gas=false;$('.gas').innerHTML='';settingsUI();});
-  root.querySelectorAll('.shape button').forEach(b=>b.onclick=()=>{if(st.validated&&exam)return;S.shape=b.dataset.s;st.pi=st.pe=st.gas=false;$('.gas').innerHTML='';settingsUI();});
   root.querySelectorAll('.vbtns button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
     if(a==='pi'||a==='pe'){want[a]=true;if(frozen){frozen=false;$('.frz').textContent='Figer les courbes';last=performance.now();}}
     else if(a==='gas'){st.gas=true;$('.gas').innerHTML=gasTxt(model(P,S));}
