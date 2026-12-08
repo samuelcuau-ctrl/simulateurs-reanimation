@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventilation mécanique · niveau Consolidation — Formation SIM-ICU</title>
+<link rel="manifest" href="../../manifest.webmanifest"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><meta name="theme-color" content="#0b1215">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1215;--panel:#111b1f;--panel2:#16242a;--line:#243840;--ink:#e9f1f3;--mut:#93a8af;--p:#ffc53d;--q:#4fd8ea;--v:#b4a0ff;--red:#ff5a4e;--ok:#5fe0a6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--q)}
+.top{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 14px;background:#070c0e;border-bottom:1px solid var(--line);font:500 15px/1.2 system-ui,sans-serif}
+.top a{color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.top a+a{color:var(--mut)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 60px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
+aside{position:sticky;top:64px;align-self:start}
+.pbar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}.pbar span{display:block;height:100%;background:var(--ok)}
+.pbar.thin{height:4px;margin:6px 0 16px}
+.small{font-size:14px}.mut{color:var(--mut)}
+.toc{list-style:none;padding:0;margin:12px 0;display:grid;gap:2px}
+.toc a{display:block;padding:8px 10px 8px 30px;border-radius:8px;color:var(--ink);text-decoration:none;position:relative}
+.toc a::before{content:"";position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:2px solid var(--mut)}
+.toc .done a::before{background:var(--ok);border-color:var(--ok)}
+.toc .open a::before{border-color:var(--q)}
+.toc .lock a{color:var(--mut);pointer-events:none}.toc .lock a::before{border-style:dotted}
+.toc .cur a{background:var(--panel2)}
+h1{font:600 clamp(30px,3.6vw,42px)/1.08 "Barlow Condensed",sans-serif;margin:0 0 10px}
+h2{font:600 24px/1.15 "Barlow Condensed",sans-serif;margin:26px 0 12px}
+h3{font:600 21px/1.15 "Barlow Condensed",sans-serif;margin:0}
+h4{font:600 19px/1.2 "Barlow Condensed",sans-serif;margin:18px 0 6px;color:var(--p)}
+.lvl{font-size:.55em;vertical-align:middle;padding:3px 10px;border-radius:999px;border:1px solid var(--q);color:var(--q);margin-left:6px}
+.lede{color:var(--mut);font-size:17px;max-width:68ch}
+.kick{color:var(--q);font-weight:600;margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+button,.btn{font:500 15px Barlow,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{border-color:#3b5862}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}
+.primary:hover{background:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--q);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.howto div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.howto b{display:block;font:600 19px "Barlow Condensed",sans-serif}.howto span{color:var(--mut);font-size:15px}
+.chlist{display:grid;gap:8px}
+.chcard{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+a.chcard[href]:hover{border-color:#3b5862}
+.chcard.locked{opacity:.55}
+.chcard .num{font:600 26px "Barlow Condensed",sans-serif;color:var(--q);text-align:center}
+.chcard small{display:block;color:var(--mut);font-size:14px}
+.chcard .st{font-size:14px;color:var(--mut);white-space:nowrap}
+.steps3{display:flex;gap:4px}.steps3 i{font-style:normal;font-size:12.5px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}.steps3 i.y{border-color:var(--ok);color:var(--ok)}
+.refs{margin-top:22px;color:var(--mut);font-size:14px}.refs summary{cursor:pointer;color:var(--ink)}
+.saverow{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}.saverow p{flex-basis:100%;margin:0}
+.ctabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px;margin:10px 0 18px;max-width:560px}
+.ctabs a{flex:1;text-align:center;padding:8px;border-radius:8px;color:var(--mut);text-decoration:none;font-weight:500}.ctabs a.on{background:var(--panel2);color:var(--ink)}
+.cours{max-width:74ch}.cours p,.cours li{color:#d6e2e5}
+.eq{font:600 18px "Barlow Condensed",sans-serif;background:var(--panel);border-left:3px solid var(--p);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0}
+.key{background:rgba(79,216,234,.08);border:1px solid rgba(79,216,234,.35);border-radius:10px;padding:10px 14px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--panel2)}
+.cours+.primary{margin-top:18px}
+/* respirateur */
+.excard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.excard p{margin:8px 0}.task{color:var(--ink)}
+.tag{font-size:12.5px;color:var(--q);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.vent{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}
+.vscreen,.vset{background:#060b0d;border:1px solid var(--line);border-radius:12px;padding:10px}
+.vcv{width:100%;height:auto;display:block}
+.alarms{display:flex;gap:6px;min-height:26px}.alarms span{background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:2px 10px;border-radius:6px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.55}}
+.vvals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.vvals div{background:var(--panel);border-radius:8px;padding:6px 8px;font:600 26px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.vvals small{display:block;font:500 12.5px Barlow,sans-serif;color:var(--mut);margin-bottom:3px}.vvals em{font:400 11.5px Barlow,sans-serif;color:var(--mut);margin-left:3px;font-style:normal}
+.vvals .p{color:var(--p)}.vvals .v{color:var(--v)}.vvals .r{color:#ff8a80}
+.modes{display:grid;grid-template-columns:1fr;gap:4px;margin-bottom:8px}.modes button{min-height:36px;font-size:14px}.modes button.on{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}.mname{font-weight:600;color:var(--q);margin:0 0 8px}
+.sbtbox{margin-top:10px}.sbtbox:empty{display:none}.sbtclock{font-size:16px;margin:6px 0}.dec{display:flex;flex-wrap:wrap;gap:8px}.vvals .q{color:var(--q)}.vvals .s{color:var(--ok)}
+.vbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.vbtns button{font-size:14px;padding:6px 12px}
+.gas{margin-top:8px;font-size:15px;color:#d6e2e5}.gas:empty{display:none}
+.sethead{font-weight:600;margin-bottom:8px}
+.stp{display:grid;grid-template-columns:66px 44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-bottom:6px}
+.stp .sl{font:600 18px "Barlow Condensed",sans-serif;color:var(--p)}.stp output{text-align:center;font:600 21px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stp button{padding:0;font-size:20px;min-height:40px}
+.derived{font-size:13.5px;margin-top:8px}.pend{font-size:13.5px;color:var(--q);min-height:1em;margin-top:6px}.warn{color:#ffb35c}
+.shape{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;align-items:center;margin-top:4px}.shape .sl{font:600 18px "Barlow Condensed",sans-serif;color:var(--p)}.shape button{padding:4px 6px;min-height:40px;font-size:14px}.shape button.on{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}
+.inp{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}.inp input,#nm{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:110px;margin-left:6px}#nm{width:260px}
+.diag{margin-top:12px}.dqt{font-weight:600;margin:12px 0 4px}
+.exfoot{margin-top:14px}.crit{list-style:none;padding:0;margin:10px 0}.crit li{padding:3px 0}.crit .ok{color:var(--ok)}.crit .ko{color:#ff9d95}
+.debrief{background:rgba(95,224,166,.08);border:1px solid rgba(95,224,166,.35);border-radius:10px;padding:10px 14px}
+.done .vset button,.done .vbtns button{pointer-events:none;opacity:.5}
+/* quiz */
+.qq{font-size:18px;font-weight:600;margin:6px 0 10px}
+.choices{display:grid;gap:8px}.choices button{text-align:left;justify-content:flex-start;padding:10px 14px}
+.choices button.ok{border-color:var(--ok);background:rgba(95,224,166,.12)}.choices button.ko{border-color:var(--red);background:rgba(255,90,78,.12)}
+.fb p{margin:10px 0 0}.ok-t{color:var(--ok);font-weight:600}.ko-t{color:#ff9d95;font-weight:600}
+.score{display:inline-block;font:600 28px "Barlow Condensed",sans-serif;padding:8px 18px;border-radius:10px;border:1px solid}.score.ok{color:var(--ok)}.score.ko{color:#ff9d95}
+.rules li{margin:4px 0}
+.review{padding-left:20px}.review>li{margin:12px 0;padding:8px 12px;border-left:3px solid var(--line);background:var(--panel);border-radius:0 8px 8px 0}.review>li.ok{border-color:var(--ok)}.review>li.ko{border-color:var(--red)}.review p{margin:4px 0}
+.cert{margin-top:18px;background:#fff;color:#14212a;border-radius:12px;padding:40px 48px;text-align:center;max-width:760px}
+.cert p{margin:8px 0}.cert .mut{color:#5b6d74}.clogo{height:64px;margin-bottom:12px;background:#0b1215;padding:10px 16px;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ct{font:600 34px "Barlow Condensed",sans-serif}.cn{font:600 30px "Barlow Condensed",sans-serif;border-bottom:1px solid #9aaab0;display:inline-block;min-width:60%;padding:4px 10px}.cm{font:600 24px "Barlow Condensed",sans-serif;color:#0b6f7d}
+@media print{.top,aside,.noprint{display:none!important}body{background:#fff}.wrap{display:block;padding:0}.cert{margin:0 auto;box-shadow:none}#view>h1{display:none}}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}body.inch .toc{display:none}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.vent{grid-template-columns:minmax(0,1fr)}.vvals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.howto,.two{grid-template-columns:minmax(0,1fr)}.chcard{grid-template-columns:36px minmax(0,1fr)}.chcard .steps3,.chcard .st{grid-column:2}.toc{grid-template-columns:minmax(0,1fr)}.cert{padding:24px 18px}}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../">← Formation SIM-ICU</a><a href="../../">Simulateurs</a></nav>
+<div class="wrap"><aside id="side"></aside><main id="view"></main></div>
+<script>
+{
+// ===== Contenu : Ventilation mécanique, niveau Consolidation =====
+const MOD={id:'ventilation-conso',title:'Ventilation mécanique',level:'Consolidation',
+ intro:"Pour le docteur junior : conduire seul un SDRA sévère jusqu'au décubitus ventral et à l'ECMO veino-veineuse, reconnaître les situations piégeuses sous ventilation, et prendre en charge un sevrage difficile.",
+ refs:[
+  "Grasselli G et al. ESICM guidelines on ARDS: definition, phenotyping and respiratory support strategies. Intensive Care Med 2023;49:727-759.",
+  "Papazian L et al. Formalised guidelines: management of ARDS (SRLF). Ann Intensive Care 2019;9:69.",
+  "Guérin C et al. Prone positioning in severe ARDS (PROSEVA). N Engl J Med 2013;368:2159-2168.",
+  "Combes A et al. ECMO for severe ARDS (EOLIA). N Engl J Med 2018;378:1965-1975.",
+  "Schmidt M et al. Prone positioning during ECMO for severe ARDS (PRONECMO). JAMA 2023;330:2343-2353.",
+  "Mekontso Dessap A et al. Acute cor pulmonale during protective ventilation for ARDS. Intensive Care Med 2016;42:862-870.",
+  "Boles JM et al. Weaning from mechanical ventilation. Eur Respir J 2007;29:1033-1056.",
+  "Béduneau G et al. Epidemiology of weaning outcome according to a new definition (WIND). Am J Respir Crit Care Med 2017;195:772-783.",
+  "Young D et al. Effect of early vs late tracheostomy placement on survival (TracMan). JAMA 2013;309:2121-2129.",
+  "Dres M et al. Weaning-induced pulmonary oedema. Intensive Care Med 2014 et mises au point ultérieures."
+ ]};
+
+const CH=[
+{id:'c1',t:'SDRA sévère : optimiser avant d\'escalader',
+ goal:"Vérifier que tout est fait avant de parler de décubitus ventral ou d'ECMO.",
+ html:`
+<p>Un SDRA est jugé sévère sur la durée : on juge la gravité après <b>12 à 24 heures d'optimisation</b>, pas sur le premier gaz du sang. Avant d'escalader, on reprend méthodiquement la ventilation.</p>
+<h4>La liste de vérification</h4>
+<ul>
+<li><b>Vt</b> 6 mL/kg de poids prédit, abaissé jusqu'à 4 si la Pplat dépasse 30 cmH₂O.</li>
+<li><b>Pression motrice</b> la plus basse possible, idéalement ≤ 15 cmH₂O.</li>
+<li><b>PEP</b> : adaptée à l'oxygénation, à la mécanique (compliance, pression motrice, éventuellement pression œsophagienne) et au ventricule droit.</li>
+<li><b>Fréquence</b> jusqu'à 30 à 35 /min pour limiter l'hypercapnie, en vérifiant l'auto-PEP.</li>
+<li><b>Espace mort instrumental</b> : remplacer le filtre échangeur de chaleur et d'humidité par un humidificateur chauffant, raccourcir les raccords.</li>
+<li><b>Sédation</b> adaptée ; curare de courte durée si la ventilation protectrice n'est pas tenable.</li>
+</ul>
+<h4>Le ventricule droit</h4>
+<p>Un <b>cœur pulmonaire aigu</b> (VD dilaté, septum paradoxal) complique environ un SDRA modéré à sévère sur cinq. Ses facteurs de risque sont la pneumonie comme cause, une P/F basse, une pression motrice élevée et l'hypercapnie. On le cherche à l'échographie et on protège le VD : pression motrice basse, PaCO₂ limitée, PEP sans excès, décubitus ventral.</p>
+<h4>Les étapes suivantes</h4>
+<table><tr><th>Situation après optimisation</th><th>Étape</th></tr>
+<tr><td>P/F &lt; 150 mmHg avec FiO₂ ≥ 0,6 et PEP ≥ 5</td><td><b>Décubitus ventral</b> précoce, séances d'au moins 16 heures</td></tr>
+<tr><td>Hypoxémie ou hypercapnie réfractaires malgré le décubitus ventral (critères EOLIA)</td><td><b>ECMO veino-veineuse</b>, discutée tôt avec un centre expert</td></tr></table>
+<p class="mut">Le monoxyde d'azote inhalé peut améliorer transitoirement l'oxygénation (traitement de sauvetage, pont vers une autre technique) sans bénéfice démontré sur la survie. Les manœuvres de recrutement prolongées à haute pression ne sont pas recommandées.</p>`},
+{id:'c2',t:'Le décubitus ventral',
+ goal:"Indiquer, réaliser, surveiller et arrêter les séances de décubitus ventral.",
+ html:`
+<h4>Pourquoi cela marche</h4>
+<ul><li>En décubitus dorsal, le poids du cœur et des viscères comprime les régions dorsales, qui sont les plus nombreuses. En ventral, la ventilation devient plus <b>homogène</b> : les régions dorsales se recrutent, la surdistension ventrale diminue.</li>
+<li>La perfusion reste surtout dorsale : le rapport ventilation-perfusion s'améliore.</li>
+<li>Le stress pulmonaire diminue, et le VD est soulagé.</li></ul>
+<h4>Ce qu'a montré PROSEVA (2013)</h4>
+<ul><li>Patients avec P/F &lt; 150 mmHg sous FiO₂ ≥ 0,6, PEP ≥ 5 et Vt 6 mL/kg, après 12 à 24 heures de stabilisation.</li>
+<li>Séances d'au moins <b>16 heures consécutives</b>, débutées dans l'heure suivant l'inclusion.</li>
+<li>Mortalité à 28 jours : <b>16 %</b> contre <b>32,8 %</b>.</li>
+<li>Des équipes entraînées, une ventilation protectrice stricte et des curares dans les deux groupes.</li></ul>
+<h4>En pratique</h4>
+<ul><li>Une équipe de 4 à 5 personnes, une personne responsable de la tête et de la sonde d'intubation.</li>
+<li>Avant : vérifier la fixation de la sonde, des cathéters et des drains ; aspiration ; pré-oxygénation ; sédation adaptée.</li>
+<li>Pendant : protéger les points d'appui (visage, yeux, genoux), alterner la position de la tête et des bras ; la nutrition entérale peut être poursuivie.</li>
+<li>Après le retournement : gaz du sang, ventilation inchangée sauf besoin (la compliance peut changer).</li></ul>
+<h4>Contre-indications</h4>
+<p>Surtout : hypertension intracrânienne, instabilité rachidienne, plaie ou thorax ouverts, instabilité hémodynamique majeure, grossesse avancée (relative). L'ECMO n'est pas une contre-indication.</p>
+<h4>Quand arrêter</h4>
+<p>Dans PROSEVA, les séances étaient répétées chaque jour jusqu'à ce que, <b>4 heures après le retour en décubitus dorsal</b>, la P/F reste ≥ 150 mmHg avec une PEP ≤ 10 cmH₂O et une FiO₂ ≤ 0,6. Le bénéfice ne dépend pas seulement de l'amélioration de l'oxygénation : un patient « non répondeur » peut en profiter.</p>`},
+{id:'c3',t:'ECMO veino-veineuse et ventilation',
+ goal:"Connaître les indications de l'ECMO VV et ventiler un patient sous ECMO.",
+ html:`
+<h4>Les indications (critères d'EOLIA)</h4>
+<p>SDRA sévère malgré une ventilation optimisée (FiO₂ ≥ 0,8, Vt 6 mL/kg, PEP ≥ 10) et, si possible, le décubitus ventral, avec l'un des critères :</p>
+<ul><li>P/F &lt; 50 mmHg pendant plus de 3 heures ;</li><li>P/F &lt; 80 mmHg pendant plus de 6 heures ;</li><li>pH &lt; 7,25 avec PaCO₂ ≥ 60 mmHg pendant plus de 6 heures, malgré une FR à 35 /min et une Pplat maintenue ≤ 32 cmH₂O.</li></ul>
+<p>Dans EOLIA (2018), la mortalité à 60 jours était de 35 % sous ECMO contre 46 % dans le groupe contrôle, différence non significative, avec 28 % de patients contrôles passés en ECMO de sauvetage. Les analyses ultérieures sont plutôt favorables à l'ECMO dans ces formes très sévères ; les recommandations la réservent aux centres experts. Contre-indications fréquentes : ventilation invasive depuis plus de 7 à 10 jours, contre-indication aux anticoagulants, comorbidité ou pronostic défavorable.</p>
+<h4>Ventiler sous ECMO : mettre le poumon au repos</h4>
+<p>L'ECMO assure les échanges : la ventilation peut devenir <b>ultraprotectrice</b>. Dans EOLIA :</p>
+<ul><li><b>Pplat ≤ 24 cmH₂O</b>, <b>PEP ≥ 10 cmH₂O</b>, FR 10 à 30 /min, FiO₂ 0,3 à 0,5.</li>
+<li>Le Vt est passé en moyenne de 6 à 3,5 mL/kg, la Pplat de 30 à 24 cmH₂O.</li></ul>
+<h4>Qui fait quoi sous ECMO VV</h4>
+<table><tr><th>Paramètre</th><th>Réglage principal</th></tr>
+<tr><td>Oxygénation</td><td>Débit d'ECMO (rapporté au débit cardiaque du patient) et FdO₂ de la membrane</td></tr>
+<tr><td>CO₂</td><td>Débit de gaz de balayage</td></tr>
+<tr><td>Ventilation</td><td>Repos pulmonaire : pressions basses, PEP suffisante pour éviter le collapsus</td></tr></table>
+<p>Le décubitus ventral reste possible sous ECMO ; l'essai PRONECMO (2023) n'a pas montré qu'il accélérait le sevrage de l'ECMO. Le sevrage se teste en coupant le gaz de balayage, la ventilation étant réglée de façon protectrice.</p>`},
+{id:'c4',t:'Situations piégeuses',
+ goal:"Reconnaître vite les complications qui changent la conduite sous ventilation.",
+ html:`
+<h4>Dégradation brutale d'un SDRA ventilé</h4>
+<ul><li><b>Pneumothorax</b> (barotraumatisme) : Ppic et Pplat montent, Vt baisse en PC, hypotension, murmure aboli, échographie (abolition du glissement, point poumon). Sous tension : exsufflation puis drainage sans attendre la radiographie.</li>
+<li><b>Bouchon ou obstruction de sonde</b> : Ppic monte, Pplat peu modifiée.</li>
+<li><b>Déplacement de la sonde</b> : sélective (Pplat monte, asymétrie), extubation partielle (fuite, chute de l'EtCO₂).</li>
+<li><b>Cœur pulmonaire aigu, embolie pulmonaire</b> : hypotension et hypoxémie sans changement des pressions ; échographie.</li></ul>
+<h4>Fistule bronchopleurale</h4>
+<p>Fuite d'air par le drain, Vt expiré nettement inférieur au Vt insufflé. On limite les pressions (Vt, PEP, temps inspiratoire) et l'aspiration du drain au minimum efficace ; la ventilation protectrice suffit souvent ; une prise en charge endoscopique ou chirurgicale se discute si la fuite est massive.</p>
+<h4>Hypoxémie réfractaire inhabituelle</h4>
+<p>Un <b>shunt intracardiaque</b> (foramen ovale perméable) peut s'ouvrir quand la pression droite augmente (PEP haute, cœur pulmonaire aigu) : l'hypoxémie s'aggrave quand on monte la PEP. L'échographie avec épreuve de contraste le confirme.</p>
+<h4>Hypercapnie disproportionnée</h4>
+<p>Augmentation de l'espace mort : filtre échangeur, raccords, embolie, hypovolémie, surdistension. Chercher aussi une auto-PEP masquée et une production de CO₂ accrue (fièvre, nutrition excessive).</p>
+<div class="key">Devant toute dégradation brutale : <b>pause télé-inspiratoire</b> (résistance ou compliance ?), auscultation, <b>échographie pleurale et cardiaque</b>, puis radiographie. Au moindre doute avec instabilité : ventilation manuelle en O₂ pur.</div>`},
+{id:'c5',t:'Sevrage difficile et prolongé',
+ goal:"Classer le sevrage, chercher la cause d'un échec et décider de la trachéotomie.",
+ html:`
+<h4>La classification de la conférence de consensus (2007)</h4>
+<table><tr><th>Groupe</th><th>Définition</th></tr>
+<tr><td>Sevrage simple</td><td>Extubation réussie dès la première épreuve</td></tr>
+<tr><td>Sevrage difficile</td><td>Jusqu'à trois épreuves ou jusqu'à 7 jours après la première</td></tr>
+<tr><td>Sevrage prolongé</td><td>Plus de trois épreuves ou plus de 7 jours après la première</td></tr></table>
+<p>Environ 30 à 40 % des patients ont un sevrage difficile et 6 à 15 % un sevrage prolongé. La classification WIND (2017) classe aussi les patients qui n'ont jamais eu d'épreuve.</p>
+<h4>Chercher la cause d'un échec</h4>
+<ul><li><b>Cardiaque</b> : l'<b>œdème pulmonaire de sevrage</b>. Le passage en ventilation spontanée augmente le retour veineux et la postcharge du VG. Diagnostic : échographie (élévation des pressions de remplissage, E/e'), hausse du BNP, hémoconcentration pendant l'épreuve. Traitement : diurétiques, vasodilatateurs, contrôle de la fréquence cardiaque, puis nouvelle épreuve.</li>
+<li><b>Respiratoire</b> : charge excessive (sécrétions, bronchospasme, auto-PEP, épanchement).</li>
+<li><b>Neuromusculaire</b> : neuromyopathie de réanimation, <b>dysfonction diaphragmatique</b> (échographie : excursion, fraction d'épaississement).</li>
+<li><b>Neuropsychique</b> : délire, sédation résiduelle, anxiété.</li>
+<li><b>Métabolique et nutritionnel</b> : dénutrition, hypophosphatémie, hypothyroïdie, alcalose métabolique.</li></ul>
+<h4>Stratégie</h4>
+<ul><li>Une démarche systématique et quotidienne : traiter chaque cause, alléger la sédation, mobiliser tôt.</li>
+<li>Patients à haut risque d'échec d'extubation : VNI ou oxygène à haut débit alternés avec la VNI après l'extubation (hypercapniques, cardiaques).</li></ul>
+<h4>Trachéotomie</h4>
+<ul><li>TracMan (2013) : une trachéotomie précoce (dans les 4 premiers jours) n'a pas réduit la mortalité à 30 jours par rapport à une trachéotomie tardive (après 10 jours).</li>
+<li>Elle se discute dans le sevrage prolongé, les troubles de la déglutition ou de la toux, et pour le confort ; le plus souvent par voie percutanée au lit.</li></ul>`}
+];
+
+const QB=[
+// ---- c1
+{c:'c1',q:"À quel moment juge-t-on qu'un SDRA est sévère pour indiquer le décubitus ventral ?",o:[["Après 12 à 24 heures d'optimisation de la ventilation",1],["Sur le premier gaz du sang réalisé après l'intubation",0],["Seulement après 72 heures d'évolution sous ventilation",0],["Dès que la FiO₂ dépasse 40 % chez un patient intubé",0]],e:"Une partie des patients s'améliore avec l'optimisation : c'est la P/F persistante qui compte."},
+{c:'c1',q:"Pplat à 32 cmH₂O avec un Vt de 6 mL/kg de poids prédit. Que faire du Vt ?",o:[["Le baisser, jusqu'à 4 mL/kg si besoin",1],["Le garder à 6, car c'est la cible recommandée",0],["L'augmenter pour mieux recruter le poumon",0],["Le passer à 8 et baisser la PEP pour compenser",0]],e:"Le Vt de 6 mL/kg est un point de départ ; la limite de Pplat prime, au prix d'une hypercapnie permissive."},
+{c:'c1',q:"Comment réduire l'hypercapnie sans augmenter les pressions dans un SDRA sévère ?",o:[["Réduire l'espace mort : humidificateur chauffant, raccords courts",1],["Augmenter le Vt à 8 mL/kg en acceptant une Pplat à 35 cmH₂O",0],["Baisser la fréquence pour allonger le temps d'expiration du patient",0],["Augmenter la PEP pour améliorer l'élimination alvéolaire du CO₂",0]],e:"Le filtre échangeur et les raccords ajoutent un espace mort qui pèse lourd quand le Vt est petit."},
+{c:'c1',q:"Quels sont des facteurs de risque de cœur pulmonaire aigu dans le SDRA ?",o:[["Pneumonie, P/F basse, pression motrice élevée, hypercapnie",1],["Obésité, PEP basse, alcalose respiratoire, sédation profonde",0],["Âge jeune, compliance normale, PaCO₂ basse, décubitus ventral",0],["Hypothermie, anémie, Vt de 6 mL/kg, FR basse",0]],e:"Ce sont les éléments du score de risque de Mekontso Dessap (2016)."},
+{c:'c1',q:"Échographie : VD dilaté avec septum paradoxal chez un SDRA sévère. Quelle mesure ventilatoire ?",o:[["Baisser la pression motrice, limiter l'hypercapnie, discuter le ventral",1],["Augmenter la PEP de 5 cmH₂O pour recruter et soulager le ventricule droit",0],["Augmenter le Vt pour corriger l'hypercapnie, quelle que soit la Pplat",0],["Ne rien changer : la ventilation n'a pas d'effet sur le ventricule droit",0]],e:"Le VD souffre de la pression transpulmonaire et de l'hypercapnie ; le décubitus ventral le soulage."},
+{c:'c1',q:"Quelle place pour le monoxyde d'azote inhalé dans le SDRA sévère ?",o:[["Traitement de sauvetage transitoire, sans bénéfice démontré sur la survie",1],["Traitement de première intention, qui réduit la mortalité dans les essais",0],["Contre-indiqué dans tous les cas, car il aggrave l'hypoxémie",0],["Traitement de référence de l'hypercapnie, avant tout autre réglage",0]],e:"Il peut servir de pont (décubitus ventral, ECMO, transfert)."},
+{c:'c1',q:"Après optimisation, P/F 95 sous FiO₂ 0,8 et PEP 12. Quelle est l'étape suivante ?",o:[["Décubitus ventral, séances d'au moins 16 heures",1],["ECMO veino-veineuse immédiate, sans autre étape",0],["Manœuvre de recrutement prolongée à 45 cmH₂O",0],["Ventilation à haute fréquence par oscillation",0]],e:"Le décubitus ventral vient avant l'ECMO, sauf hypoxémie extrême ou contre-indication."},
+{c:'c1',q:"Quelle fréquence respiratoire peut-on atteindre dans un SDRA sévère hypercapnique ?",o:[["Jusqu'à 30 à 35 /min, en vérifiant l'auto-PEP",1],["Jamais plus de 20 /min, pour éviter le volotraumatisme",0],["Jusqu'à 50 /min, sans limite tant que le pH monte",0],["La fréquence n'a pas d'effet sur la PaCO₂ dans le SDRA",0]],e:"Au-delà, le temps expiratoire devient trop court et l'espace mort relatif augmente."},
+{c:'c1',q:"Les manœuvres de recrutement prolongées à haute pression dans le SDRA :",o:[["Ne sont pas recommandées en routine",1],["Sont recommandées toutes les quatre heures",0],["Remplacent le décubitus ventral",0],["Sont le préalable obligatoire à l'ECMO",0]],e:"Elles exposent au barotraumatisme et à l'instabilité hémodynamique (ART, 2017)."},
+{c:'c1',q:"Pourquoi faut-il discuter l'ECMO tôt avec un centre expert ?",o:[["Parce que le bénéfice diminue après 7 à 10 jours de ventilation agressive",1],["Parce que l'ECMO doit être posée avant toute ventilation protectrice",0],["Parce que le décubitus ventral est contre-indiqué en attendant l'ECMO",0],["Parce que le transfert est impossible une fois le patient intubé",0]],e:"Une ventilation invasive prolongée avant l'ECMO est associée à un moins bon pronostic ; le transfert peut nécessiter une équipe mobile."},
+// ---- c2
+{c:'c2',q:"Quels étaient les critères de gravité pour inclure un patient dans PROSEVA ?",o:[["P/F < 150 sous FiO₂ ≥ 0,6, PEP ≥ 5 et Vt 6 mL/kg",1],["P/F < 300 sous FiO₂ ≥ 0,4 et PEP ≥ 5 cmH₂O",0],["P/F < 100 sous FiO₂ 1 et PEP ≥ 15 cmH₂O",0],["PaCO₂ > 60 mmHg avec un pH inférieur à 7,25",0]],e:"Après 12 à 24 heures de stabilisation sous ventilation protectrice."},
+{c:'c2',q:"Quelle durée minimale pour une séance de décubitus ventral selon PROSEVA ?",o:[["16 heures consécutives",1],["4 heures consécutives",0],["8 heures consécutives",0],["24 heures obligatoires",0]],e:"Les séances longues expliquent probablement le bénéfice par rapport aux essais antérieurs."},
+{c:'c2',q:"Quelle était la mortalité à 28 jours dans PROSEVA ?",o:[["16 % en décubitus ventral contre 32,8 %",1],["32 % en décubitus ventral contre 35 %",0],["8 % en décubitus ventral contre 12 %",0],["45 % en décubitus ventral contre 60 %",0]],e:"Un patient sauvé pour six patients traités environ."},
+{c:'c2',q:"Pourquoi la ventilation est-elle plus homogène en décubitus ventral ?",o:[["Le cœur et les viscères ne compriment plus les régions dorsales",1],["Le volume courant augmente automatiquement dans cette position",0],["La PEP réglée est beaucoup mieux transmise aux régions ventrales",0],["La perfusion se déplace entièrement vers les régions ventrales",0]],e:"Les régions dorsales, les plus nombreuses, se recrutent ; la perfusion reste surtout dorsale."},
+{c:'c2',q:"Quel critère d'arrêt des séances était utilisé dans PROSEVA ?",o:[["P/F ≥ 150 avec PEP ≤ 10 et FiO₂ ≤ 0,6, 4 heures après le retour en dorsal",1],["P/F ≥ 300 dès le retournement, quels que soient la PEP et la FiO₂ réglées",0],["Une seule séance de 16 heures, quelle que soit l'évolution de la P/F",0],["P/F stable pendant 1 heure en décubitus ventral, sous n'importe quelle FiO₂",0]],e:"Les séances sont répétées chaque jour tant que ce critère n'est pas atteint."},
+{c:'c2',q:"Laquelle est une contre-indication majeure au décubitus ventral ?",o:[["Une hypertension intracrânienne",1],["Une ECMO veino-veineuse en cours",0],["Une nutrition entérale continue",0],["Un cathéter artériel fémoral",0]],e:"L'ECMO n'est pas une contre-indication ; la nutrition entérale peut être poursuivie."},
+{c:'c2',q:"La P/F ne s'améliore pas pendant la séance de décubitus ventral. Que conclure ?",o:[["Le bénéfice reste possible : il ne dépend pas que de l'oxygénation",1],["Le décubitus ventral est inutile et doit être définitivement arrêté",0],["Il faut prolonger la séance au-delà de 48 heures sans interruption",0],["L'ECMO est formellement contre-indiquée chez ce patient",0]],e:"La réduction du stress pulmonaire et l'effet sur le VD peuvent bénéficier aux non-répondeurs."},
+{c:'c2',q:"Quelle complication surveiller particulièrement en décubitus ventral ?",o:[["Les escarres du visage et le déplacement de la sonde",1],["L'hypothermie et l'hyperkaliémie à chaque séance",0],["La surcharge hydrosodée liée au retournement",0],["L'hypoglycémie liée à l'arrêt de la nutrition",0]],e:"Protection des points d'appui et vérification de la sonde à chaque retournement."},
+{c:'c2',q:"Combien de soignants faut-il au minimum pour retourner un patient intubé ?",o:[["Quatre à cinq, dont une personne à la tête",1],["Un seul soignant entraîné, à la tête du lit",0],["Deux soignants, quelle que soit la corpulence",0],["Une dizaine, avec un anesthésiste obligatoire",0]],e:"La personne à la tête commande le retournement et sécurise la sonde."},
+{c:'c2',q:"Le décubitus ventral sous ECMO veino-veineuse :",o:[["Est possible, sans accélération du sevrage de l'ECMO dans PRONECMO",1],["Est formellement contre-indiqué à cause des canules fémorales",0],["Est obligatoire chaque jour tant que l'ECMO est maintenue",0],["A montré une baisse de mortalité de 50 % dans PRONECMO",0]],e:"PRONECMO (2023) n'a pas montré de réduction du délai de sevrage de l'ECMO."},
+// ---- c3
+{c:'c3',q:"Lequel est un critère d'ECMO veino-veineuse issu de l'essai EOLIA ?",o:[["P/F < 50 mmHg pendant plus de 3 heures",1],["P/F < 150 mmHg pendant plus de 1 heure",0],["P/F < 200 mmHg pendant plus de 24 heures",0],["PaCO₂ > 45 mmHg pendant plus de 2 heures",0]],e:"Les autres critères : P/F < 80 pendant plus de 6 h, ou pH < 7,25 avec PaCO₂ ≥ 60 pendant plus de 6 h."},
+{c:'c3',q:"Le critère hypercapnique d'EOLIA s'applique avec quels réglages ?",o:[["FR augmentée à 35 /min et Pplat maintenue ≤ 32 cmH₂O",1],["FR limitée à 20 /min et Pplat maintenue ≤ 25 cmH₂O",0],["Vt de 8 mL/kg et PEP limitée à 5 cmH₂O",0],["N'importe quels réglages, sans optimisation préalable",0]],e:"L'hypercapnie doit persister malgré une ventilation optimisée."},
+{c:'c3',q:"Quels étaient les résultats d'EOLIA (2018) ?",o:[["Mortalité à 60 jours 35 % contre 46 %, différence non significative",1],["Mortalité à 60 jours 20 % contre 60 %, différence très significative",0],["Mortalité à 60 jours identique, 46 % dans chaque groupe",0],["Mortalité plus élevée sous ECMO, 55 % contre 35 %",0]],e:"28 % des patients contrôles ont reçu une ECMO de sauvetage, ce qui a dilué la différence."},
+{c:'c3',q:"Quelle ventilation sous ECMO dans EOLIA ?",o:[["Pplat ≤ 24, PEP ≥ 10, FR 10 à 30, FiO₂ 0,3 à 0,5",1],["Pplat ≤ 30, PEP ≥ 5, FR 20 à 35, FiO₂ 0,8 à 1",0],["Vt 8 mL/kg, PEP ≥ 15, FR 25, FiO₂ maximale",0],["Respirateur débranché pendant toute l'ECMO",0]],e:"Le Vt moyen est passé de 6 à 3,5 mL/kg : c'est le repos pulmonaire."},
+{c:'c3',q:"Sous ECMO VV, quel réglage corrige surtout la PaCO₂ ?",o:[["Le débit du gaz de balayage",1],["La FdO₂ de la membrane",0],["Le débit sanguin de l'ECMO",0],["La FiO₂ du respirateur",0]],e:"Le CO₂ diffuse facilement : son élimination dépend du balayage."},
+{c:'c3',q:"Sous ECMO VV, la SpO₂ baisse alors que le débit d'ECMO est stable. Quelle cause rechercher ?",o:[["Un débit cardiaque qui augmente : moins de sang oxygéné",1],["Un balayage trop élevé qui retire trop de CO₂ du sang",0],["Une PEP trop basse sur le respirateur, seule en cause",0],["Une FR trop élevée sur le respirateur, seule en cause",0]],e:"Fièvre, agitation, sepsis : si le débit cardiaque dépasse largement le débit d'ECMO, la saturation baisse. Penser aussi à la recirculation."},
+{c:'c3',q:"Pourquoi garder une PEP d'au moins 10 cmH₂O sous ECMO ?",o:[["Pour limiter le collapsus pulmonaire pendant le repos ventilatoire",1],["Pour augmenter le débit d'ECMO grâce à la pression thoracique",0],["Pour corriger l'hypercapnie à la place du gaz de balayage",0],["Parce que la membrane ne fonctionne pas sans PEP élevée",0]],e:"Un poumon totalement collabé récupère moins bien et se complique d'atélectasies."},
+{c:'c3',q:"Quelle est une contre-indication fréquente à l'ECMO VV pour SDRA ?",o:[["Une ventilation invasive > 7 à 10 jours",1],["Un âge de plus de 40 ans au moment du SDRA",0],["Une hypercapnie isolée et réfractaire",0],["Une pneumonie grippale documentée en PCR",0]],e:"Comme l'impossibilité d'anticoaguler ou une comorbidité au pronostic défavorable."},
+{c:'c3',q:"Comment teste-t-on la possibilité de sevrer une ECMO VV ?",o:[["En coupant le balayage, avec une ventilation protectrice",1],["En arrêtant la pompe pendant une heure sous contrôle",0],["En baissant le débit sanguin à 0,5 L/min d'emblée",0],["En retirant une canule et en observant le patient",0]],e:"Sans balayage, la membrane n'échange plus : le poumon natif doit assurer seul les échanges."},
+{c:'c3',q:"Où l'ECMO VV doit-elle être réalisée selon les recommandations ?",o:[["Dans un centre expert, éventuellement après transfert",1],["Dans toute réanimation, sans condition particulière",0],["Seulement au bloc opératoire de chirurgie cardiaque",0],["Seulement dans les centres de pédiatrie spécialisés",0]],e:"Le volume d'activité du centre est associé au pronostic ; une équipe mobile peut canuler sur place."},
+// ---- c4
+{c:'c4',q:"SDRA en VC : la Ppic passe de 30 à 45, la Pplat de 26 à 40, la PAM chute. Première hypothèse ?",o:[["Un pneumothorax compressif",1],["Un bouchon dans la sonde",0],["Une fuite au ballonnet",0],["Un auto-déclenchement",0]],e:"Ppic et Pplat montent ensemble (compliance), avec un retentissement hémodynamique."},
+{c:'c4',q:"Quel examen confirme le plus vite un pneumothorax au lit ?",o:[["L'échographie pleurale",1],["La radiographie de face",0],["Le scanner thoracique",0],["La fibroscopie bronchique",0]],e:"Abolition du glissement pleural, absence de lignes B, point poumon."},
+{c:'c4',q:"Pneumothorax sous tension avec collapsus. Que faire ?",o:[["Exsuffler puis drainer sans attendre la radiographie",1],["Demander une radiographie avant tout autre geste",0],["Augmenter la PEP pour réexpandre le poumon",0],["Remplir de 2 litres en attendant le scanner",0]],e:"C'est une urgence vitale : le diagnostic est clinique et échographique."},
+{c:'c4',q:"Drain thoracique qui bulle en continu, Vt expiré nettement inférieur au Vt insufflé. Diagnostic ?",o:[["Une fistule bronchopleurale",1],["Un bouchon muqueux distal",0],["Une intubation sélective",0],["Un cœur pulmonaire aigu",0]],e:"L'air insufflé fuit par la plèvre et le drain."},
+{c:'c4',q:"Comment ventiler un patient avec une fistule bronchopleurale ?",o:[["Limiter les pressions et l'aspiration du drain",1],["Augmenter la PEP pour fermer la fistule par compression",0],["Augmenter le Vt pour compenser exactement la fuite",0],["Clamper le drain pour supprimer complètement la fuite",0]],e:"La fuite dépend de la pression transpulmonaire ; clamper exposerait au pneumothorax compressif."},
+{c:'c4',q:"SDRA : l'hypoxémie s'aggrave chaque fois qu'on monte la PEP. Que suspecter ?",o:[["Un shunt par foramen ovale ouvert par la hausse des pressions droites",1],["Un recrutement insuffisant : il faut monter encore la PEP de 5 cmH₂O",0],["Une hypercapnie qui gêne la diffusion de l'oxygène dans l'alvéole",0],["Une erreur de mesure de la SpO₂ due à la vasoconstriction périphérique",0]],e:"L'échographie avec épreuve de contraste le confirme ; on limite alors la PEP et on protège le VD."},
+{c:'c4',q:"Hypotension et hypoxémie brutales sans modification des pressions du respirateur. Que chercher ?",o:[["Un cœur pulmonaire aigu ou une embolie pulmonaire à l'échographie",1],["Un bouchon dans la sonde par une aspiration trachéale immédiate",0],["Une intubation sélective en retirant la sonde de 3 cm",0],["Un pneumothorax en augmentant la PEP de 5 cmH₂O",0]],e:"Mécanique respiratoire inchangée : la cause est vasculaire ou cardiaque."},
+{c:'c4',q:"Hypercapnie qui s'aggrave sans changement de ventilation minute. Quelle cause chercher ?",o:[["Plus d'espace mort ou plus de production de CO₂",1],["Une baisse de la FiO₂ réglée sur le respirateur",0],["Une hausse de la PEP de 2 cmH₂O la veille",0],["Une baisse de l'hémoglobine de 1 g/dL sur 24 heures",0]],e:"Embolie, hypovolémie, surdistension, filtre, fièvre, nutrition excessive."},
+{c:'c4',q:"Pendant un transport, chute brutale de l'EtCO₂ à zéro. Première hypothèse ?",o:[["Une extubation ou une déconnexion",1],["Une hyperventilation par le ballon",0],["Une hypothermie du patient",0],["Une baisse de la FiO₂ délivrée",0]],e:"Vérifier la sonde et le circuit ; si la sonde est en place, penser à l'arrêt circulatoire."},
+{c:'c4',q:"Quelle démarche devant toute dégradation brutale d'un patient ventilé ?",o:[["Pause inspiratoire, auscultation puis échographie au lit",1],["Approfondir la sédation et attendre le prochain gaz du sang",0],["Augmenter la FiO₂ à 100 % et demander un scanner en urgence",0],["Changer de respirateur avant toute évaluation du patient",0]],e:"La pause oriente vers une cause résistive ou élastique ; l'échographie tranche vite."},
+// ---- c5
+{c:'c5',q:"Comment définit-on un sevrage difficile ?",o:[["Jusqu'à trois épreuves ou jusqu'à 7 jours après la première",1],["Échec de la première épreuve suivi d'une trachéotomie",0],["Plus de trois épreuves ou plus de 7 jours de sevrage",0],["Toute ventilation invasive de plus de 48 heures",0]],e:"Au-delà de trois épreuves ou de 7 jours, on parle de sevrage prolongé."},
+{c:'c5',q:"Quelle proportion de patients a un sevrage prolongé ?",o:[["Environ 6 à 15 %",1],["Environ 50 à 60 %",0],["Moins de 1 %",0],["Environ 80 %",0]],e:"Le sevrage difficile concerne environ 30 à 40 % des patients."},
+{c:'c5',q:"Quel mécanisme explique l'œdème pulmonaire de sevrage ?",o:[["Le passage en ventilation spontanée augmente le retour veineux et la postcharge du VG",1],["La PEP de l'épreuve comprime les capillaires pulmonaires et provoque l'œdème",0],["L'aide inspiratoire de 7 cmH₂O distend l'alvéole et rompt la membrane",0],["L'arrêt de la sédation fait baisser la pression artérielle systémique",0]],e:"La pression intrathoracique devient négative : la charge du cœur gauche augmente brutalement."},
+{c:'c5',q:"Quels éléments orientent vers un œdème pulmonaire de sevrage pendant l'épreuve ?",o:[["Pressions de remplissage et BNP en hausse, hémoconcentration",1],["Baisse de la PaCO₂, alcalose respiratoire, FR stable sous 20",0],["Fièvre, hyperleucocytose et sécrétions purulentes",0],["Baisse du Vt sans aucun changement cardiovasculaire associé",0]],e:"E/e' qui monte, BNP qui augmente, protides ou hémoglobine qui montent par hémoconcentration."},
+{c:'c5',q:"Comment traiter un œdème pulmonaire de sevrage ?",o:[["Diurétiques, vasodilatateurs, FC contrôlée, puis réessayer",1],["Trachéotomie immédiate pour raccourcir l'espace mort",0],["Remplissage vasculaire pour améliorer le débit cardiaque",0],["Prolongation de la sédation profonde pendant une semaine",0]],e:"Une fois la cause cardiaque traitée, une nouvelle épreuve réussit souvent."},
+{c:'c5',q:"Comment rechercher une dysfonction diaphragmatique au lit ?",o:[["Échographie : excursion, épaississement",1],["Radiographie de thorax en inspiration forcée",0],["Spirométrie au lit en position assise",0],["Électromyogramme systématique des membres",0]],e:"Une faible fraction d'épaississement est associée à l'échec du sevrage."},
+{c:'c5',q:"Qu'a montré l'essai TracMan (2013) ?",o:[["Pas de baisse de mortalité à 30 jours avec la trachéotomie précoce",1],["Une baisse de mortalité de moitié avec la trachéotomie précoce",0],["Plus de pneumonies avec la trachéotomie tardive après 10 jours",0],["Une mortalité plus élevée avec la trachéotomie tardive",0]],e:"Trachéotomie dans les 4 premiers jours contre après 10 jours : pas de différence de mortalité."},
+{c:'c5',q:"Quand discuter une trachéotomie ?",o:[["Sevrage prolongé, troubles de déglutition ou de toux",1],["Systématiquement au 3e jour de ventilation invasive",0],["Uniquement après un arrêt cardiaque récupéré, au 2e jour",0],["Jamais en réanimation, seulement en chirurgie ORL",0]],e:"Elle facilite le sevrage, le confort et la mobilisation ; souvent percutanée au lit."},
+{c:'c5',q:"Quelle cause métabolique peut entretenir un échec de sevrage ?",o:[["Une hypophosphatémie sévère",1],["Une hyperkaliémie modérée",0],["Une hypernatrémie modérée",0],["Une hypercalcémie modérée",0]],e:"Comme la dénutrition, l'hypothyroïdie ou l'alcalose métabolique, qui diminue la commande ventilatoire."},
+{c:'c5',q:"Quel support après l'extubation chez un patient hypercapnique à haut risque ?",o:[["VNI, alternée avec l'oxygène à haut débit",1],["Oxygène aux lunettes à faible débit, sans autre support",0],["Aucun support, pour ne pas fatiguer le patient",0],["Une réintubation programmée à 48 heures, par sécurité",0]],e:"La VNI préventive réduit l'échec d'extubation chez les patients hypercapniques."}
+];
+
+// ===== Exercices =====
+const pbw=(sex,h)=>(sex==='F'?45.5:50)+0.91*(h-152.4);
+const r5=x=>Math.round(x/5)*5,rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const crit=(label,ok)=>({label,ok});
+const f1=x=>x.toFixed(1).replace('.',','),f0=x=>Math.round(x),f2=x=>x.toFixed(2).replace('.',',');
+
+const EX={
+c1:(v)=>{const h=v?Math.round(rnd(165,188)):176,sex=v?pick(['H','F']):'H',p=pbw(sex,h),C=v?+rnd(0.021,0.025).toFixed(3):0.022;
+ const P={sex,h,w:Math.round(p+20),R:12,C,Vd:0.2,K:210,hco3:26,pf:75,gain:6,popt:14,over:5,pam:78};
+ return {title:'SDRA sévère : la reprise méthodique',alarm:40,
+  ctx:`${sex==='H'?'Homme':'Femme'} de 57 ans, ${h} cm, SDRA sur pneumonie grippale depuis 18 heures, sédaté(e). Réglages hérités de la nuit : Vt réglé sur le poids réel, PEP 8, FiO₂ 90 %. P/F autour de 80.`,
+  task:"Reprenez la ventilation : Vt de 4 à 6,5 mL/kg de poids prédit, Pplat ≤ 30 et pression motrice ≤ 15 (vérifiées par les pauses), pH ≥ 7,20, SpO₂ 88 à 95 %. Puis décidez de l'étape suivante.",
+  P,S:{mode:'VC',Vt:r5((p+20)*7),FR:18,Q:60,Ti:1.0,PEP:8,FiO2:0.9,trig:2},
+  diag:{q1:"Après optimisation, la P/F reste inférieure à 150. Quelle est l'étape suivante ?",dx:[["Décubitus ventral, séances d'au moins 16 heures",1],["ECMO veino-veineuse immédiate, sans autre étape",0],["Manœuvre de recrutement prolongée à 45 cmH₂O",0],["Attendre 72 heures avant toute nouvelle mesure",0]],why:"P/F < 150 sous FiO₂ ≥ 0,6 et PEP ≥ 5 après optimisation : c'est l'indication de PROSEVA.",hint:"Relisez le tableau des étapes du cours."},
+  check(S,m,st){const vk=S.Vt/p,dp=m.pplat!=null&&m.peptot!=null?m.pplat-m.peptot:null;return [
+   crit(`Vt entre 4 et 6,5 mL/kg de poids prédit (actuellement ${f1(vk)})`,vk>=3.95&&vk<=6.55),
+   crit(`Pplat ≤ 30 cmH₂O (${m.pplat==null?'pause à faire':f0(m.pplat)})`,m.pplat!=null&&m.pplat<=30.4),
+   crit(`Pression motrice ≤ 15 cmH₂O (${dp==null?'pauses à faire':f0(dp)})`,dp!=null&&dp<=15.4),
+   crit(`pH ≥ 7,20 (actuellement ${f2(m.ph)})`,m.ph>=7.195),
+   crit(`SpO₂ entre 88 et 95 % (actuellement ${f0(m.spo2)} %)`,m.spo2>=87.5&&m.spo2<=95.5),
+   crit('Étape suivante identifiée',st.dxOk)];},
+  debrief:"Vt abaissé sur le poids prédit, PEP remontée (le poumon est recrutable), fréquence augmentée pour le pH : c'est la reprise méthodique. Si la P/F reste sous 150 sous FiO₂ ≥ 0,6, le décubitus ventral s'impose ; l'ECMO se discute ensuite, avec un centre expert."};},
+c2:(v)=>{const h=v?Math.round(rnd(160,185)):170,sex=v?pick(['H','F']):'F',p=pbw(sex,h);
+ const P={sex,h,w:Math.round(p+15),R:12,C:0.03,Vd:0.18,K:200,hco3:27,pf:200,gain:4,popt:12,over:5,pam:80};
+ return {title:'Seize heures de décubitus ventral',alarm:40,
+  ctx:`${sex==='H'?'Homme':'Femme'} de 49 ans, ${h} cm, SDRA sévère, en décubitus ventral depuis 16 heures. FiO₂ toujours à 80 % alors que la SpO₂ est à 99 %.`,
+  task:"Ajustez l'oxygène : SpO₂ entre 88 et 95 % avec une FiO₂ ≤ 60 %, sans quitter la ventilation protectrice (Pplat ≤ 30 vérifiée). Puis décidez de la suite des séances.",
+  P,S:{mode:'VC',Vt:r5(p*6),FR:26,Q:60,Ti:1.0,PEP:12,FiO2:0.8,trig:2},
+  diag:{q1:"De retour en décubitus dorsal, 4 heures plus tard : P/F 135 sous PEP 12 et FiO₂ 0,6. Que faire ?",dx:[["Reprendre une séance de décubitus ventral le jour même",1],["Arrêter définitivement : la première séance a suffi",0],["Passer à l'ECMO, puisque le décubitus a échoué",0],["Attendre 48 heures avant de décider de la suite",0]],why:"Le critère d'arrêt (P/F ≥ 150 avec PEP ≤ 10 et FiO₂ ≤ 0,6, 4 heures après le retour) n'est pas atteint : on poursuit les séances quotidiennes.",hint:"Rappelez-vous le critère d'arrêt de PROSEVA."},
+  check(S,m,st){return [
+   crit(`SpO₂ entre 88 et 95 % (actuellement ${f0(m.spo2)} %)`,m.spo2>=87.5&&m.spo2<=95.5),
+   crit(`FiO₂ ≤ 60 % (actuellement ${f0(S.FiO2*100)} %)`,S.FiO2<=0.605),
+   crit(`Vt ≤ 6,5 mL/kg de poids prédit (actuellement ${f1(S.Vt/p)})`,S.Vt/p<=6.55),
+   crit(`Pplat ≤ 30 cmH₂O (${m.pplat==null?'pause à faire':f0(m.pplat)})`,m.pplat!=null&&m.pplat<=30.4),
+   crit('Suite des séances décidée',st.dxOk)];},
+  debrief:"En décubitus ventral, l'oxygénation s'améliore souvent : on désescalade la FiO₂ pour éviter l'hyperoxie. On répète les séances chaque jour jusqu'à ce que, 4 heures après le retour en dorsal, la P/F reste ≥ 150 avec PEP ≤ 10 et FiO₂ ≤ 0,6."};},
+c3:(v)=>{const h=v?Math.round(rnd(165,185)):178,sex=v?pick(['H','F']):'H',p=pbw(sex,h),C=v?+rnd(0.014,0.018).toFixed(3):0.016;
+ const P={sex,h,w:Math.round(p+10),R:12,C,Vd:0.15,K:45,hco3:26,pf:210,gain:1,popt:12,over:2,pam:76};
+ return {title:'Ventiler sous ECMO veino-veineuse',alarm:40,
+  ctx:`${sex==='H'?'Homme':'Femme'} de 44 ans, ${h} cm, SDRA sévère, ECMO VV posée il y a une heure (débit 4,5 L/min, balayage 6 L/min, FdO₂ 100 %). Le respirateur a gardé les réglages d'avant l'ECMO.`,
+  task:"Mettez le poumon au repos selon le protocole d'EOLIA : Pplat ≤ 24 cmH₂O (vérifiée), PEP ≥ 10, FR entre 10 et 30, FiO₂ ≤ 50 %, avec une SpO₂ ≥ 88 % et un pH ≥ 7,30 (l'ECMO assure l'élimination du CO₂).",
+  P,S:{mode:'VC',Vt:r5(p*6),FR:32,Q:60,Ti:0.8,PEP:8,FiO2:1.0,trig:2},
+  check(S,m,st){return [
+   crit(`Pplat ≤ 24 cmH₂O (${m.pplat==null?'pause à faire':f0(m.pplat)})`,m.pplat!=null&&m.pplat<=24.4),
+   crit(`PEP ≥ 10 cmH₂O (actuellement ${S.PEP})`,S.PEP>=10),
+   crit(`FR entre 10 et 30 /min (actuellement ${S.FR})`,S.FR>=10&&S.FR<=30),
+   crit(`FiO₂ ≤ 50 % (actuellement ${f0(S.FiO2*100)} %)`,S.FiO2<=0.505),
+   crit(`SpO₂ ≥ 88 % (actuellement ${f0(m.spo2)} %)`,m.spo2>=87.5),
+   crit(`pH ≥ 7,30 (actuellement ${f2(m.ph)})`,m.ph>=7.295)];},
+  debrief:"Sous ECMO, le Vt descend souvent autour de 3 à 4 mL/kg : c'est le repos pulmonaire. L'oxygénation dépend surtout du débit d'ECMO, le CO₂ du balayage. Une PEP d'au moins 10 limite le collapsus complet du poumon."};},
+c4:(v)=>{const P={sex:'H',h:180,w:85,R:12,C:0.015,Vd:0.2,K:200,hco3:24,pf:85,gain:2,popt:12,pam:52};
+ return {title:'Un SDRA qui se dégrade brutalement',alarm:40,
+  ctx:"Homme de 63 ans, 180 cm, SDRA au 6e jour, en VC. Depuis cinq minutes : alarme de pression haute, SpO₂ qui chute, PAM à 52 mmHg. À l'auscultation, le murmure semble diminué à droite.",
+  task:"Faites la mesure qui oriente, identifiez la cause, puis choisissez la conduite.",
+  P,S:{mode:'VC',Vt:440,FR:24,Q:60,Ti:1.0,PEP:12,FiO2:1.0,trig:2},lock:true,
+  diag:{q1:'Quelle est la cause la plus probable ?',dx:[["Un pneumothorax compressif droit",1],["Un bouchon muqueux dans la sonde",0],["Une fuite importante au ballonnet",0],["Une PEP intrinsèque par fréquence excessive",0]],why:"Ppic et Pplat élevées ensemble, hypotension, asymétrie auscultatoire : barotraumatisme.",hint:"Faites la pause télé-inspiratoire : la Pplat est-elle haute ?",
+   q2:'Quelle conduite ?',act:[["Exsuffler puis drainer, sans attendre la radiographie",1],["Demander une radiographie avant tout autre geste",0],["Augmenter la PEP pour réexpandre le poumon droit",0],["Aspirer la sonde et administrer un bronchodilatateur",0]],
+   fix:{C:0.03,pam:78,pf:150},why2:"Patient instable : le geste passe avant l'imagerie ; l'échographie peut confirmer en une minute.",hint2:"Le patient est en collapsus : peut-on attendre ?",fixTxt:"Exsufflation à droite : sifflement d'air, la PAM remonte, la Pplat redescend. Drain thoracique posé."},
+  check(S,m,st){return [crit('Pause télé-inspiratoire faite avant de conclure',!!st.piAtDx),crit('Cause identifiée',st.dxOk),crit('Conduite adaptée',st.actOk)];},
+  debrief:"Ppic et Pplat élevées avec collapsus et asymétrie : pneumothorax compressif jusqu'à preuve du contraire. L'échographie confirme en une minute (abolition du glissement, point poumon) ; on exsuffle avant la radiographie si le patient est instable."};},
+c5:(v)=>{const P={sex:'H',h:172,w:88,R:12,C:0.045,Vd:0.16,K:190,hco3:27,pf:260,gain:2,popt:8,pam:84,fc:96,eff:{rate:18,pmax:7,tiN:1.0,adapt:false},sbt:{fail:true}};
+ return {title:'Deuxième épreuve, deuxième échec',alarm:40,
+  ctx:"Homme de 71 ans, 172 cm, cardiopathie ischémique (FEVG 35 %), intubé depuis 9 jours pour une pneumonie guérie. Première épreuve d'hier interrompue à 20 minutes. Ce matin : critères de sevrabilité réunis, bilan entrées-sorties positif de 4 litres depuis l'admission.",
+  task:"Conduisez l'épreuve, décidez au bon moment, puis identifiez la cause la plus probable de l'échec.",
+  P,S:{mode:'AI',AI:10,cyc:25,trig:2,PEP:5,FiO2:0.35},lock:true,
+  diag:{q1:"Pendant l'épreuve : PA 175/95 mmHg, BNP doublé, E/e' de 8 à 17, protides en hausse de 8 %. Quelle cause ?",dx:[["Un œdème pulmonaire de sevrage",1],["Une dysfonction diaphragmatique isolée",0],["Une pneumonie acquise sous ventilation",0],["Une anxiété liée au réveil du patient",0]],why:"Hausse des pressions de remplissage, du BNP et hémoconcentration pendant l'épreuve, chez un cardiaque en surcharge.",hint:"Regardez les signes cardiaques et l'hémoconcentration."},
+  check(S,m,st){const d=st.decision;if(!d)return [crit("Décision prise pendant l'épreuve",false),crit('Cause identifiée',st.dxOk)];
+   const dm=d.m,fs=dm.fr>=35||dm.spo2<90||dm.rsbi>105||dm.fc>=115;
+   return [crit("L'épreuve se déroulait mal : il fallait l'arrêter",d.d==='stop'),crit(`Arrêt décidé sur des critères d'échec (FR ${f0(dm.fr)}, SpO₂ ${f0(dm.spo2)} %, FR/Vt ${f0(dm.rsbi)}, FC ${f0(dm.fc)})`,d.d!=='stop'||fs),crit('Cause identifiée',st.dxOk)];},
+  debrief:"Deux échecs : c'est un sevrage difficile. Ici, œdème pulmonaire de sevrage chez un cardiaque en surcharge : diurétiques, vasodilatateurs, contrôle de la fréquence, puis nouvelle épreuve. Après l'extubation, ce patient à haut risque bénéficiera d'un support non invasif."};}
+};
+const EXAM_EX=['c1','c2','c3','c4','c5'];
+
+// ===== Respirateur intégré, niveau Approfondissement : patient actif, VC / PC / AI =====
+// Équation du mouvement : Paw + Pmus = PEP + R·débit + V/C (V : volume au-dessus du volume de relaxation à la PEP)
+const fmt=(x,d=0)=>x.toFixed(d).replace('.',',');
+const CTL={Vt:['Vt','mL',10,200,900,0],FR:['FR','/min',1,4,40,0],Q:['Débit','L/min',5,20,120,0],Ti:['Ti','s',0.1,0.4,2.5,1],Pi:['P insp','cmH₂O',1,4,40,0],
+  AI:['AI','cmH₂O',1,0,30,0],cyc:['Cyclage','%',5,10,70,0],trig:['Trigger','L/min',0.5,0.5,10,1],PEP:['PEP','cmH₂O',1,0,20,0],FiO2:['FiO₂','%',0.05,0.21,1,0]};
+const MODEKEYS={VC:['Vt','FR','Q','Ti','trig','PEP','FiO2'],PC:['Pi','FR','Ti','trig','PEP','FiO2'],AI:['AI','cyc','trig','PEP','FiO2']};
+const MODENAME={VC:'Volume contrôlé',PC:'Pression contrôlée',AI:'Aide inspiratoire'};
+
+// ---------- moteur (sans interface, testable) ----------
+function makeSim(P0,S0){
+  const P=JSON.parse(JSON.stringify(P0)),S=Object.assign({},S0),E=P.eff||null;
+  if(!P.pbw)P.pbw=pbw(P.sex,P.h);
+  const sim={P,S,E,A:Object.assign({},S),t:0,V:0,phase:'E',tPh:0,lastStart:-99,br:null,want:{pi:false,pe:false},
+    meas:{ppic:null,pplat:null,peptot:null,vte:null},breaths:[],efforts:[],curEff:null,tEff:E?60/E.rate*0.6:0,pepiDyn:0,
+    nSince:0,pi:false,pe:false,sbt:{on:false,min:0},onApply:null};
+  function applyPending(){if(JSON.stringify(sim.A)!==JSON.stringify(S)){sim.A=Object.assign({},S);sim.meas.pplat=sim.meas.peptot=null;sim.pi=sim.pe=false;sim.nSince=0;sim.onApply&&sim.onApply();}}
+  function startBreath(trig){
+    if(sim.br&&sim.br.vt==null)sim.br.vt=sim.br.vdel;
+    applyPending();
+    const b={t:sim.t,trig,vdel:0,vt:null,pk:0,qpk:0,eff:false,hold:sim.want.pi};sim.want.pi=false;
+    if(E&&sim.curEff&&sim.t-sim.curEff.t<E.tiN+0.15){sim.curEff.n++;b.eff=true;}
+    if(trig&&!b.eff)b.auto=true;
+    sim.pepiDyn=Math.max(0,sim.V/P.C);
+    sim.breaths.push(b);while(sim.breaths.length>40)sim.breaths.shift();
+    sim.br=b;sim.phase='I';sim.tPh=0;sim.lastStart=sim.t;sim.nSince++;
+  }
+  function endInsp(){const br=sim.br;br.vt=br.vdel;sim.meas.ppic=br.pk;sim.meas.vte=br.vt*1000;
+    if(E&&E.adapt&&!sim.sbt.on){const dv=E.vtT-br.vt*1000;E.rate=Math.max(E.rmin,Math.min(E.rmax,E.rate+dv*0.004));E.pmax=Math.max(E.pmin||2,Math.min(E.pmaxMax||14,E.pmax+dv*0.003));}
+    sim.phase=br.hold?'HI':'E';sim.tPh=0;}
+  function sbtDrive(){if(!E)return;const f=Math.min(1,sim.sbt.min/25);
+    if(P.sbt.fail){E.rate=22+17*f;E.pmax=9-3.5*f;E.tiN=0.95-0.35*f;}else{E.rate=19+2*f;E.pmax=8;E.tiN=1.0;}}
+  sim.step=function(h){
+    const A=sim.A,R=P.R,C=P.C;let pmus=0;
+    if(E){sim.tEff+=h;if(sim.tEff>=60/E.rate){if(sim.curEff){sim.efforts.push(sim.curEff);while(sim.efforts.length>40)sim.efforts.shift();}sim.tEff=0;sim.curEff={t:sim.t,n:0};}
+      if(sim.tEff<E.tiN)pmus=E.pmax*Math.sin(Math.PI*sim.tEff/E.tiN);}
+    if(sim.sbt.on){sim.sbt.min=Math.min(30,sim.sbt.min+h*0.5);sbtDrive();}
+    let q=0,paw=A.PEP,mark=0;sim.tPh+=h;const V=sim.V;
+    if(sim.phase==='E'){
+      q=(pmus-V/C)/R;
+      const qm=q*60+(P.cardio||0)*Math.sin(2*Math.PI*1.25*sim.t)+(P.leak||0);
+      if(sim.tPh>0.3&&qm>A.trig){startBreath(true);mark=2;}
+      else if((A.mode==='VC'||A.mode==='PC')&&sim.t-sim.lastStart>=60/A.FR){if(sim.want.pe){sim.want.pe=false;sim.phase='HE';sim.tPh=0;}else{startBreath(false);mark=1;}}
+      else if(A.mode==='AI'&&sim.t-sim.lastStart>=20){startBreath(false);mark=1;}
+    }else if(sim.phase==='HE'){q=0;paw=A.PEP+V/C-pmus;if(sim.tPh>=0.6){sim.meas.peptot=A.PEP+V/C;sim.pe=true;startBreath(false);mark=1;}}
+    else if(sim.phase==='HI'){q=0;paw=A.PEP+V/C-pmus;if(sim.tPh>=0.6){sim.meas.pplat=A.PEP+V/C;sim.pi=true;sim.phase='E';sim.tPh=0;}}
+    if(sim.phase==='I'){const B=sim.A,br=sim.br;
+      if(B.mode==='VC'){const Qs=B.Q/60,Vt=B.Vt/1000;
+        if(br.vdel<Vt){q=Qs;paw=R*q+B.PEP+V/C-pmus;}else{q=0;paw=B.PEP+V/C-pmus;}
+        if(sim.tPh>=Math.max(B.Ti,Vt/Qs))endInsp();}
+      else{const Ps=B.mode==='PC'?B.Pi:B.AI,tgt=B.PEP+Ps*Math.min(1,sim.tPh/0.08);
+        q=(tgt+pmus-B.PEP-V/C)/R;if(q<0){q=0;paw=B.PEP+V/C-pmus;}else paw=tgt;
+        br.qpk=Math.max(br.qpk,q);
+        if(B.mode==='PC'){if(sim.tPh>=B.Ti)endInsp();}
+        else if((sim.tPh>0.15&&q<br.qpk*B.cyc/100)||sim.tPh>3)endInsp();}
+      if(q>0&&sim.phase!=='HI')br.vdel+=q*h;
+    }
+    sim.V=Math.max(-0.3,V+q*h);if(sim.br)sim.br.pk=Math.max(sim.br.pk,paw);
+    sim.t+=h;
+    return [paw,q,sim.V,pmus,mark];
+  };
+  sim.run=function(sec,h=0.005){for(let t=0;t<sec;t+=h)sim.step(h);};
+  sim.derived=function(){
+    const A=sim.A,t=sim.t,done=sim.breaths.filter(b=>b.vt!=null&&t-b.t<30);
+    const rec=done.slice(-6),vt=rec.length?rec.reduce((a,b)=>a+b.vt,0)/rec.length:(A.Vt||400)/1000;
+    let fr;const bs=sim.breaths.filter(b=>t-b.t<30);if(bs.length>=3)fr=(bs.length-1)/((bs[bs.length-1].t-bs[0].t)/60);else fr=A.mode==='AI'?(E?E.rate:12):A.FR;
+    const ve=vt*fr,va=Math.max(0.3,fr*(vt-P.Vd)),paco2=Math.min(140,P.K/va),ph=6.1+Math.log10(P.hco3/(0.03*paco2));
+    let pf=P.pf+P.gain*Math.max(-3,Math.min(A.PEP-5,P.popt-5));if(A.PEP>P.popt)pf-=(P.over||4)*(A.PEP-P.popt);
+    const sb=sim.sbt.on&&P.sbt&&P.sbt.fail?Math.min(1,sim.sbt.min/25):0;
+    pf=Math.max(45,pf-110*sb);const pao2=Math.min(600,pf*A.FiO2),spo2=100/(23400/(pao2**3+150*pao2)+1);
+    const etco2=Math.max(8,paco2-4-25*Math.max(0,P.Vd/vt-0.3));
+    const pam=(P.pam||80)-2.2*Math.max(0,sim.pepiDyn-2)+14*sb,fc=(P.fc||90)+30*sb;
+    const ev=sim.efforts.filter(e=>t-e.t<40&&t-e.t>2),ineff=ev.filter(e=>e.n===0).length,dbl=ev.filter(e=>e.n>=2).length,
+      bw=sim.breaths.filter(b=>t-b.t<40),auto=bw.filter(b=>b.auto).length,idx=bw.length+ineff?100*(ineff+dbl+auto)/(bw.length+ineff):0;
+    const endFlow=A.mode==='PC'?100*Math.exp(-A.Ti/(P.R*P.C)):null;
+    return {vt,vtml:vt*1000,vtkg:vt*1000/P.pbw,fr,ve,paco2,ph,pao2,pf,spo2,etco2,pam,fc,pepiDyn:sim.pepiDyn,rsbi:fr/vt,endFlow,
+      asyn:{ineff,dbl,auto,idx,n:bw.length},ppic:sim.meas.ppic,pplat:sim.meas.pplat,peptot:sim.meas.peptot,sbt:sim.sbt.on?sim.sbt.min:null};
+  };
+  sim.startSBT=function(){sim.sbt.on=true;S.mode='AI';S.AI=7;S.PEP=0;S.cyc=25;S.trig=2;};
+  return sim;
+}
+
+// ---------- interface ----------
+function mountVent(root,ex,opt){
+  const sim=makeSim(ex.P,ex.S),P=sim.P,S=sim.S,E=sim.E;
+  const st={gas:false,validated:false,dxOk:false,actOk:false,dxTried:0,actTried:0,decision:null};
+  const lock=!!ex.lock,exam=!!opt.exam,ALARM=ex.alarm||40,modes=ex.modes||[S.mode];
+  root.innerHTML=`<div class="excard"><div class="exhead"><span class="tag">Au respirateur</span><h3>${ex.title}</h3></div>
+  <p>${ex.ctx}</p><p class="task"><b>Objectif.</b> ${ex.task}</p></div>
+  <div class="vent"><div class="vscreen">
+    <div class="alarms"></div>
+    <canvas class="vcv" width="760" height="340"></canvas>
+    <div class="vvals"></div>
+    <div class="vbtns"><button data-a="pi">Pause télé-inspiratoire</button><button data-a="pe">Pause télé-expiratoire</button><button data-a="gas">Gaz du sang</button>${E?'<button data-a="mus" class="mus">Montrer l\'effort du patient</button>':''}<button data-a="frz" class="frz">Figer les courbes</button></div>
+    <div class="gas"></div><div class="sbtbox"></div>
+  </div>
+  <div class="vset"><div class="sethead">Réglages${lock?' <span class="mut">(imposés)</span>':''}</div>
+    ${modes.length>1?`<div class="modes">${modes.map(m=>`<button data-m="${m}" ${lock?'disabled':''}>${MODENAME[m]}</button>`).join('')}</div>`:`<p class="mname">${MODENAME[S.mode]}</p>`}
+    <div class="ctls"></div><div class="pend mut"></div><div class="derived mut"></div>
+  </div></div>
+  ${ex.diag?`<div class="diag"></div>`:''}
+  <div class="exfoot"><button class="primary val">${exam?'Valider cette épreuve (une seule fois)':'Vérifier'}</button><div class="res"></div></div>`;
+  const $=s=>root.querySelector(s);
+  const narrow=root.clientWidth<600,cv=$('.vcv');if(narrow){cv.width=420;cv.height=330;}
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,X0=30,WIN=narrow?8:12;
+  let last=performance.now(),frozen=false,showMus=false,lastVals=0;const disp={spo2:null,etco2:null};
+  const buf=new Array(W-X0).fill(null);let xPrev=-1;
+  sim.onApply=()=>settingsUI();
+  function tick(now){
+    if(!root.isConnected)return;
+    const dt=Math.min(0.1,(now-last)/1000);last=now;
+    if(!frozen){const n=Math.max(1,Math.round(dt/0.005)),h=dt/n;
+      for(let i=0;i<n;i++){const tt=sim.t,s=sim.step(h);const x=Math.floor(((tt%WIN)/WIN)*buf.length);
+        if(x!==xPrev){buf[x]=s;for(let k=1;k<=14;k++)buf[(x+k)%buf.length]=null;xPrev=x;}else if(s[4])buf[x]=s;}
+      const m=sim.derived();if(disp.spo2==null){disp.spo2=m.spo2;disp.etco2=m.etco2;}
+      disp.spo2+=(m.spo2-disp.spo2)*(1-Math.exp(-dt/3));disp.etco2+=(m.etco2-disp.etco2)*(1-Math.exp(-dt/5));}
+    draw();if(now-lastVals>300){lastVals=now;values();}
+    requestAnimationFrame(tick);
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);const A=sim.A;
+    const hP=H*0.42,hQ=H*0.33,hV=H-hP-hQ,pmax=Math.max(40,Math.ceil(((sim.meas.ppic||30)+8)/10)*10);
+    let qmax=60,vmax=0.6;for(const s of buf)if(s){qmax=Math.max(qmax,Math.abs(s[1])*66);vmax=Math.max(vmax,s[2]*1.15);}
+    ctx.font='12px Barlow,sans-serif';ctx.lineWidth=1;
+    const band=(y0,label,col,ticks)=>{ctx.strokeStyle='rgba(147,168,175,.12)';ticks.forEach(([y,l])=>{ctx.beginPath();ctx.moveTo(X0,y);ctx.lineTo(W,y);ctx.stroke();if(l!==null){ctx.fillStyle='#93a8af';ctx.fillText(l,2,y+4);}});ctx.fillStyle=col;ctx.fillText(label,X0+4,y0+13);};
+    const yP=p=>hP-6-(p/pmax)*(hP-22),yQ=q=>hP+hQ/2-(q*60/qmax)*(hQ/2-8),yV=v=>hP+hQ+hV-6-(v/vmax)*(hV-22);
+    band(0,'Paw (cmH₂O)','#ffc53d',[0,10,20,30,40,50,60,70].filter(p=>p<=pmax).map(p=>[yP(p),p%20===0?p:null]));
+    band(hP,'Débit (L/min)','#4fd8ea',[[yQ(0),'0']]);band(hP+hQ,'Volume (mL)','#b4a0ff',[[yV(0),'0']]);
+    const lim=yP(ALARM);ctx.strokeStyle='rgba(255,90,78,.55)';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X0,lim);ctx.lineTo(W,lim);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(255,90,78,.8)';ctx.fillText('limite '+ALARM,W-60,lim-4);
+    const tr=(i,f,col,dash)=>{ctx.strokeStyle=col;ctx.lineWidth=2;if(dash)ctx.setLineDash([4,3]);ctx.beginPath();let pen=false;for(let x=0;x<buf.length;x++){const s=buf[x];if(!s){pen=false;continue;}const y=f(s[i]);if(!pen){ctx.moveTo(X0+x,y);pen=true;}else ctx.lineTo(X0+x,y);}ctx.stroke();ctx.setLineDash([]);};
+    if(showMus&&E){tr(3,yP,'#ff8fc8',true);ctx.fillStyle='#ff8fc8';ctx.fillText('effort du patient (Pmus)',X0+110,13);}
+    tr(0,yP,'#ffc53d');tr(1,yQ,'#4fd8ea');tr(2,yV,'#b4a0ff');
+    for(let x=0;x<buf.length;x++){const s=buf[x];if(s&&s[4]){ctx.fillStyle=s[4]===2?'#5fe0a6':'#93a8af';ctx.beginPath();ctx.moveTo(X0+x,hP-2);ctx.lineTo(X0+x-5,hP+6);ctx.lineTo(X0+x+5,hP+6);ctx.fill();}}
+    const msg=frozen?'Courbes figées':(sim.phase==='HI'||sim.phase==='HE')?'Pause en cours…':(sim.want.pi||sim.want.pe)?'Pause au prochain cycle':'';
+    if(msg){ctx.fillStyle='#e9f1f3';ctx.fillText(msg,W-210,14);}
+  }
+  function values(){
+    const m=sim.derived(),mm=sim.meas,cell=(l,v,u,c)=>`<div${c?` class="${c}"`:''}><small>${l}</small>${v}<em>${u}</em></div>`,dash='—';
+    const dp=mm.pplat!=null&&mm.peptot!=null?fmt(mm.pplat-mm.peptot):dash;
+    $('.vvals').innerHTML=cell('Ppic',mm.ppic!=null?fmt(mm.ppic):dash,'cmH₂O','p')+cell('Pplat',mm.pplat!=null?fmt(mm.pplat):dash,'cmH₂O','p')+cell('PEP totale',mm.peptot!=null?fmt(mm.peptot):dash,'cmH₂O','p')
+      +cell('P motrice',dp,'cmH₂O','p')+cell('Vte',mm.vte!=null?fmt(mm.vte):dash,'mL','v')+cell('FR totale',fmt(m.fr),'/min','q')+cell('VE',fmt(m.ve,1),'L/min','q')
+      +cell('SpO₂',fmt(disp.spo2??m.spo2),'%','s')+cell('EtCO₂',fmt(disp.etco2??m.etco2),'mmHg','s')+cell('PAM',fmt(m.pam),'mmHg','r')+(sim.sbt.on?cell('FC',fmt(m.fc),'/min','r')+cell('FR/Vt',fmt(m.rsbi),'/min/L','q'):'');
+    const al=[];if(mm.ppic!=null&&mm.ppic>ALARM)al.push('Pression haute');if((disp.spo2??100)<89.5)al.push('SpO₂ basse');if(m.pam<60)al.push('PAM basse');if(m.fr>35)al.push('FR haute');
+    if(sim.A.mode==='AI'&&sim.breaths.length&&sim.t-sim.breaths[sim.breaths.length-1].t>15)al.push('Apnée');
+    $('.alarms').innerHTML=al.map(a=>`<span>${a}</span>`).join('');
+    if(P.sbt)sbtUI();
+  }
+  function settingsUI(){
+    root.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+    const keys=(ex.keys&&ex.keys[S.mode])||MODEKEYS[S.mode],box=$('.ctls'),dis=lock||sim.sbt.on;
+    if(box.dataset.mode!==S.mode||box.dataset.dis!==String(dis)){box.dataset.mode=S.mode;box.dataset.dis=String(dis);
+      box.innerHTML=keys.map(k=>{const c=CTL[k];return `<div class="stp" data-k="${k}"><span class="sl">${c[0]}</span><button data-d="-1" ${dis?'disabled':''} aria-label="Diminuer ${c[0]}">−</button><output></output><button data-d="1" ${dis?'disabled':''} aria-label="Augmenter ${c[0]}">+</button></div>`;}).join('');
+      box.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(st.validated&&exam)return;const k=b.closest('.stp').dataset.k,c=CTL[k];
+        let v=+(S[k]+c[2]*b.dataset.d).toFixed(2);v=Math.max(c[3],Math.min(c[4],v));if(k==='FiO2'&&S[k]===0.21&&b.dataset.d>0)v=0.25;if(k==='FiO2'&&v<0.25&&b.dataset.d<0)v=0.21;
+        S[k]=v;st.gas=false;$('.gas').innerHTML='';settingsUI();});}
+    box.querySelectorAll('.stp').forEach(d=>{const k=d.dataset.k,c=CTL[k],v=S[k];d.querySelector('output').textContent=(k==='FiO2'?Math.round(v*100):fmt(v,c[5]))+' '+c[1];});
+    let dv='';
+    if(S.mode==='VC'){const tins=(S.Vt/1000)/(S.Q/60);dv=`Insufflation ${fmt(tins,2)} s · plateau ${fmt(Math.max(0,S.Ti-tins),2)} s`+(S.Ti<tins-0.005?`<br><span class="warn">Débit trop bas pour délivrer le Vt dans le Ti : l'insufflation dure ${fmt(tins,2)} s.</span>`:'');}
+    if(S.mode==='PC')dv=`Pression d'insufflation ${S.PEP+S.Pi} cmH₂O (PEP + P insp)`;
+    if(S.mode==='AI')dv=`Pression pendant l'aide ${S.PEP+S.AI} cmH₂O · fin d'insufflation à ${S.cyc} % du débit de pointe`;
+    $('.derived').innerHTML=dv+`<br>${P.sex==='H'?'Homme':'Femme'} ${P.h} cm, ${P.w} kg · poids prédit ${Math.round(P.pbw)} kg`;
+    $('.pend').textContent=JSON.stringify(sim.A)!==JSON.stringify(S)?'Nouveaux réglages : appliqués au prochain cycle.':'';
+  }
+  const gasTxt=m=>`<b>Gaz du sang</b> (avec les réglages actuels) · pH ${fmt(m.ph,2)} · PaCO₂ ${fmt(m.paco2)} mmHg · PaO₂ ${fmt(m.pao2)} mmHg · P/F ${fmt(m.pf)} · HCO₃⁻ ${P.hco3} mmol/L`;
+  root.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{if(lock||sim.sbt.on||(st.validated&&exam))return;const m=b.dataset.m;if(m===S.mode)return;
+    Object.assign(S,(ex.defaults&&ex.defaults[m])||{});S.mode=m;st.gas=false;$('.gas').innerHTML='';settingsUI();});
+  root.querySelectorAll('.vbtns button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+    if(a==='pi'||a==='pe'){sim.want[a]=true;if(frozen){frozen=false;$('.frz').textContent='Figer les courbes';last=performance.now();}}
+    else if(a==='gas'){st.gas=true;$('.gas').innerHTML=gasTxt(sim.derived());}
+    else if(a==='mus'){showMus=!showMus;b.textContent=showMus?'Masquer l\'effort du patient':'Montrer l\'effort du patient';}
+    else{frozen=!frozen;b.textContent=frozen?'Reprendre le défilement':'Figer les courbes';last=performance.now();}});
+  // ---------- épreuve de ventilation spontanée ----------
+  function sbtUI(){
+    const box=$('.sbtbox');
+    if(!sim.sbt.on){if(!box.querySelector('#sbtGo')){box.innerHTML=`<button class="primary" id="sbtGo">Débuter l'épreuve : AI 7 cmH₂O, PEP 0, 30 minutes</button><p class="mut small">Le temps de l'épreuve est accéléré : 30 minutes en 1 minute.</p>`;
+      box.querySelector('#sbtGo').onclick=()=>{sim.startSBT();settingsUI();box.innerHTML='';};}return;}
+    const mn=sim.sbt.min,f=Math.min(1,mn/25),signs=P.sbt.fail?(f>0.6?'Sueurs, tirage des sterno-cléido-mastoïdiens, respiration abdominale paradoxale.':f>0.3?'Patient anxieux, un peu tachypnéique.':'Patient calme.'):'Patient calme, toux efficace, ordres simples exécutés.';
+    let clk=box.querySelector('.sbtclock');if(!clk){box.innerHTML='<p class="sbtclock"></p><div class="dec"></div>';clk=box.querySelector('.sbtclock');}
+    clk.innerHTML=`<b>Épreuve : ${Math.floor(mn)} min</b> sur 30${mn>=30?' (terminée)':''} · ${signs}`;
+    const dec=box.querySelector('.dec');
+    if(st.decision)return;
+    if(mn<5){dec.innerHTML='<p class="mut small">La décision sera possible à partir de 5 minutes.</p>';return;}
+    if(!dec.querySelector('button')){dec.innerHTML=`<button data-d="ext">Extuber</button> <button data-d="stop">Arrêter l'épreuve et reprendre la ventilation</button>`;
+      dec.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(st.decision)return;st.decision={d:b.dataset.d,min:sim.sbt.min,m:sim.derived()};
+        dec.innerHTML=`<p class="mut">Décision enregistrée à ${Math.floor(st.decision.min)} min : ${b.dataset.d==='ext'?'extubation':'arrêt de l\'épreuve'}. Cliquez sur ${exam?'« Valider »':'« Vérifier »'}.</p>`;});}
+  }
+  if(ex.diag){
+    const D=ex.diag,box=$('.diag'),ask=(key,okKey,title,opts,after)=>{
+      const div=document.createElement('div');div.className='dq';div.innerHTML=`<p class="dqt">${title}</p><div class="choices"></div><div class="fb"></div>`;box.appendChild(div);
+      shuffle(opts.slice()).forEach(o=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>{
+        if(st[okKey]||(exam&&div.dataset.done))return;st[key]++;if(key==='dxTried'&&sim.pi)st.piAtDx=true;div.dataset.done=1;b.classList.add(o[1]?'ok':'ko');
+        if(o[1]){st[okKey]=true;if(!exam)div.querySelector('.fb').innerHTML='<span class="ok-t">Oui.</span> '+((key==='actTried'&&D.why2)||D.why||'');after&&after();}
+        else if(!exam){div.querySelector('.fb').innerHTML=`<span class="ko-t">Non.</span> ${(key==='actTried'&&D.hint2)||D.hint||''}`;delete div.dataset.done;}
+        else after&&after();
+      };div.querySelector('.choices').appendChild(b);});};
+    ask('dxTried','dxOk',D.q1||'Quel est le problème ?',D.dx,D.act?()=>ask('actTried','actOk',D.q2||'Quelle conduite ?',D.act,()=>{if(st.actOk&&D.fix){Object.assign(P,D.fix);sim.meas.pplat=sim.meas.peptot=null;sim.pi=sim.pe=false;}if(st.actOk&&D.fixTxt){const n=document.createElement('p');n.className='mut';n.textContent=D.fixTxt;box.appendChild(n);}}):null);
+  }
+  $('.val').onclick=()=>{
+    if(exam&&st.validated)return;
+    const m=sim.derived();
+    let c=ex.check(S,m,Object.assign({pi:sim.pi,pe:sim.pe},st));
+    if(!P.sbt){if(JSON.stringify(sim.A)!==JSON.stringify(S))c=[{label:'Les derniers réglages ne sont pas encore appliqués : attendez quelques cycles',ok:false}].concat(c);
+      else if(sim.nSince<6)c=[{label:'Laisser passer au moins 6 cycles après le dernier réglage',ok:false}].concat(c);}
+    const ok=c.every(x=>x.ok);
+    if(exam){st.validated=true;root.classList.add('done');$('.val').disabled=true;$('.res').innerHTML='<p class="mut">Épreuve enregistrée. Le détail sera affiché à la fin de l\'examen.</p>';opt.onDone(ok,c,ex);return;}
+    $('.res').innerHTML=`<ul class="crit">${c.map(x=>`<li class="${x.ok?'ok':'ko'}">${x.ok?'✓':'✗'} ${x.label}</li>`).join('')}</ul>`+
+      (ok?`<div class="debrief"><b>Objectif atteint.</b> ${typeof ex.debrief==='function'?ex.debrief(m,st):ex.debrief}</div>`:'<p class="mut">Ajustez puis vérifiez à nouveau.</p>');
+    if(ok)opt.onDone(true,c,ex);
+  };
+  settingsUI();values();requestAnimationFrame(t=>{last=t;tick(t);});
+}
+
+// ===== Parcours : progression, cours, quiz, examen, attestation =====
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='simicu-formation',QUIZ_N=7,QUIZ_PASS=0.7,EXAM_PER_CH=4,EXAM_PASS=0.8,LOCK_MS=24*3600e3;
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+store.modules=store.modules||{};
+const prog=store.modules[MOD.id]=store.modules[MOD.id]||{ch:{},exam:{tries:[]}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+const chP=id=>prog.ch[id]=prog.ch[id]||{read:false,sim:false,quiz:0};
+const chDone=id=>{const c=chP(id);return c.read&&c.sim&&c.quiz>=QUIZ_PASS;};
+const chOpen=i=>i===0||chDone(CH[i-1].id);
+const allDone=()=>CH.every(c=>chDone(c.id));
+const passed=()=>prog.exam.passed;
+function examLock(){const t=prog.exam.tries;if(t.length<2)return 0;const a=t[t.length-1],b=t[t.length-2];
+  if(!a.pass&&!b.pass&&Date.now()-a.at<LOCK_MS)return a.at+LOCK_MS;return 0;}
+
+const V=document.getElementById('view'),SIDE=document.getElementById('side');
+function pct(){let n=0;CH.forEach(c=>{const p=chP(c.id);n+=(p.read?1:0)+(p.sim?1:0)+(p.quiz>=QUIZ_PASS?1:0);});return Math.round(100*(n+(passed()?3:0))/(CH.length*3+3));}
+function sidebar(cur){
+  const li=(id,label,state,on,href)=>`<li class="${state}${cur===id?' cur':''}"><a href="${href}" ${on?'':'aria-disabled="true" tabindex="-1"'}>${label}</a></li>`;
+  SIDE.innerHTML=`<div class="pbar"><span style="width:${pct()}%"></span></div><p class="mut small">Progression ${pct()} %</p>
+  <ol class="toc">${li('home','Présentation','',true,'#')}${CH.map((c,i)=>li(c.id,`${i+1}. ${c.t}`,chDone(c.id)?'done':chOpen(i)?'open':'lock',chOpen(i),'#'+c.id)).join('')}
+  ${li('exam','Examen du module',passed()?'done':allDone()?'open':'lock',allDone(),'#exam')}${li('cert','Attestation',passed()?'open':'lock',!!passed(),'#cert')}</ol>`;
+}
+function go(h){location.hash=h;}
+window.addEventListener('hashchange',route);
+function route(){
+  const h=location.hash.slice(1),[id,step]=h.split('/');window.scrollTo(0,0);
+  document.body.classList.toggle('inch',!!id&&id!=='home');
+  const i=CH.findIndex(c=>c.id===id);
+  if(i>=0&&chOpen(i))return chapter(i,step);
+  if(id==='exam'&&allDone())return exam();
+  if(id==='cert'&&passed())return cert();
+  home();
+}
+
+function home(){
+  sidebar('home');
+  const btn=(i)=>{const c=CH[i],p=chP(c.id);const s=chDone(c.id)?'Terminé':!chOpen(i)?'Verrouillé':p.read||p.sim||p.quiz?'En cours':'À faire';
+    return `<a class="chcard ${chOpen(i)?'':'locked'}" ${chOpen(i)?`href="#${c.id}"`:''}><span class="num">${i+1}</span><span><b>${c.t}</b><small>${c.goal}</small></span>
+    <span class="steps3"><i class="${p.read?'y':''}">Cours</i><i class="${p.sim?'y':''}">Exercice</i><i class="${p.quiz>=QUIZ_PASS?'y':''}">Quiz ${p.quiz?Math.round(p.quiz*100)+' %':''}</i></span><span class="st">${s}</span></a>`;};
+  const lock=examLock();
+  V.innerHTML=`<h1>${MOD.title} <span class="lvl">Niveau ${MOD.level}</span></h1><p class="lede">${MOD.intro}</p>
+  <div class="howto"><div><b>1. Cours</b><span>Dix minutes de lecture, les repères à retenir.</span></div><div><b>2. Au respirateur</b><span>Un patient à régler : le respirateur vérifie si l'objectif est atteint.</span></div><div><b>3. Quiz</b><span>${QUIZ_N} questions tirées au hasard, ${Math.round(QUIZ_PASS*100)} % pour passer au chapitre suivant.</span></div></div>
+  <h2>Chapitres</h2><div class="chlist">${CH.map((c,i)=>btn(i)).join('')}
+  <a class="chcard ${allDone()?'':'locked'}" ${allDone()?'href="#exam"':''}><span class="num">✓</span><span><b>Examen du module</b><small>${CH.length*EXAM_PER_CH} questions sur tout le module et 2 épreuves au respirateur · ${Math.round(EXAM_PASS*100)} % pour valider · 2 tentatives, puis 24 heures d'attente</small></span><span class="st">${passed()?'Validé':lock?'Disponible le '+new Date(lock).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):allDone()?'Disponible':'Verrouillé'}</span></a></div>
+  <details class="refs"><summary>Références</summary><ul>${MOD.refs.map(r=>`<li>${r}</li>`).join('')}</ul></details>
+  <div class="saverow"><p class="mut small">La progression est enregistrée dans ce navigateur, sur cet appareil. Pour changer d'appareil, sauvegardez-la dans un fichier puis importez-la.</p>
+  <button id="bExp">Sauvegarder ma progression</button><label class="btn">Importer une progression<input type="file" id="bImp" accept="application/json" hidden></label></div>`;
+  document.getElementById('bExp').onclick=exportProg;document.getElementById('bImp').onchange=importProg;
+}
+function exportProg(){const b=new Blob([JSON.stringify(store,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sim-icu-progression.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function importProg(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o.modules)throw 0;localStorage.setItem(KEY,JSON.stringify(o));location.reload();}catch(x){alertBox('Ce fichier ne contient pas de progression SIM-ICU.');}});}
+function alertBox(m){const d=document.createElement('p');d.className='ko-t';d.textContent=m;V.appendChild(d);}
+
+function chapter(i,step){
+  const c=CH[i],p=chP(c.id);step=step||(!p.read?'cours':!p.sim?'ex':'quiz');sidebar(c.id);
+  const tab=(k,l,y)=>`<a href="#${c.id}/${k}" class="${step===k?'on':''}">${y?'✓ ':''}${l}</a>`;
+  V.innerHTML=`<p class="kick">Chapitre ${i+1} sur ${CH.length}</p><h1>${c.t}</h1><nav class="ctabs">${tab('cours','Cours',p.read)}${tab('ex','Au respirateur',p.sim)}${tab('quiz','Quiz',p.quiz>=QUIZ_PASS)}</nav><div id="cbody"></div>`;
+  const B=document.getElementById('cbody');
+  if(step==='cours'){B.innerHTML=`<article class="cours">${c.html}</article><button class="primary" id="bRead">J'ai lu : passer à l'exercice</button>`;
+    document.getElementById('bRead').onclick=()=>{p.read=true;save();go(c.id+'/ex');};}
+  else if(step==='ex'){B.innerHTML=`<div id="vent"></div><p class="mut small">Pour aller plus loin en dehors du parcours : <a href="../../ventilation/">ouvrir le simulateur de ventilation complet</a>.</p><div id="next"></div>`;
+    const ex0=EX[c.id](false),list=Array.isArray(ex0)?ex0:[ex0];let n=0;
+    const mountNext=()=>{const box=document.getElementById('vent');box.innerHTML='';if(list.length>1)box.insertAdjacentHTML('beforebegin','');
+      const hold=document.createElement('div');box.appendChild(hold);if(list.length>1)hold.insertAdjacentHTML('beforebegin',`<p class="kick">Cas ${n+1} sur ${list.length}</p>`);
+      mountVent(hold,list[n],{onDone(){n++;if(n<list.length){document.getElementById('next').innerHTML='<button class="primary" id="bCase">Cas suivant</button>';document.getElementById('bCase').onclick=()=>{document.getElementById('next').innerHTML='';mountNext();window.scrollTo(0,0);};return;}
+        p.sim=true;save();sidebar(c.id);document.getElementById('next').innerHTML=`<a class="primary btn" href="#${c.id}/quiz">Passer au quiz</a>`;}});};
+    mountNext();}
+  else quiz(i,B);
+}
+
+function qButtons(box,q,onPick){
+  const opts=shuffle(q.o.map((o,k)=>({t:o[0],ok:!!o[1],k})));
+  box.innerHTML=`<p class="qq">${q.q}</p><div class="choices">${opts.map((o,j)=>`<button data-j="${j}">${esc(o.t)}</button>`).join('')}</div><div class="fb"></div>`;
+  box.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>onPick(opts[+b.dataset.j],b,opts));
+}
+function quiz(i,B){
+  const c=CH[i],p=chP(c.id),qs=shuffle(QB.filter(q=>q.c===c.id)).slice(0,QUIZ_N);let k=0,good=0;
+  function show(){
+    if(k>=qs.length){const r=good/qs.length,ok=r>=QUIZ_PASS;if(r>p.quiz)p.quiz=r;save();sidebar(c.id);
+      const nx=CH[i+1];
+      B.innerHTML=`<div class="score ${ok?'ok':'ko'}"><b>${good} / ${qs.length}</b> · ${Math.round(r*100)} %</div><p>${ok?(nx?'Chapitre validé : le chapitre suivant est ouvert.':'Dernier chapitre validé.'):`Il faut ${Math.round(QUIZ_PASS*100)} % pour valider. Relisez le cours si besoin, puis recommencez : les questions changent.`}</p>
+      ${!p.sim||!p.read?'<p class="ko-t">Pour terminer le chapitre, il reste '+(!p.read?'le cours':'')+(!p.read&&!p.sim?' et ':'')+(!p.sim?"l'exercice au respirateur":'')+'.</p>':''}
+      <div class="row"><button id="bAgain">Recommencer le quiz</button>${chDone(c.id)?(nx?`<a class="primary btn" href="#${nx.id}">Chapitre suivant</a>`:allDone()?`<a class="primary btn" href="#exam">Aller à l'examen</a>`:''):''}</div>`;
+      document.getElementById('bAgain').onclick=()=>quiz(i,B);return;}
+    const q=qs[k];B.innerHTML=`<p class="kick">Question ${k+1} sur ${qs.length}</p><div class="qbox"></div><div class="row"><button class="primary" id="bNext" hidden>Question suivante</button></div>`;
+    const box=B.querySelector('.qbox');let done=false;
+    qButtons(box,q,(o,b,opts)=>{if(done)return;done=true;if(o.ok)good++;
+      box.querySelectorAll('.choices button').forEach((x,j)=>{if(opts[j].ok)x.classList.add('ok');});if(!o.ok)b.classList.add('ko');
+      box.querySelector('.fb').innerHTML=`<p>${o.ok?'<span class="ok-t">Exact.</span>':'<span class="ko-t">Non.</span>'} ${q.e}</p>`;
+      const n=document.getElementById('bNext');n.hidden=false;n.textContent=k+1<qs.length?'Question suivante':'Voir le résultat';n.onclick=()=>{k++;show();};});
+  }
+  show();
+}
+
+function exam(){
+  sidebar('exam');const lock=examLock();
+  if(passed()){V.innerHTML=`<h1>Examen du module</h1><p>Module validé le ${new Date(passed().at).toLocaleDateString('fr-FR')} avec ${passed().score} / ${passed().total}.</p><p><a class="primary btn" href="#cert">Voir l'attestation</a></p><p class="mut small">Vous pouvez repasser l'examen pour vous entraîner ; le résultat validé est conservé.</p><button id="bRe">Repasser l'examen</button>`;
+    document.getElementById('bRe').onclick=()=>runExam();return;}
+  if(lock){V.innerHTML=`<h1>Examen du module</h1><p>Deux tentatives non validées : prochaine tentative possible le <b>${new Date(lock).toLocaleString('fr-FR',{dateStyle:'full',timeStyle:'short'})}</b>.</p><p>D'ici là, reprenez les chapitres et les quiz.</p>`;return;}
+  const n=prog.exam.tries.length;
+  V.innerHTML=`<h1>Examen du module</h1><ul class="rules"><li>${CH.length*EXAM_PER_CH} questions tirées au hasard (${EXAM_PER_CH} par chapitre), puis 2 épreuves au respirateur.</li><li>Une seule réponse par question. Les corrections ne s'affichent qu'à la fin.</li><li>Il faut ${Math.round(EXAM_PASS*100)} % du total (questions et épreuves comptent chacune 1 point).</li><li>Après deux tentatives non validées, l'examen se rouvre 24 heures plus tard.</li></ul>
+  <p class="mut">${n?`Tentatives déjà faites : ${n}.`:''}</p><button class="primary" id="bGo">Commencer l'examen</button>`;
+  document.getElementById('bGo').onclick=()=>runExam();
+}
+function runExam(){
+  const qs=[];CH.forEach(c=>qs.push(...shuffle(QB.filter(q=>q.c===c.id)).slice(0,EXAM_PER_CH)));shuffle(qs);
+  const exs=shuffle(EXAM_EX.slice()).slice(0,2).map(id=>EX[id](true));
+  const ans=[],sims=[];let k=0;
+  function show(){
+    if(k<qs.length){const q=qs[k];V.innerHTML=`<p class="kick">Examen · question ${k+1} sur ${qs.length}</p><div class="pbar thin"><span style="width:${100*k/(qs.length+2)}%"></span></div><div class="qbox"></div>`;
+      qButtons(V.querySelector('.qbox'),q,(o,b,opts)=>{ans.push({q,o,opts});k++;show();});return;}
+    const j=k-qs.length;
+    if(j<exs.length){V.innerHTML=`<p class="kick">Examen · épreuve au respirateur ${j+1} sur ${exs.length}</p><div class="pbar thin"><span style="width:${100*k/(qs.length+2)}%"></span></div><div id="vent"></div><div id="next"></div>`;
+      mountVent(document.getElementById('vent'),exs[j],{exam:true,onDone(ok,crit,ex){sims.push({ok,crit,ex});document.getElementById('next').innerHTML='<button class="primary" id="bN">Continuer</button>';document.getElementById('bN').onclick=()=>{k++;show();};}});return;}
+    finish();
+  }
+  function finish(){
+    const sq=ans.filter(a=>a.o.ok).length,ss=sims.filter(s=>s.ok).length,tot=qs.length+sims.length,sc=sq+ss,ok=sc/tot>=EXAM_PASS-1e-9;
+    const t={at:Date.now(),score:sc,total:tot,pass:ok};prog.exam.tries.push(t);if(ok&&!passed())prog.exam.passed=t;save();sidebar('exam');
+    V.innerHTML=`<h1>Résultat de l'examen</h1><div class="score ${ok?'ok':'ko'}"><b>${sc} / ${tot}</b> · ${Math.round(100*sc/tot)} % · ${ok?'module validé':'non validé'}</div>
+    <p>Questions : ${sq} / ${qs.length} · épreuves au respirateur : ${ss} / ${sims.length}.</p>
+    ${ok?'<p><a class="primary btn" href="#cert">Obtenir l\'attestation</a></p>':`<p>Il fallait ${Math.ceil(EXAM_PASS*tot)} points. ${examLock()?'Prochaine tentative dans 24 heures.':'Vous pouvez faire une autre tentative.'}</p>`}
+    <h2>Correction</h2><ol class="review">${ans.map(a=>`<li class="${a.o.ok?'ok':'ko'}"><p class="qq">${a.q.q}</p><p>${a.o.ok?'✓':'✗'} Votre réponse : ${esc(a.o.t)}${a.o.ok?'':`<br>Réponse attendue : <b>${esc(a.opts.find(x=>x.ok).t)}</b>`}</p><p class="mut">${a.q.e}</p></li>`).join('')}
+    ${sims.map(s=>`<li class="${s.ok?'ok':'ko'}"><p class="qq">Épreuve : ${s.ex.title}</p><ul class="crit">${s.crit.map(x=>`<li class="${x.ok?'ok':'ko'}">${x.ok?'✓':'✗'} ${x.label}</li>`).join('')}</ul><p class="mut">${s.ex.debrief}</p></li>`).join('')}</ol>`;
+  }
+  show();
+}
+
+function cert(){
+  sidebar('cert');const p=passed();const nm=prog.name||'';
+  const code=(s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(36).toUpperCase().padStart(7,'0');});
+  V.innerHTML=`<h1>Attestation</h1><p class="noprint"><label>Nom et prénom <input id="nm" value="${esc(nm)}" autocomplete="name"></label> <button class="primary" id="bPr">Imprimer ou enregistrer en PDF</button></p>
+  <div class="cert"><img src="../../logo-sim-icu.svg" alt="SIM-ICU" class="clogo"><p class="ct">Attestation de réussite</p><p>Ce document atteste que</p><p class="cn" id="cn">${esc(nm)||'…'}</p>
+  <p>a validé le module</p><p class="cm">${MOD.title} · niveau ${MOD.level}</p><p>de la formation SIM-ICU pour les internes de DES de médecine intensive-réanimation,</p>
+  <p>le ${new Date(p.at).toLocaleDateString('fr-FR',{dateStyle:'long'})}, avec un score de ${p.score} / ${p.total} (${Math.round(100*p.score/p.total)} %, seuil ${Math.round(EXAM_PASS*100)} %).</p>
+  <p class="mut small" id="cc"></p><p class="mut small">Attestation déclarative : la progression est enregistrée sur l'appareil de l'apprenant et n'est pas vérifiée par un serveur.</p></div>`;
+  const upd=()=>{const v=document.getElementById('nm').value.trim();prog.name=v;save();document.getElementById('cn').textContent=v||'…';document.getElementById('cc').textContent='Code : '+code(v+'|'+MOD.id+'|'+p.at+'|'+p.score);};
+  document.getElementById('nm').oninput=upd;document.getElementById('bPr').onclick=()=>window.print();upd();
+}
+route();
+
+}
+</script>
+</body>
+</html>

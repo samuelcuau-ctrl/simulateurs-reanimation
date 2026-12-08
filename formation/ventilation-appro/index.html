@@ -539,12 +539,12 @@ function mountVent(root,ex,opt){
     const D=ex.diag,box=$('.diag'),ask=(key,okKey,title,opts,after)=>{
       const div=document.createElement('div');div.className='dq';div.innerHTML=`<p class="dqt">${title}</p><div class="choices"></div><div class="fb"></div>`;box.appendChild(div);
       shuffle(opts.slice()).forEach(o=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>{
-        if(st[okKey]||(exam&&div.dataset.done))return;st[key]++;div.dataset.done=1;b.classList.add(o[1]?'ok':'ko');
-        if(o[1]){st[okKey]=true;if(!exam)div.querySelector('.fb').innerHTML='<span class="ok-t">Oui.</span> '+(D.why||'');after&&after();}
-        else if(!exam){div.querySelector('.fb').innerHTML=`<span class="ko-t">Non.</span> ${D.hint||''}`;delete div.dataset.done;}
+        if(st[okKey]||(exam&&div.dataset.done))return;st[key]++;if(key==='dxTried'&&sim.pi)st.piAtDx=true;div.dataset.done=1;b.classList.add(o[1]?'ok':'ko');
+        if(o[1]){st[okKey]=true;if(!exam)div.querySelector('.fb').innerHTML='<span class="ok-t">Oui.</span> '+((key==='actTried'&&D.why2)||D.why||'');after&&after();}
+        else if(!exam){div.querySelector('.fb').innerHTML=`<span class="ko-t">Non.</span> ${(key==='actTried'&&D.hint2)||D.hint||''}`;delete div.dataset.done;}
         else after&&after();
       };div.querySelector('.choices').appendChild(b);});};
-    ask('dxTried','dxOk',D.q1||'Quel est le problème ?',D.dx,D.act?()=>ask('actTried','actOk',D.q2||'Quelle conduite ?',D.act,null):null);
+    ask('dxTried','dxOk',D.q1||'Quel est le problème ?',D.dx,D.act?()=>ask('actTried','actOk',D.q2||'Quelle conduite ?',D.act,()=>{if(st.actOk&&D.fix){Object.assign(P,D.fix);sim.meas.pplat=sim.meas.peptot=null;sim.pi=sim.pe=false;}if(st.actOk&&D.fixTxt){const n=document.createElement('p');n.className='mut';n.textContent=D.fixTxt;box.appendChild(n);}}):null);
   }
   $('.val').onclick=()=>{
     if(exam&&st.validated)return;
