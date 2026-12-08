@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pression œsophagienne et pression transpulmonaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE clinique, pédagogique : la manométrie œsophagienne au lit
+   IDEA séparer ce qui distend le poumon de ce qui distend la paroi
+   PICTURE trois courbes superposées : Paw (ambre), Pes (rose), PL (vert)
+   TYPE Barlow Condensed pour titres et valeurs, Barlow pour le texte */
+:root{color-scheme:dark;--bg:#0b1215;--panel:#111b1f;--panel2:#16242a;--line:#243840;--ink:#e9f1f3;--mut:#93a8af;--paw:#ffc53d;--pes:#ff8fc8;--pl:#5fe0a6;--q:#4fd8ea;--red:#ff5a4e;--org:#ffb35c;--ok:#5fe0a6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--q)}
+.wrap{max-width:1260px;margin:0 auto;padding:18px max(3vw,14px) 60px}
+h1{font:600 clamp(30px,3.8vw,44px)/1.06 "Barlow Condensed",sans-serif;margin:0 0 6px}
+h2{font:600 26px/1.15 "Barlow Condensed",sans-serif;margin:30px 0 10px}
+h3{font:600 21px/1.15 "Barlow Condensed",sans-serif;margin:0 0 6px}
+h4{font:600 19px/1.2 "Barlow Condensed",sans-serif;margin:16px 0 6px;color:var(--paw)}
+.lede{color:var(--mut);font-size:17px;max-width:76ch;margin:0}
+.mut{color:var(--mut)}.small{font-size:14px}
+.tabs{position:sticky;top:49px;z-index:40;display:flex;flex-wrap:wrap;gap:4px;background:var(--bg);padding:10px 0;margin:14px 0 8px;border-bottom:1px solid var(--line)}
+.tabs button{font:600 17px "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--mut);background:transparent;border:1px solid transparent;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tabs button.on{color:var(--ink);background:var(--panel2);border-color:var(--line)}
+button,.btn{font:500 15px Barlow,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+button:hover{border-color:#3b5862}button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--q);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.fig{background:#060b0d;border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0}
+.fig svg{display:block;width:100%;height:auto}
+.cap{color:var(--mut);font-size:14px;margin:6px 4px 0}
+.eq{font:600 19px "Barlow Condensed",sans-serif;background:var(--panel);border-left:3px solid var(--pl);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0}
+.key{background:rgba(95,224,166,.07);border:1px solid rgba(95,224,166,.35);border-radius:10px;padding:10px 14px;margin:12px 0}
+.warnbox{background:rgba(255,179,92,.08);border:1px solid rgba(255,179,92,.4);border-radius:10px;padding:10px 14px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--panel2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{min-height:38px;font-size:14px;padding:6px 12px}.chips button.on{background:var(--ink);color:#0b1215}
+input[type=range]{width:100%;accent-color:var(--pl)}
+.rangerow{display:grid;grid-template-columns:150px minmax(0,1fr) 80px;gap:10px;align-items:center;margin:6px 0}
+.rangerow output{font:600 19px "Barlow Condensed",sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+/* simulateur */
+.simgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+.screen{background:#060b0d;border:1px solid var(--line);border-radius:14px;padding:10px}
+.screen canvas{width:100%;height:auto;display:block}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.vals div{background:var(--panel);border-radius:8px;padding:6px 8px;font:600 25px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.vals small{display:block;font:500 12.5px Barlow,sans-serif;color:var(--mut);margin-bottom:3px}.vals em{font:400 11.5px Barlow,sans-serif;color:var(--mut);margin-left:3px;font-style:normal}
+.c-paw{color:var(--paw)}.c-pes{color:var(--pes)}.c-pl{color:var(--pl)}.c-q{color:var(--q)}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.btnrow button{font-size:14px;padding:6px 12px}
+.side .card+.card{margin-top:12px}
+.stp{display:grid;grid-template-columns:70px 44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-bottom:6px}
+.stp .sl{font:600 17px "Barlow Condensed",sans-serif;color:var(--paw)}.stp output{text-align:center;font:600 20px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stp button{padding:0;font-size:20px;min-height:40px}
+select{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;width:100%;min-height:44px}
+.mtab{width:100%;font-size:14.5px}.mtab td:nth-child(2){text-align:right;font:600 18px "Barlow Condensed",sans-serif;white-space:nowrap}
+.flag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.f-ok{background:var(--ok)}.f-mid{background:var(--org)}.f-bad{background:var(--red)}.f-na{background:#3a4a50}
+.interp{font-size:14.5px;margin:8px 0 0;padding-left:18px}.interp li{margin:3px 0}
+.hist td,.hist th{font-size:13.5px;padding:4px 6px;text-align:right}.hist th{text-align:center}
+.tag{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mut)}
+.placegrid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;align-items:start}
+.vr{display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:2px 10px;align-items:center;margin:8px 0}.vr label{grid-column:1/-1;color:var(--mut);font-size:14.5px}.vr output{font:600 19px "Barlow Condensed",sans-serif;text-align:right}
+.verdict{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--panel)}
+/* cas */
+.caselist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.casecard{display:block;text-align:left;padding:14px;min-height:0}
+.casecard b{display:block;font:600 20px "Barlow Condensed",sans-serif}.casecard span{color:var(--mut);font-size:14.5px}
+.casecard .done{color:var(--ok);font-size:13px}
+.choices{display:grid;gap:8px;margin-top:10px}.choices button{text-align:left;padding:10px 14px}
+.choices button.ok{border-color:var(--ok);background:rgba(95,224,166,.12)}.choices button.mid{border-color:var(--org);background:rgba(255,179,92,.1)}.choices button.bad{border-color:var(--red);background:rgba(255,90,78,.12)}
+.why{font-size:14px;color:#cfdade;margin-top:4px}
+.qq{font-size:18px;font-weight:600;margin:12px 0 4px}
+.data{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0;font-size:15px}.data span b{font-family:"Barlow Condensed";font-size:18px}
+.score{font:600 26px "Barlow Condensed",sans-serif}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;color:var(--mut);font-size:14px}
+.refs li{margin:4px 0;color:var(--mut);font-size:14.5px}
+@media(max-width:980px){.simgrid,.placegrid,.grid2{grid-template-columns:minmax(0,1fr)}.vals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.rangerow{grid-template-columns:110px minmax(0,1fr) 64px}.vals div{font-size:21px}.tabs button{padding:6px 10px;font-size:16px}}
+</style>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"></head>
+<body>
+<nav style="position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 14px;background:#070c0e;border-bottom:1px solid #243840;font:500 15px/1.2 system-ui,sans-serif"><a href="../" style="color:#e9f1f3;text-decoration:none;min-height:32px;display:inline-flex;align-items:center">← Simulateurs de réanimation</a></nav>
+<div class="wrap">
+  <header>
+    <h1>Pression œsophagienne et pression transpulmonaire</h1>
+    <p class="lede">La pression des voies aériennes distend à la fois le poumon et la paroi thoracique. La pression œsophagienne permet de séparer les deux : ce qui s'applique vraiment au poumon, et l'effort du patient quand il respire.</p>
+  </header>
+  <nav class="tabs" role="tablist">
+    <button data-t="learn" class="on">Comprendre</button>
+    <button data-t="place">Poser la sonde</button>
+    <button data-t="meas">Mesurer et régler</button>
+    <button data-t="cases">Cas cliniques</button>
+  </nav>
+  <section id="t-learn"></section>
+  <section id="t-place" class="hidden"></section>
+  <section id="t-meas" class="hidden"></section>
+  <section id="t-cases" class="hidden"></section>
+  <footer><p><strong>Outil pédagogique.</strong> Modèle simplifié (poumon et paroi linéaires, un seul compartiment) : les valeurs sont illustratives. Ne pas utiliser pour une décision clinique.</p></footer>
+</div>
+<script>
+{
+// ===== Moteur : poumon et paroi en série, pression œsophagienne =====
+// Pressions en cmH₂O, volumes en L, élastances en cmH₂O/L, résistance en cmH₂O/L/s.
+// Paw = PEP + R·débit + (EL + Ecw)·V − Pmus ; Pes = Pes,ee + Ecw·V − Pmus ; PL = Paw − Pes.
+const fmt=(x,d=0)=>(Math.round(x*10**d)/10**d).toFixed(d).replace('.',',').replace(/^-0(,0*)?$/,'0$1');
+function elOf(P,PEP){return P.ELmin*(1+(P.ELk||0)*((PEP-P.PEPopt)/8)**2);}
+function makeLung(P0,S0){
+  const P=Object.assign({},P0),S=Object.assign({},S0);
+  const L={P,S,A:Object.assign({},S),t:0,V:0,phase:'E',tPh:0,lastStart:-99,tEff:0.3,want:{pi:false,pe:false,occ:false},
+    br:null,meas:{},hist:[],ext:0};
+  function cur(){const A=L.A,EL=elOf(P,A.PEP),ERS=EL+P.Ecw,pesEE=P.Pes0+P.Ecw*(A.PEP/ERS);return {EL,ERS,pesEE};}
+  L.cur=cur;
+  function start(){
+    L.A=Object.assign({},S);
+    if(L.br)L.hist.push(L.br),L.hist.length>8&&L.hist.shift();
+    L.br={t:L.t,vmax:0,ppk:-99,pesMin:99,pesEE:null,plMax:-99,pmusMax:0,hold:L.want.pi,qpk:0};L.want.pi=false;
+    L.phase='I';L.tPh=0;L.lastStart=L.t;
+  }
+  L.step=function(h){
+    const A=L.A,c=cur(),R=P.R;let pmus=0;
+    if(A.mode==='AI'&&A.effort>0){L.tEff+=h;const per=60/A.rate;if(L.tEff>=per)L.tEff=0;if(L.tEff<A.tiN)pmus=A.effort*Math.sin(Math.PI*L.tEff/A.tiN);}
+    let q=0,paw=A.PEP,ext=0;L.tPh+=h;const V=L.V;
+    if(L.phase==='E'){
+      q=(pmus-c.ERS*V)/R;paw=A.PEP;
+      if(A.mode==='VC'&&L.t-L.lastStart>=60/A.FR){if(L.want.pe||L.want.occ){L.phase=L.want.occ?'OCC':'HE';L.occ=L.want.occ;L.want.pe=L.want.occ=false;L.tPh=0;}else start();}
+      else if(A.mode==='AI'&&A.effort>0&&L.tEff>0.06&&L.tEff<0.1&&L.tPh>0.4){if(L.want.pe||L.want.occ){L.phase=L.want.occ?'OCC':'HE';L.occ=L.want.occ;L.want.pe=L.want.occ=false;L.tPh=0;}else start();}
+      else if(A.mode==='AI'&&L.t-L.lastStart>=12)start();
+    }
+    if(L.phase==='HE'||L.phase==='OCC'){q=0;
+      if(L.phase==='OCC'){const tt=L.tPh;ext=(tt>0.4&&tt<1.0)?6*Math.sin(Math.PI*(tt-0.4)/0.6):(tt>1.4&&tt<2.0)?6*Math.sin(Math.PI*(tt-1.4)/0.6):0;}
+      paw=A.PEP+c.ERS*V-pmus+ext;
+      const dur=L.phase==='OCC'?2.4:1.0;
+      if(L.tPh>=dur){if(L.phase==='HE'){L.meas.peptot=A.PEP+c.ERS*V;L.meas.pesEE=c.pesEE+P.Ecw*V;L.meas.atPEP=A.PEP;}else{L.meas.occDone=true;}start();}
+    }else if(L.phase==='HI'){q=0;paw=A.PEP+c.ERS*V-pmus;if(L.tPh>=1.0){L.meas.pplat=A.PEP+c.ERS*V;L.meas.pesEI=c.pesEE+P.Ecw*V;L.meas.vtHold=V;L.meas.atPEP=A.PEP;L.phase='E';L.tPh=0;}}
+    if(L.phase==='I'){const br=L.br;
+      if(A.mode==='VC'){const Qs=A.Q/60,Vt=A.Vt/1000;
+        if(V<Vt){q=Qs;paw=A.PEP+R*q+c.ERS*V-pmus;}else{q=0;paw=A.PEP+c.ERS*V-pmus;}
+        if(L.tPh>=Math.max(A.Ti,Vt/Qs)){L.phase=br.hold?'HI':'E';L.tPh=0;}}
+      else{const tgt=A.PEP+A.AI*Math.min(1,L.tPh/0.08);q=(tgt+pmus-A.PEP-c.ERS*V)/R;if(q<0)q=0;paw=tgt;br.qpk=Math.max(br.qpk,q);
+        if((L.tPh>0.2&&q<br.qpk*0.25)||L.tPh>2.5){L.phase=br.hold?'HI':'E';L.tPh=0;}}
+    }
+    L.V=Math.max(-0.05,V+q*h);
+    const pes=c.pesEE+P.Ecw*L.V-pmus+ext,pl=paw-pes;
+    if(L.br){const b=L.br;if(b.pesEE==null)b.pesEE=pes;b.vmax=Math.max(b.vmax,L.V);b.ppk=Math.max(b.ppk,paw);b.pesMin=Math.min(b.pesMin,pes);b.plMax=Math.max(b.plMax,pl);b.pmusMax=Math.max(b.pmusMax,pmus);}
+    L.t+=h;
+    return {paw,pes,pl,q,V:L.V,pmus,ext,phase:L.phase};
+  };
+  L.run=function(sec,h=0.005){const out=[];for(let t=0;t<sec;t+=h)out.push(L.step(h));return out;};
+  L.summary=function(){const hs=L.hist.slice(-3);if(!hs.length)return null;const av=k=>hs.reduce((a,b)=>a+b[k],0)/hs.length;const c=cur();
+    const pe=c.pesEE,plee=L.A.PEP-pe;
+    return {vt:av('vmax')*1000,ppk:av('ppk'),pesEE:pe,dPes:Math.max(0,pe-av('pesMin')),plMax:av('plMax'),plEE:plee,pmus:av('pmusMax'),dPLdyn:av('plMax')-plee,EL:c.EL,ERS:c.ERS};};
+  L.oxy=function(){const A=L.A,c=cur(),plee=A.PEP-c.pesEE;let pf=(P.pf||200)-9*Math.max(0,-plee)-4*Math.max(0,plee-4);return Math.max(55,Math.min(420,pf));};
+  L.pam=function(){const A=L.A,c=cur(),plee=A.PEP-c.pesEE;return (P.pam||80)-1.6*Math.max(0,plee-3)-0.4*Math.max(0,A.PEP-15);};
+  return L;
+}
+// Mesures statiques exactes pour un réglage (pour les cas et les vérifications)
+function staticMeas(P,S){const EL=elOf(P,S.PEP),ERS=EL+P.Ecw,Vt=S.Vt/1000,pesEE=P.Pes0+P.Ecw*(S.PEP/ERS),dP=ERS*Vt,pplat=S.PEP+dP,dPes=P.Ecw*Vt,pesEI=pesEE+dPes;
+  return {EL,ERS,Ecw:P.Ecw,dP,pplat,pesEE,pesEI,dPes,plEE:S.PEP-pesEE,plEIdir:pplat-pesEI,plEIel:pplat*EL/ERS,dPL:dP-dPes,ratio:EL/ERS};}
+
+// ===== Figures SVG générées à partir du moteur =====
+function traceSVG(S,o){
+  const W=o.w||640,H=o.h||220,X0=40,X1=W-(o.right||110),Y0=14,Y1=H-26,dt=o.dt||0.005,T=S.length*dt;
+  let lo=o.ymin,hi=o.ymax;if(lo==null||hi==null){lo=1e9;hi=-1e9;for(const s of S)for(const c of o.ch){lo=Math.min(lo,s[c.k]);hi=Math.max(hi,s[c.k]);}lo=Math.floor((lo-2)/5)*5;hi=Math.ceil((hi+2)/5)*5;}
+  const x=t=>X0+(t/T)*(X1-X0),y=v=>Y1-(v-lo)/(hi-lo)*(Y1-Y0);
+  let g='';
+  for(let v=Math.ceil(lo/5)*5;v<=hi;v+=5){g+=`<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="#243840" stroke-width="${v===0?1.4:0.7}"/>`;if(v%10===0)g+=`<text x="${X0-6}" y="${y(v)+4}" fill="#93a8af" font-size="11" text-anchor="end">${v}</text>`;}
+  g+=`<text x="${X0}" y="${H-6}" fill="#93a8af" font-size="11">cmH₂O · temps →</text>`;
+  if(o.shade){const [a,b]=o.shade.k;let p='';S.forEach((s,i)=>{if(i%3)return;p+=(p?'L':'M')+x(i*dt).toFixed(1)+','+y(s[a]).toFixed(1);});for(let i=S.length-1;i>=0;i-=3)p+='L'+x(i*dt).toFixed(1)+','+y(S[i][b]).toFixed(1);g+=`<path d="${p}Z" fill="${o.shade.col}" opacity=".28"/>`;}
+  for(const c of o.ch){let p='';S.forEach((s,i)=>{if(i%2)return;p+=(p?'L':'M')+x(i*dt).toFixed(1)+','+y(s[c.k]).toFixed(1);});
+    g+=`<path d="${p}" fill="none" stroke="${c.col}" stroke-width="${c.w||2.2}" ${c.dash?'stroke-dasharray="5 4"':''}/>`;
+    const last=S[S.length-1][c.k];g+=`<text x="${X1+8}" y="${y(c.ly!=null?c.ly:last)+4}" fill="${c.col}" font-size="13" font-weight="600">${c.label}</text>`;}
+  (o.notes||[]).forEach(n=>{g+=`<text x="${x(n.t)}" y="${y(n.v)}" fill="${n.col||'#e9f1f3'}" font-size="12" text-anchor="${n.a||'middle'}">${n.txt}</text>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.aria||'Courbes de pression'}">${g}</svg>`;
+}
+// Simule un patient et renvoie les échantillons (après stabilisation)
+function simTrace(P,S,sec,opt={}){const L=makeLung(P,S);L.run(opt.warm||8);if(opt.pi)L.want.pi=true;if(opt.pe)L.want.pe=true;if(opt.occ)L.want.occ=true;
+  const out=L.run(sec);out.forEach(s=>{s.pcw=L.cur().pesEE+P.Ecw*s.V;});return out;}
+
+// ===== Onglet Comprendre =====
+const SVG_MODEL=`<svg viewBox="0 0 800 400" role="img" aria-label="Schéma du thorax : poumons, espace pleural, paroi, œsophage et ballonnet">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#93a8af"/></marker></defs>
+<g transform="translate(70,0)"><rect x="120" y="70" width="330" height="250" rx="70" fill="#16242a" stroke="#b4a0ff" stroke-width="5"/>
+<rect x="132" y="82" width="306" height="226" rx="60" fill="#0e191d"/>
+<path d="M150 300 Q285 240 420 300" fill="none" stroke="#b4a0ff" stroke-width="5"/>
+<ellipse cx="220" cy="185" rx="70" ry="95" fill="#ff8fa3" opacity=".75"/><ellipse cx="350" cy="185" rx="70" ry="95" fill="#ff8fa3" opacity=".75"/>
+<rect x="278" y="10" width="14" height="110" fill="#ffc53d" opacity=".9"/><path d="M285 118 L240 140 M285 118 L330 140" stroke="#ffc53d" stroke-width="10" stroke-linecap="round"/>
+<rect x="300" y="10" width="10" height="335" rx="5" fill="#93a8af" opacity=".55"/>
+<ellipse cx="305" cy="262" rx="11" ry="26" fill="#ff8fc8" stroke="#fff" stroke-width="1.5"/>
+<path d="M290 345 Q305 380 360 372 Q410 365 405 340 L310 340 Z" fill="#5a4a3a" opacity=".7"/>
+<text x="296" y="392" fill="#93a8af" font-size="12">estomac</text>
+<g font-size="14" fill="#e9f1f3">
+<line x1="285" y1="40" x2="520" y2="40" stroke="#93a8af" marker-end="url(#ar)" transform="rotate(180 402 40)"/>
+<text x="520" y="34" fill="#ffc53d" font-weight="600">Paw</text><text x="520" y="52" fill="#93a8af" font-size="12">pression des voies aériennes</text>
+<line x1="520" y1="120" x2="380" y2="160" stroke="#93a8af"/>
+<text x="525" y="116" fill="#ff8fa3" font-weight="600">Palv</text><text x="525" y="134" fill="#93a8af" font-size="12">pression alvéolaire</text><text x="525" y="150" fill="#93a8af" font-size="12">(= Paw si débit nul)</text>
+<line x1="520" y1="215" x2="430" y2="215" stroke="#93a8af"/>
+<text x="525" y="210" fill="#4fd8ea" font-weight="600">Ppl</text><text x="525" y="228" fill="#93a8af" font-size="12">pression pleurale</text>
+<line x1="520" y1="268" x2="318" y2="262" stroke="#93a8af"/>
+<text x="525" y="266" fill="#ff8fc8" font-weight="600">Pes ≈ Ppl</text><text x="525" y="284" fill="#93a8af" font-size="12">ballonnet, tiers inférieur</text><text x="525" y="300" fill="#93a8af" font-size="12">de l'œsophage</text>
+</g></g><g font-size="14" fill="#e9f1f3"><text x="10" y="96" fill="#b4a0ff" font-weight="600">Paroi</text><text x="10" y="114" fill="#93a8af" font-size="12">cage thoracique</text><text x="10" y="130" fill="#93a8af" font-size="12">+ diaphragme</text><text x="10" y="146" fill="#93a8af" font-size="12">et abdomen</text>
+<line x1="150" y1="118" x2="192" y2="130" stroke="#93a8af"/>
+<text x="10" y="200" fill="#4fd8ea" font-size="12">espace pleural</text><line x1="96" y1="196" x2="206" y2="196" stroke="#93a8af"/>
+<text x="10" y="250" fill="#ff8fa3" font-weight="600">Poumon</text><line x1="64" y1="246" x2="230" y2="230" stroke="#93a8af"/>
+</g></svg>`;
+
+const SVG_PLACE=`<svg viewBox="0 0 760 330" role="img" aria-label="Profondeur de la sonde œsophagienne et aspect du signal">
+<path d="M40 40 Q70 40 80 70 L90 120 Q95 150 110 175 Q140 225 150 250 Q160 275 185 285 Q230 300 270 290" fill="none" stroke="#93a8af" stroke-width="14" stroke-linecap="round" opacity=".45"/>
+<path d="M84 92 L92 132 Q96 152 106 168" fill="none" stroke="#ff5a4e" stroke-width="30" stroke-linecap="round" opacity=".22"/>
+<path d="M112 178 Q130 210 143 236" fill="none" stroke="#5fe0a6" stroke-width="30" stroke-linecap="round" opacity=".25"/>
+<path d="M180 270 Q230 330 300 300 Q340 280 320 255 Q300 235 250 250 Z" fill="#5a4a3a" opacity=".6"/>
+<g font-size="12" fill="#93a8af">
+<circle cx="40" cy="40" r="6" fill="#e9f1f3"/><text x="52" y="36">narine (0 cm)</text>
+<circle cx="88" cy="110" r="4"/><text x="108" y="114">≈ 25 cm</text>
+<circle cx="112" cy="178" r="4"/><text x="132" y="182">≈ 35 cm</text>
+<circle cx="143" cy="236" r="4"/><text x="163" y="236">≈ 42 cm</text>
+<circle cx="262" cy="282" r="4"/><text x="236" y="322">≈ 55 à 60 cm : estomac</text>
+</g>
+<g font-size="12.5">
+<text x="360" y="40" fill="#ff8a80" font-weight="600">Trop haut (moyen et haut œsophage)</text>
+<text x="360" y="58" fill="#93a8af">gros artefacts cardiaques ; test d'occlusion</text>
+<text x="360" y="74" fill="#93a8af">souvent sous 0,8 : variations sous-estimées</text>
+<text x="360" y="118" fill="#5fe0a6" font-weight="600">Tiers inférieur de l'œsophage : la bonne zone</text>
+<text x="360" y="136" fill="#93a8af">petites oscillations cardiaques ; déflexion</text>
+<text x="360" y="152" fill="#93a8af">négative si le patient fait un effort ;</text>
+<text x="360" y="168" fill="#93a8af">test d'occlusion entre 0,8 et 1,2</text>
+<text x="360" y="212" fill="#ffb35c" font-weight="600">Estomac</text>
+<text x="360" y="230" fill="#93a8af">pression plus haute ; déflexion positive à</text>
+<text x="360" y="246" fill="#93a8af">l'inspiration ; forte hausse si on appuie sur</text>
+<text x="360" y="262" fill="#93a8af">l'épigastre : repère pour remonter la sonde</text>
+</g></svg>`;
+
+function initLearn(){
+  const sec=document.getElementById('t-learn');
+  // figures générées par le moteur
+  const pPass={ELmin:20,ELk:0,PEPopt:10,Ecw:8,R:10,Pes0:5,pf:200};
+  const tPass=simTrace(pPass,{mode:'VC',Vt:450,FR:15,Q:60,Ti:0.9,PEP:10},5.4,{warm:6.6,pi:true});
+  const pAI={ELmin:22,ELk:0,PEPopt:10,Ecw:8,R:10,Pes0:4,pf:180};
+  const tAI=simTrace(pAI,{mode:'AI',AI:8,PEP:10,effort:13,rate:24,tiN:0.9},5,{warm:7.4});
+  sec.innerHTML=`
+<h2>1. Le principe : deux compartiments en série</h2>
+<div class="grid2"><div>
+<p>Quand le respirateur insuffle, la pression des voies aériennes (Paw) sert à distendre <b>deux structures</b> : le <b>poumon</b> et la <b>paroi thoracique</b> (cage thoracique, diaphragme et, derrière lui, l'abdomen).</p>
+<ul><li><b>Pression transpulmonaire</b> : PL = Palv − Ppl. C'est elle qui distend le poumon, et donc elle qui l'abîme.</li>
+<li><b>Pression de la paroi</b> : Pcw = Ppl − Patm.</li>
+<li>À débit nul, Paw = Palv = PL + Pcw.</li></ul>
+<p>La pression pleurale ne se mesure pas directement. Un ballonnet placé dans le <b>tiers inférieur de l'œsophage</b> donne une pression œsophagienne (Pes) qui en est une bonne approximation, surtout pour ses <b>variations</b>.</p>
+<div class="key">Deux patients avec la même pression de plateau peuvent avoir des pressions transpulmonaires très différentes : tout dépend de la part prise par la paroi.</div>
+</div><div class="fig">${SVG_MODEL}<p class="cap">Paw, mesurée par le respirateur, se partage entre le poumon (PL) et la paroi. Le ballonnet œsophagien estime la pression pleurale.</p></div></div>
+
+<h2>2. Partager la pression de plateau</h2>
+<p>L'élastance du système respiratoire est la somme de celle du poumon et de celle de la paroi : <b>ERS = EL + Ecw</b>. La pression se répartit en proportion de ces élastances. Faites varier la part de la paroi :</p>
+<div class="card">
+<div class="chips" id="lnPre"><button data-r="15">Patient maigre</button><button data-r="25" class="on">SDRA habituel</button><button data-r="45">Obésité</button><button data-r="55">Hypertension intra-abdominale</button></div>
+<div class="rangerow"><label for="lnR">Part de la paroi (Ecw / ERS)</label><input type="range" id="lnR" min="10" max="65" value="25"><output id="lnRo"></output></div>
+<div class="rangerow"><label for="lnP">Pression de plateau</label><input type="range" id="lnP" min="20" max="40" value="30"><output id="lnPo"></output></div>
+<div class="fig" id="lnBars"></div>
+</div>
+
+<h2>3. Deux façons de calculer la pression transpulmonaire</h2>
+<div class="grid2">
+<div class="card"><h3>Méthode directe (valeurs absolues)</h3>
+<div class="eq">PL = Paw − Pes</div>
+<ul><li><b>En fin d'expiration</b> (pause télé-expiratoire) : PL,ee = PEP totale − Pes,ee.</li>
+<li>Elle reflète les régions <b>proches du ballonnet</b>, c'est-à-dire moyennes et déclives du poumon.</li>
+<li>Une PL,ee <b>négative</b> signifie que la pression pleurale dépasse la pression alvéolaire en fin d'expiration : ces régions tendent à se fermer.</li>
+<li>Usage : régler la PEP pour obtenir une PL,ee proche de 0 ou légèrement positive.</li></ul></div>
+<div class="card"><h3>Méthode « élastance » (rapport des élastances)</h3>
+<div class="eq">PL,ei = Pplat × EL / ERS</div>
+<ul><li>Ecw = ΔPes / Vt (variation de Pes pendant le cycle, patient passif) ; EL = ERS − Ecw.</li>
+<li>Elle suppose une pression pleurale nulle à volume nul et estime le stress des régions <b>non déclives</b>, les plus exposées à la surdistension.</li>
+<li>Usage : limiter la distension en fin d'inspiration. Valeurs souvent proposées : PL,ei inférieure à 20 à 25 cmH₂O.</li></ul></div>
+</div>
+<p>La <b>pression motrice transpulmonaire</b> se calcule sans valeur absolue : ΔPL = ΔP − ΔPes (pression motrice des voies aériennes moins variation de Pes). Elle est souvent proposée en dessous de 10 à 12 cmH₂O.</p>
+<div class="fig">${traceSVG(tPass,{h:230,ch:[{k:'paw',col:'#ffc53d',label:'Paw'},{k:'pes',col:'#ff8fc8',label:'Pes'},{k:'pl',col:'#5fe0a6',label:'PL = Paw − Pes'}],aria:'Paw, Pes et PL chez un patient passif avec une pause télé-inspiratoire'})}
+<p class="cap">Patient passif en volume contrôlé, avec une pause télé-inspiratoire. Pes monte avec l'insufflation (la paroi se distend) ; PL est la différence entre Paw et Pes.</p></div>
+
+<h2>4. Le patient qui respire : mesurer l'effort</h2>
+<div class="grid2"><div>
+<p>Quand le patient fait un effort, ses muscles abaissent la pression pleurale : <b>Pes devient négative pendant l'inspiration</b>, alors que Paw peut rester basse et rassurante.</p>
+<ul><li><b>ΔPes</b> : amplitude de la chute de Pes, reflet direct de l'effort.</li>
+<li><b>Pmus</b> = Pcw − Pes, où Pcw = Pes,ee + Ecw × V est la pression que la paroi aurait sans effort. Une Pmus de <b>5 à 10 cmH₂O</b> correspond à un effort modéré ; au-delà, l'effort est excessif.</li>
+<li><b>ΔPL dynamique</b> : PL maximale moins PL de fin d'expiration. L'effort s'ajoute à la pression du respirateur : le poumon peut subir une distension importante avec une Paw basse.</li></ul>
+<div class="warnbox"><b>P-SILI</b> (lésions pulmonaires auto-infligées) : un effort intense augmente le stress pulmonaire global et régional (pendelluft) et la pression transvasculaire.</div>
+</div><div class="fig">${traceSVG(tAI,{h:250,shade:{k:['pcw','pes'],col:'#ff8fc8'},ch:[{k:'paw',col:'#ffc53d',label:'Paw'},{k:'pcw',col:'#b4a0ff',label:'Pcw',dash:true},{k:'pes',col:'#ff8fc8',label:'Pes'},{k:'pl',col:'#5fe0a6',label:'PL',ly:3}],aria:'Effort inspiratoire en aide inspiratoire'})}
+<p class="cap">Aide inspiratoire 8 cmH₂O avec un effort intense : Pes chute, la zone rose (Pcw − Pes) est la Pmus. PL dépasse largement la pression appliquée par le respirateur.</p></div></div>
+
+<h2>5. Poser et vérifier la sonde</h2>
+<div class="fig">${SVG_PLACE}</div>
+<ol>
+<li><b>Introduire</b> la sonde par le nez jusqu'à l'estomac (environ 55 à 60 cm chez l'adulte) : déflexion positive à l'inspiration et à la pression épigastrique.</li>
+<li><b>Remonter</b> jusqu'au tiers inférieur de l'œsophage (souvent 35 à 40 cm) : apparition d'oscillations cardiaques, déflexion négative si le patient fait un effort.</li>
+<li><b>Gonfler</b> le ballonnet avec le volume adapté à ce cathéter : un ballonnet trop peu gonflé amortit les variations, un ballonnet trop gonflé ajoute la pression de sa paroi et surestime Pes. En pratique, on choisit le plus petit volume qui donne la plus grande variation de Pes.</li>
+<li><b>Valider</b> par un <b>test d'occlusion</b> pendant une pause télé-expiratoire : effort du patient contre la valve fermée (test de Baydur), ou compression thoracique douce chez un patient passif. Le rapport ΔPes/ΔPaw doit être compris entre <b>0,8 et 1,2</b>.</li>
+<li><b>Revérifier</b> régulièrement (déplacement, repositionnement du patient).</li></ol>
+<p class="mut small">Dans l'étude de calibration de Mojoli (2016), le volume optimal variait selon les patients (3,5 ± 1,9 mL avec le cathéter étudié) : il n'y a pas de volume universel.</p>
+
+<h2>6. Ce que disent les études</h2>
+<ul>
+<li><b>EPVent-2</b> (2019, 200 patients avec un SDRA modéré à sévère) : régler la PEP sur la Pes n'a pas fait mieux qu'une stratégie empirique de PEP haute ; mortalité à 28 jours de 32,4 % contre 30,6 %.</li>
+<li><b>Réanalyse de l'essai (2021)</b> : la mortalité était la plus basse quand la PEP donnait une PL,ee proche de 0 (environ 0 ± 2 cmH₂O), plutôt que nettement positive ou négative.</li>
+<li><b>Groupe PLUG de l'ESICM (2016)</b> : bien posée et validée, la Pes permet de personnaliser la ventilation contrôlée et assistée, de la phase aiguë au sevrage, mais elle reste peu utilisée en pratique.</li></ul>
+<div class="key">En pratique, la Pes est surtout utile quand la paroi est anormale (obésité, hypertension intra-abdominale, déformation thoracique), quand la pression de plateau semble trompeuse, et pour mesurer l'effort du patient en ventilation assistée.</div>
+
+<h2>7. Limites</h2>
+<ul><li>Pes est une mesure <b>locale</b> : la pression pleurale varie de haut en bas du thorax, surtout en décubitus. La valeur absolue est moins fiable que ses variations.</li>
+<li>Le poids du médiastin et le gonflage du ballonnet peuvent majorer Pes de quelques cmH₂O.</li>
+<li>Artefacts : oscillations cardiaques, contractions œsophagiennes, déglutition, déplacement de la sonde.</li></ul>
+<h2>Références</h2>
+<ul class="refs">
+<li>Mauri T et al. (PLUG, ESICM). Esophageal and transpulmonary pressure in the clinical setting: meaning, usefulness and perspectives. Intensive Care Med 2016;42:1360-1373.</li>
+<li>Akoumianaki E et al. The application of esophageal pressure measurement in patients with respiratory failure. Am J Respir Crit Care Med 2014;189:520-531.</li>
+<li>Beitler JR et al. (EPVent-2). Effect of titrating PEEP with an esophageal pressure-guided strategy vs an empirical high PEEP-FiO₂ strategy. JAMA 2019;321:846-857.</li>
+<li>Sarge T et al. Effect of esophageal pressure-guided PEEP on survival from ARDS: a risk-based and mechanistic reanalysis of the EPVent-2 trial. Am J Respir Crit Care Med 2021;204:1153-1163.</li>
+<li>Mojoli F et al. In vivo calibration of esophageal pressure in the mechanically ventilated patient makes measurements reliable. Crit Care 2016;20:98.</li>
+<li>Chiumello D et al. The occlusion tests and end-expiratory esophageal pressure. Ann Intensive Care 2016;6:13.</li>
+<li>Bertoni M et al. A novel non-invasive method to detect excessively high respiratory effort and dynamic transpulmonary driving pressure during mechanical ventilation. Crit Care 2019;23:346.</li></ul>`;
+  const R=document.getElementById('lnR'),Pp=document.getElementById('lnP');
+  function bars(){const r=+R.value/100,pp=+Pp.value;document.getElementById('lnRo').textContent=Math.round(r*100)+' %';document.getElementById('lnPo').textContent=pp+' cmH₂O';
+    document.querySelectorAll('#lnPre button').forEach(b=>b.classList.toggle('on',+b.dataset.r===+R.value));
+    const pl=pp*(1-r),pcw=pp*r,W=640,X0=150,sc=(W-X0-80)/40;
+    const bar=(y,label,v,col,sub)=>`<text x="0" y="${y+20}" fill="#e9f1f3" font-size="14">${label}</text><rect x="${X0}" y="${y}" width="${v*sc}" height="30" rx="4" fill="${col}"/>${sub||''}`;
+    const lim=X0+25*sc;
+    const svg=`<svg viewBox="0 0 ${W} 150" role="img" aria-label="Partage de la pression de plateau">
+      ${bar(10,'Pression de plateau',pp,'#ffc53d',`<text x="${X0+pp*sc+8}" y="30" fill="#ffc53d" font-size="15" font-weight="600">${pp}</text>`)}
+      <text x="0" y="78" fill="#e9f1f3" font-size="14">Se répartit en</text>
+      <rect x="${X0}" y="58" width="${pl*sc}" height="30" rx="4" fill="#5fe0a6"/><rect x="${X0+pl*sc}" y="58" width="${pcw*sc}" height="30" rx="4" fill="#b4a0ff"/>
+      <text x="${X0+6}" y="78" fill="#0b1215" font-size="14" font-weight="600">${pl*sc>70?'Poumon '+fmt(pl,0):''}</text>
+      <text x="${X0+pl*sc+6}" y="78" fill="#0b1215" font-size="14" font-weight="600">${pcw*sc>60?'Paroi '+fmt(pcw,0):''}</text>
+      <line x1="${lim}" x2="${lim}" y1="50" y2="96" stroke="#ff5a4e" stroke-dasharray="4 3"/><text x="${lim}" y="112" fill="#ff8a80" font-size="12" text-anchor="middle">PL,ei 25</text>
+      <text x="0" y="140" fill="${pl>25?'#ff8a80':pl>20?'#ffb35c':'#5fe0a6'}" font-size="15" font-weight="600">PL,ei ≈ ${fmt(pl,0)} cmH₂O : ${pl>25?'distension excessive probable':pl>20?'zone limite':'acceptable'}</text></svg>`;
+    document.getElementById('lnBars').innerHTML=svg+`<p class="cap">À même pression de plateau (${pp} cmH₂O), le poumon reçoit ${fmt(pl,0)} cmH₂O et la paroi ${fmt(pcw,0)} cmH₂O (méthode des élastances).</p>`;}
+  R.oninput=bars;Pp.oninput=bars;document.querySelectorAll('#lnPre button').forEach(b=>b.onclick=()=>{R.value=b.dataset.r;bars();});bars();
+}
+
+// ===== Onglet Poser la sonde =====
+const sst=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+function balloonGain(d,v){ // gain de transmission, part gastrique, artefact cardiaque, offset
+  const g=sst(44,49,d),k=0.5+0.5*sst(22,33,d),ca=1.0+3*(1-sst(26,35,d)),off=2.5*(1-sst(28,36,d));
+  let f,pew=0;if(v<0.3)f=0.1;else if(v<1)f=0.45+0.55*(v-0.3)/0.7;else if(v<=3)f=1;else{f=0.95;pew=1.2*(v-3)*(v-3)+1.0*(v-3);}
+  return {g,k,ca,off,f,pew};
+}
+function initPlace(){
+  const sec=document.getElementById('t-place');
+  sec.innerHTML=`<p class="lede">La sonde vient d'être introduite jusqu'à l'estomac. Remontez-la dans le tiers inférieur de l'œsophage, réglez le gonflage du ballonnet, puis validez la position par un test d'occlusion.</p>
+  <div class="placegrid" style="margin-top:14px">
+  <div class="side">
+    <div class="card"><h3>Sonde</h3>
+      <div class="vr"><label for="plD">Profondeur depuis la narine</label><input type="range" id="plD" min="20" max="62" value="58"><output id="plDo"></output></div>
+      <div class="vr"><label for="plV">Gonflage du ballonnet</label><input type="range" id="plV" min="0" max="6" step="0.5" value="0"><output id="plVo"></output></div>
+      <p class="mut small">Volume recommandé par le fabricant de ce cathéter : 0,5 à 4 mL.</p>
+      <div id="plGauge"></div>
+    </div>
+    <div class="card"><h3>Patient</h3>
+      <div class="chips" id="plMode"><button data-m="VC" class="on">Sédaté, passif (VC)</button><button data-m="AI">Respire (aide inspiratoire)</button></div>
+      <div class="btnrow"><button id="plEpi">Appuyer sur l'épigastre</button><button id="plOcc">Test d'occlusion</button></div>
+      <p class="mut small" id="plOccTxt">Patient passif : compression thoracique douce pendant une pause télé-expiratoire.</p>
+      <button class="primary" id="plVal" style="margin-top:8px">Valider la position</button>
+      <div id="plRes"></div>
+    </div>
+  </div>
+  <div class="screen"><canvas id="plCv" width="820" height="330"></canvas>
+    <div class="vals" id="plVals"></div>
+    <p class="cap">Courbes : Paw (ambre) et pression mesurée par le ballonnet (rose). Le test d'occlusion apparaît comme deux bosses pendant une pause.</p></div>
+  </div>`;
+  const P={ELmin:22,ELk:0,PEPopt:8,Ecw:9,R:10,Pes0:6,pf:220};
+  const S={VC:{mode:'VC',Vt:450,FR:16,Q:60,Ti:0.9,PEP:8},AI:{mode:'AI',AI:10,PEP:8,effort:7,rate:20,tiN:0.9}};
+  let mode='VC',L=makeLung(P,S.VC),epiT=null,occ={on:false,dPaw:0,dPes:0,base:null,ratio:null,done:false},test=null;
+  const D=document.getElementById('plD'),Vb=document.getElementById('plV'),cv=document.getElementById('plCv'),ctx=cv.getContext('2d');
+  const W=cv.width,H=cv.height,X0=34,WIN=10,buf=new Array(W-X0).fill(null);let xPrev=-1,last=performance.now(),lastV=0;
+  function meas(s,epi){const d=+D.value,v=+Vb.value,b=balloonGain(d,v),c=L.cur();
+    const pga=11+P.ELmin*0+18*s.V+(mode==='AI'?0.5*s.pmus:0)+epi*14+0.3*s.ext;
+    const card=Math.sin(2*Math.PI*1.3*L.t)*0.8+Math.sin(2*Math.PI*2.6*L.t)*0.3;
+    const pesTrue=s.pes;const base=c.pesEE+b.k*b.f*(pesTrue-c.pesEE)+b.off+b.pew+epi*1.5,eso=base+card*b.ca*Math.max(0.2,b.f);
+    if(+Vb.value<0.3){const flat=2+card*0.3;return {m:flat,clean:2};}
+    return {m:(1-b.g)*eso+b.g*pga,clean:(1-b.g)*base+b.g*pga};}
+  function gauge(){const d=+D.value,zones=[[20,33,'#ff5a4e','trop haut'],[33,43,'#5fe0a6','tiers inférieur'],[43,48,'#ffb35c','jonction'],[48,62,'#8a6a4a','estomac']];
+    const y=x=>(x-20)/42*220;
+    document.getElementById('plGauge').innerHTML=`<svg viewBox="0 0 280 240" role="img" aria-label="Position de la sonde"><g font-size="12">${zones.map(z=>`<rect x="60" y="${y(z[0])+8}" width="40" height="${y(z[1])-y(z[0])}" fill="${z[2]}" opacity=".35"/><text x="110" y="${y((z[0]+z[1])/2)+12}" fill="#93a8af">${z[3]}</text>`).join('')}
+      ${[20,30,40,50,60].map(c=>`<text x="50" y="${y(c)+12}" fill="#93a8af" text-anchor="end">${c} cm</text>`).join('')}
+      <rect x="76" y="8" width="8" height="${y(d)}" fill="#cfd8dc"/><ellipse cx="80" cy="${y(d)+8}" rx="${4+Math.min(6,+Vb.value*1.4)}" ry="14" fill="#ff8fc8" stroke="#fff"/></g></svg>`;}
+  function upd(){document.getElementById('plDo').textContent=D.value+' cm';document.getElementById('plVo').textContent=fmt(+Vb.value,1)+' mL';gauge();}
+  D.oninput=upd;Vb.oninput=upd;upd();
+  document.querySelectorAll('#plMode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#plMode button').forEach(x=>x.classList.toggle('on',x===b));
+    L=makeLung(P,S[mode]);document.getElementById('plOccTxt').textContent=mode==='VC'?'Patient passif : compression thoracique douce pendant une pause télé-expiratoire.':'Patient qui respire : il fait un effort contre la valve fermée pendant une pause télé-expiratoire (test de Baydur).';});
+  document.getElementById('plEpi').onclick=()=>{epiT=0;};
+  document.getElementById('plOcc').onclick=()=>{L.want.occ=mode==='VC';if(mode==='AI')L.want.pe=true;occ={on:false,dPaw:0,dPes:0,base:null,ratio:null,armed:true};};
+  function tick(now){
+    if(!sec.isConnected)return;const dt=Math.min(0.1,(now-last)/1000);last=now;
+    if(!sec.classList.contains('hidden')){
+      const n=Math.max(1,Math.round(dt/0.005)),h=dt/n;
+      for(let i=0;i<n;i++){
+        let ep=0;if(epiT!=null){epiT+=h;ep=epiT<1.2?Math.sin(Math.PI*epiT/1.2):0;if(epiT>=1.2)epiT=null;}
+        const tt=L.t,s=L.step(h),mm=meas(s,ep),m=mm.m;
+        if(occ.armed&&(s.phase==='OCC'||s.phase==='HE')){if(occ.base==null)occ.base={paw:s.paw,pes:mm.clean};occ.on=true;occ.dPaw=Math.max(occ.dPaw,Math.abs(s.paw-occ.base.paw));occ.dPes=Math.max(occ.dPes,Math.abs(mm.clean-occ.base.pes));}
+        else if(occ.on){occ.on=false;occ.armed=false;occ.ratio=occ.dPaw>1?occ.dPes/occ.dPaw:null;test={ratio:occ.ratio,d:+D.value,v:+Vb.value};}
+        const x=Math.floor(((tt%WIN)/WIN)*buf.length);if(x!==xPrev){buf[x]=[s.paw,m];for(let k=1;k<=14;k++)buf[(x+k)%buf.length]=null;xPrev=x;}
+      }
+      draw();if(now-lastV>300){lastV=now;vals();}
+    }
+    requestAnimationFrame(tick);
+  }
+  function draw(){ctx.clearRect(0,0,W,H);let lo=-10,hi=40;for(const s of buf)if(s){lo=Math.min(lo,Math.floor(Math.min(s[0],s[1])/10)*10);hi=Math.max(hi,Math.ceil(Math.max(s[0],s[1])/10)*10);}
+    const y=v=>H-16-(v-lo)/(hi-lo)*(H-30);ctx.font='12px Barlow,sans-serif';
+    for(let v=lo;v<=hi;v+=10){ctx.strokeStyle=v===0?'rgba(147,168,175,.35)':'rgba(147,168,175,.12)';ctx.beginPath();ctx.moveTo(X0,y(v));ctx.lineTo(W,y(v));ctx.stroke();ctx.fillStyle='#93a8af';ctx.fillText(v,2,y(v)+4);}
+    const tr=(i,c)=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.beginPath();let pen=false;buf.forEach((s,x)=>{if(!s){pen=false;return;}const yy=y(s[i]);pen?ctx.lineTo(X0+x,yy):ctx.moveTo(X0+x,yy);pen=true;});ctx.stroke();};
+    tr(0,'#ffc53d');tr(1,'#ff8fc8');ctx.fillStyle='#ffc53d';ctx.fillText('Paw',X0+6,14);ctx.fillStyle='#ff8fc8';ctx.fillText('Pression du ballonnet',X0+46,14);
+    if(L.phase==='OCC'||L.phase==='HE'){ctx.fillStyle='#e9f1f3';ctx.fillText('Pause et test d\'occlusion…',W-200,14);}}
+  function vals(){const vs=buf.filter(Boolean);if(!vs.length)return;const pe=vs.map(s=>s[1]);const mn=Math.min(...pe),mx=Math.max(...pe);
+    const cell=(l,v,u,c)=>`<div class="${c}"><small>${l}</small>${v}<em>${u}</em></div>`;
+    document.getElementById('plVals').innerHTML=cell('Ballonnet, min',fmt(mn,0),'cmH₂O','c-pes')+cell('Ballonnet, max',fmt(mx,0),'cmH₂O','c-pes')+cell('Profondeur',D.value,'cm','c-q')+cell('Test d\'occlusion',test&&test.ratio!=null?fmt(test.ratio,2):'—','ΔPes/ΔPaw','c-pl');}
+  document.getElementById('plVal').onclick=()=>{const d=+D.value,v=+Vb.value,pr=[];
+    if(d>=48)pr.push("La sonde est encore dans l'estomac : pression élevée, déflexion positive à l'inspiration et forte hausse quand on appuie sur l'épigastre. Remontez-la.");
+    else if(d>=43)pr.push("La sonde est à la jonction œso-gastrique : signal mixte. Remontez de quelques centimètres.");
+    else if(d<33)pr.push("La sonde est trop haute : gros artefacts cardiaques et variations sous-estimées. Redescendez dans le tiers inférieur.");
+    if(v<1)pr.push(v<0.3?"Le ballonnet n'est pas gonflé : aucun signal fiable.":"Ballonnet sous-gonflé : les variations de pression sont amorties.");
+    else if(v>3)pr.push("Ballonnet trop gonflé : la tension de sa paroi s'ajoute et surestime la Pes (voyez la ligne de base monter).");
+    if(!test)pr.push("Faites un test d'occlusion pour valider.");
+    else if(test.d!==d||test.v!==v)pr.push("Le dernier test d'occlusion a été fait avec une autre position ou un autre gonflage : refaites-le.");
+    else if(test.ratio==null||test.ratio<0.8||test.ratio>1.2)pr.push(`Le rapport ΔPes/ΔPaw (${test.ratio==null?'non mesurable':fmt(test.ratio,2)}) n'est pas compris entre 0,8 et 1,2.`);
+    document.getElementById('plRes').innerHTML=pr.length?`<div class="verdict"><b class="c-pes">Pas encore.</b><ul class="interp">${pr.map(p=>`<li>${p}</li>`).join('')}</ul></div>`:
+      `<div class="verdict"><b class="c-pl">Position validée.</b> Ballonnet dans le tiers inférieur de l'œsophage, gonflage adapté, rapport ΔPes/ΔPaw ${fmt(test.ratio,2)}. Les variations de Pes reflètent celles de la pression pleurale. Pensez à refaire le test après une mobilisation.</div>`;};
+  requestAnimationFrame(t=>{last=t;tick(t);});
+}
+
+// ===== Onglet Mesurer et régler =====
+const PRESETS={
+ ards:{n:'SDRA, poids normal',d:"Homme de 58 ans, 175 cm, 75 kg, SDRA sur pneumonie, sédaté.",P:{ELmin:26,ELk:0.5,PEPopt:10,Ecw:7,R:11,Pes0:6,pf:190,pam:80},S:{mode:'VC',Vt:420,FR:22,Q:60,Ti:0.9,PEP:10}},
+ obese:{n:'SDRA et obésité',d:"Homme de 52 ans, 172 cm, 135 kg (IMC 46), SDRA grippal, sédaté. Pplat élevée malgré un Vt de 6 mL/kg.",P:{ELmin:25,ELk:0.6,PEPopt:18,Ecw:18,R:12,Pes0:14,pf:220,pam:85},S:{mode:'VC',Vt:420,FR:22,Q:60,Ti:0.9,PEP:12}},
+ hia:{n:'Hypertension intra-abdominale',d:"Femme de 61 ans, 165 cm, pancréatite aiguë grave, pression intra-abdominale 22 mmHg, sédatée.",P:{ELmin:20,ELk:0.4,PEPopt:16,Ecw:22,R:12,Pes0:13,pf:210,pam:78},S:{mode:'VC',Vt:360,FR:24,Q:60,Ti:0.9,PEP:10}},
+ stiff:{n:'Poumon raide, paroi souple',d:"Femme de 34 ans, 168 cm, 52 kg, SDRA sur pneumocystose, sédatée. Pplat « correcte ».",P:{ELmin:38,ELk:0.5,PEPopt:8,Ecw:5,R:10,Pes0:3,pf:170,pam:82},S:{mode:'VC',Vt:360,FR:24,Q:60,Ti:0.9,PEP:12}},
+ effort:{n:'Aide inspiratoire, effort intense',d:"Homme de 47 ans, 180 cm, SDRA modéré au 4e jour, sédation allégée ce matin, passé en aide inspiratoire. Paw basse, patient « adapté ».",P:{ELmin:22,ELk:0.3,PEPopt:10,Ecw:8,R:10,Pes0:4,pf:180,pam:84},S:{mode:'AI',AI:8,PEP:10,effort:14,rate:28,tiN:0.9}}
+};
+const MCTL={Vt:['Vt','mL',10,200,800,0],FR:['FR','/min',1,8,40,0],PEP:['PEP','cmH₂O',1,0,26,0],AI:['AI','cmH₂O',1,0,25,0],effort:['Effort','cmH₂O',1,0,20,0],rate:['FR patient','/min',1,8,40,0]};
+function flag(v,ok,mid){return v==null?'f-na':ok(v)?'f-ok':mid(v)?'f-mid':'f-bad';}
+function initMeas(){
+  const sec=document.getElementById('t-meas');
+  sec.innerHTML=`<div class="chips" id="msPre">${Object.entries(PRESETS).map(([k,p])=>`<button data-p="${k}">${p.n}</button>`).join('')}</div>
+  <p class="lede" id="msDesc"></p>
+  <div class="simgrid" style="margin-top:12px">
+   <div><div class="screen"><canvas id="msCv" width="820" height="360"></canvas><div class="vals" id="msVals"></div>
+     <div class="btnrow"><button data-a="pi">Pause télé-inspiratoire</button><button data-a="pe">Pause télé-expiratoire</button><button data-a="rec">Enregistrer la mesure</button><button data-a="frz">Figer les courbes</button></div></div>
+     <div class="card" style="margin-top:12px"><h3>Essais de PEP</h3><p class="mut small">Changez la PEP, refaites les deux pauses, puis enregistrez : le tableau compare les niveaux.</p><div id="msHist"></div></div>
+   </div>
+   <div class="side"><div class="card"><h3 id="msModeT"></h3><div id="msCtl"></div><p class="mut small" id="msPend"></p></div>
+     <div class="card"><h3>Mesures et calculs</h3><table class="mtab" id="msTab"></table><ul class="interp" id="msInt"></ul></div></div>
+  </div>`;
+  let key='ards',pre,L,S,last=performance.now(),frozen=false,lastV=0,hist=[];const cv=document.getElementById('msCv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,X0=34,WIN=10;
+  let buf=new Array(W-X0).fill(null),xPrev=-1;
+  function load(k){key=k;pre=PRESETS[k];L=makeLung(pre.P,pre.S);S=L.S;hist=[];buf.fill(null);
+    document.querySelectorAll('#msPre button').forEach(b=>b.classList.toggle('on',b.dataset.p===k));document.getElementById('msDesc').textContent=pre.d;
+    document.getElementById('msModeT').textContent=S.mode==='VC'?'Réglages · volume contrôlé':'Réglages · aide inspiratoire';ctl();table();histT();}
+  function ctl(){const keys=S.mode==='VC'?['Vt','FR','PEP']:['AI','PEP','effort','rate'];
+    document.getElementById('msCtl').innerHTML=keys.map(k=>{const c=MCTL[k];return `<div class="stp" data-k="${k}"><span class="sl">${c[0]}</span><button data-d="-1" aria-label="Diminuer ${c[0]}">−</button><output>${S[k]} ${c[1]}</output><button data-d="1" aria-label="Augmenter ${c[0]}">+</button></div>`;}).join('')+
+      (S.mode==='AI'?'<p class="mut small">« Effort » et « FR patient » simulent la commande ventilatoire du patient (sédation, fièvre, acidose, douleur).</p>':'');
+    document.querySelectorAll('#msCtl .stp button').forEach(b=>b.onclick=()=>{const k=b.closest('.stp').dataset.k,c=MCTL[k];S[k]=Math.max(c[3],Math.min(c[4],S[k]+c[2]*b.dataset.d));
+      b.closest('.stp').querySelector('output').textContent=S[k]+' '+c[1];document.getElementById('msPend').textContent='Nouveau réglage : appliqué au prochain cycle. Refaites les pauses.';});}
+  function tick(now){if(!sec.isConnected)return;const dt=Math.min(0.1,(now-last)/1000);last=now;
+    if(!sec.classList.contains('hidden')&&!frozen){const n=Math.max(1,Math.round(dt/0.005)),h=dt/n;
+      for(let i=0;i<n;i++){const before=JSON.stringify(L.A);const tt=L.t,s=L.step(h);if(JSON.stringify(L.A)!==before){L.meas={};document.getElementById('msPend').textContent='';}
+        const x=Math.floor(((tt%WIN)/WIN)*buf.length);if(x!==xPrev){buf[x]=s;for(let k=1;k<=14;k++)buf[(x+k)%buf.length]=null;xPrev=x;}}
+      draw();if(now-lastV>350){lastV=now;table();}}
+    requestAnimationFrame(tick);}
+  function draw(){ctx.clearRect(0,0,W,H);const hP=H*0.66,hQ=H-hP;let lo=-5,hi=30,qm=40;
+    for(const s of buf)if(s){lo=Math.min(lo,Math.floor((Math.min(s.pes,s.pl)-2)/5)*5);hi=Math.max(hi,Math.ceil((Math.max(s.paw,s.pl)+2)/5)*5);qm=Math.max(qm,Math.abs(s.q*60)*1.1);}
+    const y=v=>hP-8-(v-lo)/(hi-lo)*(hP-26),yq=q=>hP+hQ/2-(q*60/qm)*(hQ/2-10);ctx.font='12px Barlow,sans-serif';
+    for(let v=Math.ceil(lo/5)*5;v<=hi;v+=5){ctx.strokeStyle=v===0?'rgba(147,168,175,.4)':'rgba(147,168,175,.1)';ctx.beginPath();ctx.moveTo(X0,y(v));ctx.lineTo(W,y(v));ctx.stroke();if(v%10===0){ctx.fillStyle='#93a8af';ctx.fillText(v,2,y(v)+4);}}
+    ctx.strokeStyle='rgba(147,168,175,.3)';ctx.beginPath();ctx.moveTo(X0,yq(0));ctx.lineTo(W,yq(0));ctx.stroke();
+    const tr=(f,c,yy,dash)=>{ctx.strokeStyle=c;ctx.lineWidth=2;ctx.setLineDash(dash?[5,4]:[]);ctx.beginPath();let pen=false;buf.forEach((s,x)=>{if(!s){pen=false;return;}const v=yy(f(s));pen?ctx.lineTo(X0+x,v):ctx.moveTo(X0+x,v);pen=true;});ctx.stroke();ctx.setLineDash([]);};
+    tr(s=>s.paw,'#ffc53d',y);tr(s=>s.pes,'#ff8fc8',y);tr(s=>s.pl,'#5fe0a6',y);tr(s=>s.q,'#4fd8ea',yq);
+    ctx.fillStyle='#ffc53d';ctx.fillText('Paw',X0+6,14);ctx.fillStyle='#ff8fc8';ctx.fillText('Pes',X0+44,14);ctx.fillStyle='#5fe0a6';ctx.fillText('PL = Paw − Pes',X0+80,14);ctx.fillStyle='#4fd8ea';ctx.fillText('Débit',X0+6,hP+14);
+    
+    const msg=frozen?'Courbes figées':(L.phase==='HI'||L.phase==='HE')?'Pause en cours…':(L.want.pi||L.want.pe)?'Pause au prochain cycle':'';if(msg){ctx.fillStyle='#e9f1f3';ctx.fillText(msg,W-200,14);}}
+  function calc(){const m=L.meas,A=L.A,sm=L.summary();const r={};
+    if(m.pplat!=null){r.pplat=m.pplat;r.pesEI=m.pesEI;}if(m.peptot!=null){r.peptot=m.peptot;r.pesEE=m.pesEE;}
+    if(r.pplat!=null&&r.peptot!=null){r.dP=r.pplat-r.peptot;r.dPes=r.pesEI-r.pesEE;const vt=m.vtHold||A.Vt/1000;r.ERS=r.dP/vt;r.Ecw=r.dPes/vt;r.EL=r.ERS-r.Ecw;r.ratio=r.EL/r.ERS;
+      r.plEE=r.peptot-r.pesEE;r.plEIdir=r.pplat-r.pesEI;r.plEIel=r.pplat*r.ratio;r.dPL=r.dP-r.dPes;}
+    else if(r.peptot!=null)r.plEE=r.peptot-r.pesEE;
+    r.sm=sm;r.pf=L.oxy();r.pam=L.pam();return r;}
+  function table(){const r=calc(),A=L.A,sm=r.sm,row=(l,v,u,f,d=0)=>`<tr><td><span class="flag ${f||'f-na'}"></span>${l}</td><td>${v==null?'—':fmt(v,d)+' <span class="mut small">'+u+'</span>'}</td></tr>`;
+    const cell=(l,v,u,c)=>`<div class="${c}"><small>${l}</small>${v}<em>${u}</em></div>`;
+    document.getElementById('msVals').innerHTML=cell('Ppic',sm?fmt(sm.ppk,0):'—','cmH₂O','c-paw')+cell('Vt',sm?fmt(sm.vt,0):'—','mL','c-q')+cell('Pes fin d\'expi.',sm?fmt(sm.pesEE,0):'—','cmH₂O','c-pes')+cell('PL max',sm?fmt(sm.plMax,0):'—','cmH₂O','c-pl')+cell('P/F',fmt(r.pf,0),'mmHg','c-q')+cell('PAM',fmt(r.pam,0),'mmHg','c-paw')+(A.mode==='AI'?cell('ΔPes',sm?fmt(sm.dPes,0):'—','cmH₂O','c-pes')+cell('Pmus',sm?fmt(sm.pmus,0):'—','cmH₂O','c-pes'):'');
+    let t='',it=[];
+    if(A.mode==='VC'){
+      t+=row('Pression de plateau',r.pplat,'cmH₂O',flag(r.pplat,v=>v<=30,v=>v<=35))+row('PEP totale',r.peptot,'cmH₂O')+row('Pression motrice ΔP',r.dP,'cmH₂O',flag(r.dP,v=>v<=15,v=>v<=18))
+        +row('Pes fin d\'inspiration',r.pesEI,'cmH₂O')+row('Pes fin d\'expiration',r.pesEE,'cmH₂O')+row('ΔPes',r.dPes,'cmH₂O')
+        +row('Élastance de la paroi Ecw',r.Ecw,'cmH₂O/L')+row('Élastance du poumon EL',r.EL,'cmH₂O/L')+row('EL / ERS',r.ratio!=null?r.ratio*100:null,'%')
+        +row('<b>PL fin d\'expiration</b> (directe)',r.plEE,'cmH₂O',flag(r.plEE,v=>v>=-2&&v<=4,v=>v>=-4&&v<=8),1)
+        +row('PL fin d\'inspiration (directe)',r.plEIdir,'cmH₂O')
+        +row('<b>PL fin d\'inspiration</b> (élastances)',r.plEIel,'cmH₂O',flag(r.plEIel,v=>v<20,v=>v<=25))
+        +row('<b>ΔPL</b> (pression motrice transpulmonaire)',r.dPL,'cmH₂O',flag(r.dPL,v=>v<10,v=>v<=12));
+      if(r.pplat==null||r.peptot==null)it.push('Faites une pause télé-inspiratoire et une pause télé-expiratoire pour obtenir toutes les mesures.');
+      if(r.plEE!=null){if(r.plEE<-2)it.push(`PL,ee négative (${fmt(r.plEE,1)}) : en fin d'expiration, la pression pleurale dépasse la PEP ; les régions proches du ballonnet tendent à se fermer. Une PEP plus haute peut se discuter.`);
+        else if(r.plEE>6)it.push(`PL,ee nettement positive (${fmt(r.plEE,1)}) : la PEP dépasse largement la pression pleurale ; vérifiez la distension et l'hémodynamique.`);
+        else it.push(`PL,ee proche de 0 (${fmt(r.plEE,1)}) : c'est la zone associée à la meilleure survie dans la réanalyse d'EPVent-2.`);}
+      if(r.plEIel!=null){if(r.plEIel>25)it.push(`PL,ei élevée (${fmt(r.plEIel,0)}) : distension excessive probable du poumon non déclive. Réduire le Vt ou la PEP.`);
+        if(r.pplat>30&&r.plEIel<=25)it.push(`Pplat ${fmt(r.pplat,0)} (> 30) mais PL,ei ${fmt(r.plEIel,0)} (≤ 25) : une grande partie de la pression sert à distendre la paroi. Baisser encore le Vt n'est pas forcément utile.`);
+        if(r.pplat<=30&&r.plEIel>22)it.push(`Pplat ≤ 30 mais PL,ei ${fmt(r.plEIel,0)} : la paroi est souple, presque toute la pression s'applique au poumon. La Pplat rassure à tort.`);}
+    }else{
+      t+=row('Vt',sm&&sm.vt,'mL')+row('Ppic (PEP + AI)',sm&&sm.ppk,'cmH₂O')+row('Pes fin d\'expiration',sm&&sm.pesEE,'cmH₂O')+row('ΔPes (chute inspiratoire)',sm&&sm.dPes,'cmH₂O',sm&&flag(sm.dPes,v=>v<=8,v=>v<=12))
+        +row('<b>Pmus</b> (Pcw − Pes)',sm&&sm.pmus,'cmH₂O',sm&&flag(sm.pmus,v=>v>=3&&v<=10,v=>v<=15))+row('PL fin d\'expiration',sm&&sm.plEE,'cmH₂O',sm&&flag(sm.plEE,v=>v>=-2&&v<=4,v=>v>=-4&&v<=8),1)
+        +row('<b>ΔPL dynamique</b>',sm&&sm.dPLdyn,'cmH₂O',sm&&flag(sm.dPLdyn,v=>v<=12,v=>v<=15));
+      if(sm){if(sm.pmus>10)it.push(`Effort excessif (Pmus ≈ ${fmt(sm.pmus,0)} cmH₂O) : la Paw basse est trompeuse ; le poumon subit une ΔPL dynamique de ${fmt(sm.dPLdyn,0)} cmH₂O. Chercher et traiter la cause de la commande élevée ; discuter sédation ou retour en ventilation contrôlée.`);
+        else if(sm.pmus<3)it.push(`Effort très faible (Pmus ≈ ${fmt(sm.pmus,0)}) : sur-assistance possible ; baisser l'AI si la ventilation le permet.`);
+        else it.push(`Effort modéré (Pmus ≈ ${fmt(sm.pmus,0)} cmH₂O) : zone habituellement visée (environ 5 à 10).`);
+        if(sm.dPLdyn>15)it.push('ΔPL dynamique supérieure à 15 cmH₂O : stress pulmonaire excessif, risque de P-SILI.');}}
+    document.getElementById('msTab').innerHTML=t;document.getElementById('msInt').innerHTML=it.map(x=>`<li>${x}</li>`).join('');}
+  function histT(){const el=document.getElementById('msHist');if(!hist.length){el.innerHTML='<p class="mut small">Aucune mesure enregistrée.</p>';return;}
+    el.innerHTML=`<table class="hist"><tr><th>PEP</th><th>Vt</th><th>Pplat</th><th>ΔP</th><th>PL,ee</th><th>PL,ei (él.)</th><th>ΔPL</th><th>P/F</th><th>PAM</th></tr>${hist.map(h=>`<tr><td>${h.PEP}</td><td>${h.Vt}</td><td>${fmt(h.pplat,0)}</td><td>${fmt(h.dP,0)}</td><td>${fmt(h.plEE,1)}</td><td>${fmt(h.plEIel,0)}</td><td>${fmt(h.dPL,0)}</td><td>${fmt(h.pf,0)}</td><td>${fmt(h.pam,0)}</td></tr>`).join('')}</table>`;}
+  document.querySelectorAll('#t-meas .btnrow button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+    if(a==='pi'||a==='pe'){L.want[a]=true;if(frozen){frozen=false;b.parentNode.querySelector('[data-a=frz]').textContent='Figer les courbes';}}
+    else if(a==='frz'){frozen=!frozen;b.textContent=frozen?'Reprendre le défilement':'Figer les courbes';last=performance.now();}
+    else{const r=calc();if(L.A.mode!=='VC'||r.plEIel==null){b.textContent='Faites d\'abord les deux pauses (VC)';setTimeout(()=>b.textContent='Enregistrer la mesure',1600);return;}
+      hist.push({PEP:L.A.PEP,Vt:L.A.Vt,pplat:r.pplat,dP:r.dP,plEE:r.plEE,plEIel:r.plEIel,dPL:r.dPL,pf:r.pf,pam:r.pam});histT();}});
+  document.querySelectorAll('#msPre button').forEach(b=>b.onclick=()=>load(b.dataset.p));
+  load('ards');requestAnimationFrame(t=>{last=t;tick(t);});
+}
+
+// ===== Onglet Cas cliniques =====
+const PCASE={
+ obese:{ELmin:25,ELk:0.6,PEPopt:18,Ecw:18,R:12,Pes0:14},
+ stiff:{ELmin:38,ELk:0.5,PEPopt:8,Ecw:5,R:10,Pes0:3},
+ hia:{ELmin:20,ELk:0.4,PEPopt:16,Ecw:28,R:12,Pes0:13},
+ effort:{ELmin:22,ELk:0.3,PEPopt:10,Ecw:8,R:10,Pes0:4}
+};
+const f0=x=>fmt(x,0);
+function buildCases(){
+ const o1=staticMeas(PCASE.obese,{Vt:420,PEP:12}),o2=staticMeas(PCASE.obese,{Vt:420,PEP:20});
+ const s1=staticMeas(PCASE.stiff,{Vt:360,PEP:12}),s2=staticMeas(PCASE.stiff,{Vt:300,PEP:9});
+ const h1=staticMeas(PCASE.hia,{Vt:400,PEP:12});
+ const Le=makeLung(PCASE.effort,{mode:'AI',AI:8,PEP:10,effort:14,rate:28,tiN:0.9});Le.run(20);const e=Le.summary();
+ const pmusEst=8*e.vt/1000+e.dPes;
+ return [
+ {id:'obese',t:'SDRA et obésité',sub:'Une Pplat élevée qui inquiète',
+  intro:`Homme de 52 ans, 172 cm, 135 kg (IMC 46, poids prédit 68 kg), SDRA grippal au premier jour, sédaté. Volume contrôlé : Vt 420 mL (6 mL/kg), PEP 12, FiO₂ 80 %, P/F 120.`,
+  steps:[
+   {data:[['Pplat',f0(o1.pplat)+' cmH₂O'],['PEP',12],['Pression motrice',f0(o1.dP)+' cmH₂O']],
+    q:`La pression de plateau est à ${f0(o1.pplat)} cmH₂O. Que faites-vous en premier ?`,
+    o:[["Mesurer la Pes pour savoir quelle part de la pression atteint le poumon",'ok',"Chez l'obèse, la paroi est rigide : une partie importante de la Pplat sert à la distendre. Il faut partitionner avant de décider."],
+       ["Baisser le Vt à 4 mL/kg et monter la fréquence à 35 cycles par minute",'bad',"Sans savoir si le poumon est surdistendu, on risque une hypercapnie sévère et un dérecrutement supplémentaire."],
+       ["Baisser la PEP à 8 cmH₂O pour ramener la Pplat sous la barre des 30 cmH₂O",'bad',"Chez l'obèse, baisser la PEP aggrave le dérecrutement des bases et l'hypoxémie."],
+       ["Garder ces réglages et proposer un décubitus ventral dès maintenant",'mid',"Le décubitus ventral est indiqué (P/F < 150), mais il ne répond pas à la question : la Pplat reflète-t-elle un danger pour le poumon ?"]]},
+   {data:[['Pes fin d\'expiration',f0(o1.pesEE)+' cmH₂O'],['Pes fin d\'inspiration',f0(o1.pesEI)+' cmH₂O'],['PEP totale','12 cmH₂O'],['Pplat',f0(o1.pplat)+' cmH₂O']],
+    fig:()=>traceSVG(simTrace({...PCASE.obese,pf:160},{mode:'VC',Vt:420,FR:22,Q:60,Ti:0.9,PEP:12},6.6,{warm:7.3,pi:true,pe:true}),{h:220,ch:[{k:'paw',col:'#ffc53d',label:'Paw'},{k:'pes',col:'#ff8fc8',label:'Pes'},{k:'pl',col:'#5fe0a6',label:'PL'}]}),
+    q:'Quelle est la pression transpulmonaire de fin d\'expiration (méthode directe) ?',
+    o:[[`${fmt(o1.plEE,0)} cmH₂O`,'ok',`PL,ee = PEP totale − Pes,ee = 12 − ${f0(o1.pesEE)} = ${fmt(o1.plEE,0)} cmH₂O : en fin d'expiration, la pression pleurale dépasse la PEP. Les régions proches du ballonnet tendent à se fermer.`],
+       [`+${fmt(-o1.plEE,0)} cmH₂O`,'bad',"Le signe est inversé : PL = Paw − Pes, et ici Pes est plus haute que la PEP."],
+       [`+${f0(o1.pesEE)} cmH₂O`,'bad',"C'est la Pes de fin d'expiration, pas la pression transpulmonaire."],
+       [`+${f0(o1.pplat-o1.pesEI)} cmH₂O`,'bad',"C'est la pression transpulmonaire de fin d'inspiration (Pplat − Pes,ei)."]]},
+   {q:'Que faites-vous de la PEP ?',
+    o:[["Monter la PEP par paliers vers une PL,ee proche de 0, en surveillant PL,ei et PAM",'ok',`Par exemple, à PEP 20 : PL,ee ${fmt(o2.plEE,0)} cmH₂O, PL,ei (élastances) ${f0(o2.plEIel)} cmH₂O, pression motrice ${f0(o2.dP)} cmH₂O. La Pplat monte à ${f0(o2.pplat)}, mais le poumon n'est pas surdistendu.`],
+       ["Monter la PEP à 26 d'emblée, puisque la Pes de fin d'expiration est déjà à 18",'mid',"La direction est juste, mais la Pes monte elle aussi quand on augmente la PEP : on procède par paliers en remesurant."],
+       ["Garder une PEP de 12 cmH₂O pour ne surtout pas dépasser une Pplat de 30 cmH₂O",'bad',"La Pplat surestime ici le stress pulmonaire ; garder une PEP basse laisse le poumon dérecruté."],
+       ["Baisser la PEP pour faire diminuer la Pes mesurée en fin d'expiration de 18 cmH₂O",'bad',"La Pes baisserait un peu, mais la PL,ee deviendrait encore plus négative : plus de dérecrutement."]]}],
+  debrief:`Chez l'obèse, la Pplat peut dépasser 30 cmH₂O sans que le poumon soit surdistendu. La Pes permet de régler la PEP pour garder le poumon ouvert (PL,ee proche de 0) tout en vérifiant la distension (PL,ei sous 20 à 25 cmH₂O). Essayez ce patient dans l'onglet « Mesurer et régler ».`},
+ {id:'stiff',t:'Une Pplat qui rassure à tort',sub:'Poumon raide, paroi souple',
+  intro:`Femme de 34 ans, 168 cm, 52 kg (poids prédit 60 kg), SDRA sur pneumocystose, sédatée. Volume contrôlé : Vt 360 mL (6 mL/kg), PEP 12, FiO₂ 60 %. Pplat ${f0(s1.pplat)} cmH₂O, pression motrice ${f0(s1.dP)} cmH₂O.`,
+  steps:[
+   {data:[['Pes fin d\'expiration',fmt(s1.pesEE,0)+' cmH₂O'],['Pes fin d\'inspiration',fmt(s1.pesEI,0)+' cmH₂O'],['ΔPes',fmt(s1.dPes,0)+' cmH₂O'],['Pression motrice',f0(s1.dP)+' cmH₂O']],
+    q:'Quelle part de la pression motrice s\'applique au poumon ?',
+    o:[[`Environ ${f0(s1.ratio*100)} % : ΔPL ≈ ${f0(s1.dPL)} cmH₂O`,'ok',`ΔPL = ΔP − ΔPes = ${f0(s1.dP)} − ${f0(s1.dPes)} = ${f0(s1.dPL)} cmH₂O. Presque toute la pression sert à distendre le poumon, au-dessus du seuil souvent proposé de 10 à 12.`],
+       ["Environ 50 % : ΔPL ≈ 9 cmH₂O",'bad',"La Pes ne monte que de 2 cmH₂O pendant l'insufflation : la paroi prend très peu de pression."],
+       ["Environ 25 % : ΔPL ≈ 4 cmH₂O",'bad',"Ce serait le cas d'une paroi très rigide, l'inverse de cette patiente maigre."],
+       ["Aucune : la Pes monte autant que la Paw",'bad',"La Pes monte de 2 cmH₂O, la Paw de 17 : la différence est appliquée au poumon."]]},
+   {data:[['PL fin d\'expiration',fmt(s1.plEE,0)+' cmH₂O'],['PL fin d\'inspiration (élastances)',f0(s1.plEIel)+' cmH₂O']],
+    q:`La PL de fin d'expiration est à +${fmt(s1.plEE,0)} cmH₂O. Qu'en déduisez-vous ?`,
+    o:[["La PEP dépasse nettement la pression pleurale : la monter n'apporte rien",'ok',"Le poumon n'est pas comprimé par la paroi ; une PEP plus haute ajouterait surtout de la distension."],
+       ["Le poumon se dérecrute en fin d'expiration : il faut monter la PEP",'bad',"Une PL,ee positive signifie au contraire que les alvéoles restent sous pression positive en fin d'expiration."],
+       ["La valeur est normale et ne change rien à la conduite à tenir pour la PEP",'mid',"Elle est rassurante pour le dérecrutement, mais elle indique aussi qu'on peut sans doute baisser la PEP."],
+       ["La sonde est forcément mal placée : une telle valeur est impossible ici",'bad',"Une Pes basse est attendue chez une patiente maigre au thorax souple."]]},
+   {q:'Quelle conduite proposez-vous ?',
+    o:[["Baisser la PEP vers 9 et le Vt vers 5 mL/kg, en surveillant le pH",'ok',`À PEP 9 et Vt 300 mL : pression motrice ${f0(s2.dP)}, ΔPL ${f0(s2.dPL)}, PL,ei ${f0(s2.plEIel)}, PL,ee +${fmt(s2.plEE,0)} cmH₂O. Le poumon reste ouvert et le stress diminue.`],
+       ["Décubitus ventral sans modifier les réglages du respirateur",'mid',"Le décubitus ventral peut être indiqué, mais la distension mesurée doit d'abord être corrigée."],
+       ["Monter la PEP à 16 pour améliorer l'oxygénation de la patiente",'bad',"La PL,ee est déjà positive : on ajouterait de la distension sans recruter."],
+       ["Monter le Vt à 8 mL/kg pour corriger l'hypercapnie de la patiente",'bad',"Cela augmenterait encore une ΔPL déjà excessive."]]}],
+  debrief:"Une Pplat sous 30 cmH₂O ne garantit pas un poumon protégé quand la paroi est très souple : la pression motrice (et la ΔPL) est le meilleur signal d'alerte, et la Pes le confirme."},
+ {id:'hia',t:'Hypertension intra-abdominale',sub:'Quand l\'abdomen pousse sur le thorax',
+  intro:`Femme de 61 ans, 170 cm (poids prédit 62 kg), pancréatite aiguë grave, pression intra-abdominale 22 mmHg, sédatée. Volume contrôlé : Vt 400 mL, PEP 12, FiO₂ 60 %, P/F 140.`,
+  steps:[
+   {data:[['Pplat',f0(h1.pplat)+' cmH₂O'],['Pression motrice',f0(h1.dP)+' cmH₂O'],['Pression intra-abdominale','22 mmHg']],
+    q:'Quel mécanisme suspectez-vous en premier devant ces pressions ?',
+    o:[["Une paroi thoracique rigidifiée par la pression abdominale",'ok',"L'abdomen sous tension refoule le diaphragme et rend la paroi thoracique rigide : Ecw augmente."],
+       ["Un poumon très raide qu'il faut protéger en baissant le Vt",'mid',"C'est possible, mais avec une PIA à 22 mmHg, la paroi est le premier suspect ; la Pes permet de trancher."],
+       ["Une intubation sélective qu'il faut corriger en urgence",'bad',"Rien ne l'évoque ici ; elle se rechercherait devant une hausse brutale avec asymétrie."],
+       ["Une PEP intrinsèque liée à une fréquence trop élevée",'bad',"La pause télé-expiratoire ne montre pas de PEP intrinsèque."]]},
+   {data:[['Pes fin d\'expiration',f0(h1.pesEE)+' cmH₂O'],['Pes fin d\'inspiration',f0(h1.pesEI)+' cmH₂O'],['EL / ERS',f0(h1.ratio*100)+' %']],
+    q:'Quelle est la PL de fin d\'inspiration selon la méthode des élastances ?',
+    o:[[`Environ ${f0(h1.plEIel)} cmH₂O`,'ok',`PL,ei = Pplat × EL/ERS = ${f0(h1.pplat)} × ${fmt(h1.ratio,2)} ≈ ${f0(h1.plEIel)} cmH₂O : le poumon n'est pas surdistendu.`],
+       [`Environ ${f0(h1.pplat)} cmH₂O`,'bad',"C'est la Pplat, qui inclut la pression appliquée à la paroi."],
+       [`Environ ${f0(h1.pplat*0.8)} cmH₂O`,'bad',"Ce serait le cas avec une paroi normale (EL/ERS autour de 80 %)."],
+       [`Environ ${f0(h1.pplat-h1.pesEI)} cmH₂O`,'bad',"C'est la PL de fin d'inspiration par la méthode directe, qui reflète les régions proches du ballonnet."]]},
+   {data:[['PL fin d\'expiration',fmt(h1.plEE,0)+' cmH₂O']],
+    q:'Quelle est votre conduite ?',
+    o:[["Traiter l'hypertension abdominale, PEP guidée par la PL,ee, Vt inchangé",'ok',"Aspiration gastrique, sédation adaptée, voire curare, drainage ou décompression si syndrome du compartiment abdominal ; la PL,ee négative incite à une PEP plus haute."],
+       ["Baisser le Vt à 4 mL/kg pour ramener la Pplat sous 30 cmH₂O au plus vite",'bad',"Le poumon n'est pas surdistendu : on aggraverait l'hypercapnie et le dérecrutement."],
+       ["Monter la PEP à 20 cmH₂O, sans aucune autre mesure thérapeutique associée",'mid',"La direction est juste pour la PEP, mais le traitement de la cause abdominale prime."],
+       ["Accepter : la Pplat vient de la paroi, il n'y a donc rien à faire de plus",'bad',"La PL,ee négative signale un dérecrutement, et la PIA doit être traitée."]]}],
+  debrief:"La pression intra-abdominale élevée rigidifie la paroi et élève la pression pleurale : Pplat haute, poumon peu distendu mais dérecruté. La Pes évite de baisser le Vt à tort et oriente la PEP ; le traitement de l'hypertension abdominale reste prioritaire."},
+ {id:'effort',t:'Une aide inspiratoire trop calme',sub:'Mesurer l\'effort du patient',
+  intro:`Homme de 47 ans, 180 cm (poids prédit 75 kg), SDRA modéré au 4e jour, sédation allégée ce matin. Aide inspiratoire 8, PEP 10. Le patient paraît « adapté » : Ppic ${f0(e.ppk)} cmH₂O. Ecw mesurée hier en ventilation contrôlée : 8 cmH₂O/L.`,
+  steps:[
+   {data:[['Vt',f0(e.vt)+' mL ('+fmt(e.vt/75,1)+' mL/kg)'],['FR','28 /min'],['ΔPes (chute)',f0(e.dPes)+' cmH₂O'],['Ecw','8 cmH₂O/L']],
+    fig:()=>{const t=simTrace({...PCASE.effort},{mode:'AI',AI:8,PEP:10,effort:14,rate:28,tiN:0.9},4.6,{warm:7.46});return traceSVG(t,{h:230,shade:{k:['pcw','pes'],col:'#ff8fc8'},ch:[{k:'paw',col:'#ffc53d',label:'Paw'},{k:'pcw',col:'#b4a0ff',label:'Pcw',dash:true},{k:'pes',col:'#ff8fc8',label:'Pes'},{k:'pl',col:'#5fe0a6',label:'PL'}]});},
+    q:'Estimez la pression musculaire (Pmus) développée par le patient.',
+    o:[[`Environ ${f0(pmusEst)} cmH₂O`,'ok',`Pmus ≈ Ecw × Vt + |ΔPes| = 8 × ${fmt(e.vt/1000,2)} + ${f0(e.dPes)} ≈ ${f0(pmusEst)} cmH₂O : effort nettement excessif (au-delà de 10).`],
+       [`Environ ${f0(e.dPes/2)} cmH₂O`,'bad',"La Pmus est plus grande que la chute de Pes : il faut ajouter la pression nécessaire pour distendre la paroi."],
+       [`Environ ${f0(e.dPes)} cmH₂O`,'mid',"C'est la chute de Pes ; la Pmus y ajoute la pression élastique de la paroi (Ecw × Vt)."],
+       [`Environ ${f0(pmusEst*2)} cmH₂O`,'bad',"C'est trop : Pmus = Ecw × Vt + |ΔPes|."]]},
+   {q:'Comment interprétez-vous la situation ?',
+    o:[["Effort excessif : la Paw basse masque un stress pulmonaire élevé",'ok',`La ΔPL dynamique atteint environ ${f0(e.dPLdyn)} cmH₂O : l'effort s'ajoute à l'aide du respirateur. C'est le terrain du P-SILI.`],
+       ["Patient bien adapté : une Ppic de 18 cmH₂O est tout à fait rassurante",'bad',"La Ppic ne voit pas l'effort du patient ; c'est la Pes qui le révèle."],
+       ["Sur-assistance : il faut baisser le niveau d'aide inspiratoire",'bad',"La FR à 28 et la forte chute de Pes indiquent l'inverse d'une sur-assistance."],
+       ["Effort habituel pour un patient en aide inspiratoire",'mid',"Une Pmus de 5 à 10 cmH₂O est habituelle ; ici elle est nettement au-dessus."]]},
+   {q:'Quelle conduite proposez-vous ?',
+    o:[["Traiter la cause de la commande, discuter sédation ou ventilation contrôlée",'ok',"Fièvre, acidose, douleur, anxiété, hypoxémie : on traite la cause ; si l'effort reste excessif dans un SDRA encore actif, on revient à une ventilation contrôlée avec une sédation adaptée."],
+       ["Monter l'aide inspiratoire à 16 cmH₂O pour soulager l'effort du patient",'mid',"L'effort baisse un peu, mais le Vt et la PL augmentent : on ne traite pas la commande."],
+       ["Baisser l'aide inspiratoire à 4 cmH₂O pour préparer une extubation rapide",'bad',"L'effort et le stress pulmonaire augmenteraient encore."],
+       ["Ne rien changer, puisque l'oxygénation du patient reste tout à fait correcte",'bad',"Le risque de P-SILI ne se voit pas sur l'oxygénation à court terme."]]}],
+  debrief:"En ventilation assistée, la Paw ne dit rien de l'effort du patient. La Pes mesure l'effort (ΔPes, Pmus) et la distension réelle du poumon (ΔPL dynamique). Sans Pes, la pression d'occlusion (ΔPocc) ou la P0.1 aident à dépister un effort excessif. Essayez ce patient dans l'onglet « Mesurer et régler »."},
+ {id:'sonde',t:'Une mesure qui ne colle pas',sub:'Vérifier la sonde avant d\'interpréter',
+  intro:"Homme de 66 ans, 70 kg, SDRA, sédaté. On vient de poser une sonde à ballonnet œsophagien, introduite à 58 cm. La Pes de fin d'expiration affiche 26 cmH₂O.",
+  steps:[
+   {data:[['Pes fin d\'expiration','26 cmH₂O'],['À l\'insufflation','Pes monte nettement'],['Oscillations cardiaques','absentes'],['Pression épigastrique','forte hausse']],
+    q:'Où se trouve probablement le ballonnet ?',
+    o:[["Dans l'estomac, sous le diaphragme",'ok',"Pression élevée, hausse à l'inspiration (le diaphragme descend), forte réponse à la pression épigastrique, pas d'oscillation cardiaque : c'est une pression gastrique."],
+       ["Dans le tiers inférieur de l'œsophage",'bad',"On y verrait des oscillations cardiaques et une réponse faible à la pression épigastrique."],
+       ["Dans le tiers moyen de l'œsophage",'bad',"On y verrait au contraire de gros artefacts cardiaques."],
+       ["Dans la trachée, à côté de la sonde",'bad',"La Pes suivrait alors exactement la Paw."]]},
+   {data:[['Sonde remontée à','29 cm'],['Artefacts cardiaques','importants'],['Test d\'occlusion','ΔPes/ΔPaw = 0,6']],
+    q:'Que vous apprend ce test d\'occlusion ?',
+    o:[["Mesure non valide : les variations de Pes sont sous-estimées",'ok',"Le rapport doit être compris entre 0,8 et 1,2 ; à 0,6, la sonde est trop haute ou le ballonnet mal gonflé."],
+       ["Mesure valide : le rapport doit toujours être inférieur à 1",'bad',"La validité suppose un rapport proche de 1, entre 0,8 et 1,2."],
+       ["Pneumothorax probable du côté où se trouve la sonde",'bad',"Le test d'occlusion renseigne sur la mesure, pas sur la plèvre."],
+       ["Mesure utilisable, mais pour les valeurs absolues seules",'mid',"Si les variations sont mal transmises, les valeurs absolues ne sont pas plus fiables."]]},
+   {q:'Que faites-vous ?',
+    o:[["Redescendre vers 35 à 40 cm, vérifier le gonflage, refaire le test",'ok',"Le tiers inférieur donne le meilleur signal ; le gonflage se règle au plus petit volume donnant la plus grande variation, dans la plage du fabricant."],
+       ["Gonfler le ballonnet à 10 mL pour améliorer franchement le signal",'bad',"Un ballonnet trop gonflé ajoute la pression de sa propre paroi et surestime la Pes."],
+       ["Corriger la Pes en la multipliant par l'inverse du rapport",'mid',"Ce n'est pas une pratique validée : on corrige la position et le gonflage."],
+       ["Abandonner : la Pes n'est jamais fiable en décubitus",'bad',"Bien posée et validée, la Pes est fiable pour ses variations, et utile pour ses valeurs absolues avec prudence."]]}],
+  debrief:"Avant d'interpréter une Pes, on vérifie la position (oscillations cardiaques, réponse à la pression épigastrique), le gonflage et le test d'occlusion (rapport 0,8 à 1,2). Vous pouvez vous entraîner dans l'onglet « Poser la sonde »."}
+ ];
+}
+function initCases(){
+  const sec=document.getElementById('t-cases'),CASES=buildCases();let done={};try{done=JSON.parse(localStorage.getItem('pes-cases')||'{}');}catch(e){}
+  function list(){sec.innerHTML=`<p class="lede">Cinq situations en trois étapes. Les propositions sont mélangées ; l'explication s'affiche après votre choix.</p><div class="caselist" style="margin-top:14px">${CASES.map((c,i)=>`<button class="casecard" data-i="${i}"><b>${c.t}</b><span>${c.sub}</span>${done[c.id]!=null?`<br><span class="done">Fait · ${done[c.id]} %</span>`:''}</button>`).join('')}</div>`;
+    sec.querySelectorAll('.casecard').forEach(b=>b.onclick=()=>run(CASES[+b.dataset.i]));}
+  function run(c){let k=0,pts=0;
+    function step(){const s=c.steps[k];
+      sec.innerHTML=`<button id="csBack">← Tous les cas</button><h2>${c.t}</h2><p>${c.intro}</p><p class="mut">Étape ${k+1} sur ${c.steps.length}</p>
+        ${s.data?`<div class="data">${s.data.map(d=>`<span>${d[0]} : <b>${d[1]}</b></span>`).join('')}</div>`:''}
+        ${s.fig?`<div class="fig">${s.fig()}</div>`:''}
+        <p class="qq">${s.q}</p><div class="choices"></div><div id="csNext"></div>`;
+      sec.querySelector('#csBack').onclick=list;
+      const box=sec.querySelector('.choices'),opts=shuffleArr(s.o.slice());let ans=false;
+      opts.forEach(o=>{const b=document.createElement('button');b.innerHTML=o[0];b.onclick=()=>{if(ans)return;ans=true;pts+=o[1]==='ok'?2:o[1]==='mid'?1:0;
+        box.querySelectorAll('button').forEach((x,j)=>{const oo=opts[j];x.classList.add(oo[1]);x.innerHTML=`${oo[0]}<div class="why"><b>${oo[1]==='ok'?'Attendu':oo[1]==='mid'?'Acceptable mais incomplet':'Non'}.</b> ${oo[2]}</div>`;});
+        sec.querySelector('#csNext').innerHTML=`<button class="primary" style="margin-top:12px">${k+1<c.steps.length?'Étape suivante':'Voir le débriefing'}</button>`;
+        sec.querySelector('#csNext button').onclick=()=>{k++;k<c.steps.length?step():end();window.scrollTo(0,0);};};box.appendChild(b);});}
+    function end(){const pc=Math.round(100*pts/(2*c.steps.length));done[c.id]=pc;try{localStorage.setItem('pes-cases',JSON.stringify(done));}catch(e){}
+      sec.innerHTML=`<button id="csBack">← Tous les cas</button><h2>${c.t} : débriefing</h2><p class="score">${pc} %</p><div class="key">${c.debrief}</div><button class="primary" id="csList">Autres cas</button>`;
+      sec.querySelector('#csBack').onclick=list;sec.querySelector('#csList').onclick=list;}
+    step();window.scrollTo(0,0);}
+  list();
+}
+const shuffleArr=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+const tabs=document.querySelectorAll('.tabs button'),inited={};
+function show(t){tabs.forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('section[id^="t-"]').forEach(s=>s.classList.toggle('hidden',s.id!=='t-'+t));
+  if(!inited[t]){inited[t]=1;({learn:initLearn,place:initPlace,meas:initMeas,cases:initCases})[t]();}
+  try{history.replaceState(null,'','#'+t);}catch(e){}window.scrollTo(0,0);}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+const h=location.hash.slice(1);show(['learn','place','meas','cases'].includes(h)?h:'learn');
+}
+</script>
+</body>
+</html>

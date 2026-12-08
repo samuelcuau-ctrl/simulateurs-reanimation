@@ -145,6 +145,9 @@ const BEDS=[
  {id:"eeg",bed:12,st:"on",th:"neuro",name:"EEG continu en réanimation",col:"#9fd3ff",lab:"EEG",wave:"eeg",url:"eeg/",
   desc:"Lire un EEG au lit du patient : tracé en direct avec réglages, stimulation, sédations et artefacts ; atlas des aspects (ralentissement, suppression-bouffées, décharges périodiques, crises) ; cas cliniques avec traitements et quiz de lecture.",
   vals:[],tags:["DES MIR","Terminologie ACNS","Cas et quiz"]},
+ {id:"pes",bed:13,st:"on",th:"resp",name:"Pression œsophagienne",col:"#ff8fc8",lab:"Pes",wave:"pes",url:"pression-oesophagienne/",
+  desc:"Séparer ce qui distend le poumon de ce qui distend la paroi : schémas du concept, pose et validation de la sonde (profondeur, gonflage, test d'occlusion), mesure de la pression transpulmonaire et de l'effort du patient, titration de la PEP, cinq cas cliniques (obésité, hypertension intra-abdominale, effort en aide inspiratoire…).",
+  vals:[["PL,ee","−2"],["PL,ei","22"],["Pmus","14"]],tags:["DES MIR","Pression transpulmonaire","Effort du patient","Cas cliniques"]},
  {id:"ab",bed:5,st:"plan",th:"rein",name:"Acide-base et gaz du sang",col:"#b4a0ff",lab:"EtCO₂",wave:"capno",desc:"Analyse guidée : trou anionique, delta/delta et compensations attendues."},
  {id:"ecmo",bed:6,st:"on",th:"hemo",name:"ECMO VA et VV",col:"#ff9a6b",lab:"Débit",wave:"ecmo",url:"ecmo/",
   desc:"Le patient entier sous ECMO, canules en place : réglez le débit d'ECMO, le débit cardiaque et les poumons, et voyez où va le sang oxygéné. Zone de mélange, syndrome d'Arlequin, VAV, recirculation. Onglet membrane (gaz pré et post, ΔP, valeurs usuelles) et cas cliniques VA et VV, dont l'hypercapnie différentielle (zone de mélange au niveau des troncs supra-aortiques).",
@@ -209,6 +212,7 @@ applyFilter();
 /* courbes : valeurs entre 0 (bas) et 1 (haut) */
 const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
 const W={
+ pes:t=>{const p=t%3.2;const ins=p<1?Math.sin(Math.PI*p):0;return .55-.28*ins+.03*Math.sin(2*Math.PI*1.3*t)},
  paw:t=>{const p=t%3;const v=p<1?5+22*(1-Math.exp(-p/.07)):5+22*Math.exp(-(p-1)/.09);return .12+v/34},
  art:t=>{const p=(t%.8)/.8;return .22+.62*g(p,.13,.05)+.28*Math.exp(-Math.max(0,p-.13)*3.2)*(p>.13?1:p/.13)+.12*g(p,.4,.035)},
  fv:t=>.5+.28*Math.sin(2*Math.PI*4.6*t)*(.6+.4*Math.sin(2*Math.PI*.7*t))+.08*Math.sin(2*Math.PI*7.9*t),
