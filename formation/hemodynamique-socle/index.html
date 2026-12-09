@@ -116,14 +116,14 @@ const MOD={id:'hemodynamique-socle',title:'Hémodynamique',level:'Socle',
  intro:"Pour l'interne de première année : comprendre ce qui fait la pression artérielle, reconnaître l'hypoperfusion, décider d'un remplissage sur un test plutôt qu'à l'aveugle, conduire la noradrénaline et faire les premières mesures échographiques.",
  dev:{tab:'Au lit du patient',how:"Un patient en défaillance circulatoire : vous examinez, mesurez, testez et traitez ; le moniteur vérifie l'objectif.",ex:"l'exercice au lit du patient",ep:'épreuve au lit du patient',eps:'épreuves au lit du patient',link:'../../choc-cardiogenique/',linkTxt:'ouvrir le simulateur de choc cardiogénique'},
  refs:[
-  "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med / Intensive Care Med 2026.",
+  "Prescott HC, Antonelli M, Alhazzani W et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med 2026 (doi:10.1097/CCM.0000000000007075) et Intensive Care Med 2026 (doi:10.1007/s00134-026-08361-1).",
   "Cecconi M et al. Consensus on circulatory shock and hemodynamic monitoring. Task force of the ESICM. Intensive Care Med 2014;40:1795-1815.",
   "Singer M et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA 2016;315:801-810.",
   "Monnet X, Teboul JL. Passive leg raising: five rules, not a drop of fluid! Crit Care 2015;19:18.",
   "Monnet X, Shi R, Teboul JL. Prediction of fluid responsiveness. What's new? Ann Intensive Care 2022;12:46.",
   "Ait-Oufella H et al. Mottling score predicts survival in septic shock. Intensive Care Med 2011;37:801-807.",
   "Hernández G et al. Effect of a resuscitation strategy targeting peripheral perfusion status vs serum lactate levels (ANDROMEDA-SHOCK). JAMA 2019;321:654-664.",
-  "ANDROMEDA-SHOCK-2 Investigators. Personalized hemodynamic resuscitation targeting capillary refill time in early septic shock. JAMA 2025;334:1988-1999.",
+  "Hernández G, Ospina-Tascón GA, Kattan E et al. (ANDROMEDA-SHOCK-2 Investigators). Personalized hemodynamic resuscitation targeting capillary refill time in early septic shock. JAMA 2025;334(22):1988-1999.",
   "Shapiro NI et al. Early restrictive or liberal fluid management for sepsis-induced hypotension (CLOVERS). N Engl J Med 2023;388:499-510.",
   "Asfar P et al. High versus low blood-pressure target in patients with septic shock (SEPSISPAM). N Engl J Med 2014;370:1583-1593.",
   "Lamontagne F et al. Effect of reduced exposure to vasopressors on 90-day mortality in older critically ill patients with vasodilatory hypotension (65 trial). JAMA 2020;323:938-949."
@@ -158,7 +158,7 @@ function aAnnot(){const W=560,H=240,x0=150,w=300,y=v=>215-v*165,pts=[];
 const CH=[
 {id:'c1',t:'Ce qui fait la pression artérielle',
  goal:"Relier la pression artérielle au débit cardiaque et aux résistances, et reconnaître les quatre profils de choc.",
- refs:["Cecconi M et al. Consensus on circulatory shock and hemodynamic monitoring. Intensive Care Med 2014;40:1795-1815.", "Vincent JL, De Backer D. Circulatory shock. N Engl J Med 2013;369:1726-1734.", "Esper SA, Pinsky MR. Arterial waveform analysis. Best Pract Res Clin Anaesthesiol 2014;28:363-380."],
+ refs:["Cecconi M et al. Consensus on circulatory shock and hemodynamic monitoring. Intensive Care Med 2014;40:1795-1815.", "Vincent JL, De Backer D. Circulatory shock. N Engl J Med 2013;369:1726-1734.", "Nirmalan M, Dark PM. Broader applications of arterial pressure wave form analysis. Contin Educ Anaesth Crit Care Pain 2014;14(6):285-290."],
  html:`
 <p>Le choc est une <b>défaillance circulatoire aiguë</b> : l'apport d'oxygène ne couvre plus les besoins des tissus. Pour la comprendre, on part de deux équations.</p>
 <div class="eq">PAM ≈ débit cardiaque × résistances vasculaires systémiques (+ pression veineuse centrale)</div>
@@ -198,7 +198,7 @@ ${aAnnot()}
 <p class="mut">Les profils se mélangent souvent : un choc septique peut associer hypovolémie, vasoplégie et dysfonction myocardique.</p>`},
 {id:'c2',t:'Reconnaître l\'hypoperfusion',
  goal:"Diagnostiquer un choc sur la perfusion des organes, pas sur la seule pression artérielle.",
- refs:["Singer M et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA 2016;315:801-810.", "Ait-Oufella H et al. Mottling score predicts survival in septic shock. Intensive Care Med 2011;37:801-807.", "Hernández G et al. ANDROMEDA-SHOCK. JAMA 2019;321:654-664.", "ANDROMEDA-SHOCK-2 Investigators. JAMA 2025;334:1988-1999.", "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026."],
+ refs:["Singer M et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA 2016;315:801-810.", "Ait-Oufella H et al. Mottling score predicts survival in septic shock. Intensive Care Med 2011;37:801-807.", "Hernández G et al. Effect of a resuscitation strategy targeting peripheral perfusion status vs serum lactate levels on 28-day mortality among patients with septic shock (ANDROMEDA-SHOCK). JAMA 2019;321(7):654-664.", "Hernández G, Ospina-Tascón GA, Kattan E et al. (ANDROMEDA-SHOCK-2). Personalized hemodynamic resuscitation targeting capillary refill time in early septic shock. JAMA 2025;334(22):1988-1999.", "Prescott HC, Antonelli M, Alhazzani W et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med 2026 (doi:10.1097/CCM.0000000000007075) et Intensive Care Med 2026 (doi:10.1007/s00134-026-08361-1)."],
  html:`
 <p>L'hypotension n'est <b>ni nécessaire ni suffisante</b> : un patient peut être en choc avec une PAM normale (vasoconstriction compensatrice), et une PAM à 60 sous sédation peut être bien tolérée. On regarde trois fenêtres.</p>
 <h4>Les trois fenêtres</h4>
@@ -216,7 +216,7 @@ ${aAnnot()}
 <div class="key">Choc septique (Sepsis-3) : sepsis nécessitant un vasopresseur pour maintenir une PAM ≥ 65 mmHg <b>et</b> lactate > 2 mmol/L malgré un remplissage adapté.</div>`},
 {id:'c3',t:'Remplir, mais pas à l\'aveugle',
  goal:"Tester la précharge-dépendance avant chaque remplissage et savoir s'arrêter.",
- refs:["Monnet X, Teboul JL. Passive leg raising: five rules, not a drop of fluid! Crit Care 2015;19:18.", "Monnet X, Shi R, Teboul JL. Prediction of fluid responsiveness. What's new? Ann Intensive Care 2022;12:46.", "Semler MW et al. Balanced crystalloids versus saline in critically ill adults (SMART). N Engl J Med 2018;378:829-839.", "Shapiro NI et al. Early restrictive or liberal fluid management for sepsis-induced hypotension (CLOVERS). N Engl J Med 2023;388:499-510.", "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026."],
+ refs:["Monnet X, Teboul JL. Passive leg raising: five rules, not a drop of fluid! Crit Care 2015;19:18.", "Monnet X, Shi R, Teboul JL. Prediction of fluid responsiveness. What's new? Ann Intensive Care 2022;12:46.", "Semler MW et al. Balanced crystalloids versus saline in critically ill adults (SMART). N Engl J Med 2018;378:829-839.", "Shapiro NI et al. Early restrictive or liberal fluid management for sepsis-induced hypotension (CLOVERS). N Engl J Med 2023;388:499-510.", "Prescott HC, Antonelli M, Alhazzani W et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med 2026 (doi:10.1097/CCM.0000000000007075) et Intensive Care Med 2026 (doi:10.1007/s00134-026-08361-1)."],
  html:`
 <p>Le remplissage est un <b>médicament</b> : il a une indication, une dose et des effets indésirables. Sans test préalable, un bolus n'augmente le débit cardiaque qu'une fois sur deux environ ; l'excès de liquide, lui, est délétère (poumon, rein, abdomen).</p>
 <h4>Au tout début</h4>
@@ -233,7 +233,7 @@ ${aAnnot()}
 <div class="key">On arrête le remplissage quand la perfusion est restaurée, quand le test est négatif, ou quand il devient mal toléré (désaturation, lignes B, congestion).</div>`},
 {id:'c4',t:'La noradrénaline',
  goal:"Débuter, titrer et surveiller la noradrénaline vers une cible de PAM adaptée.",
- refs:["Persichini R et al. Effects of norepinephrine on mean systemic pressure and venous return in human septic shock. Crit Care Med 2012;40:3146-3153.", "Levy B et al. Vasoplegia treatments: the past, the present, and the future. Crit Care 2018;22:52.", "Asfar P et al. High versus low blood-pressure target in patients with septic shock (SEPSISPAM). N Engl J Med 2014;370:1583-1593.", "Lamontagne F et al. Effect of reduced exposure to vasopressors on 90-day mortality in older critically ill patients with vasodilatory hypotension (65 trial). JAMA 2020;323:938-949.", "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026."],
+ refs:["Persichini R et al. Effects of norepinephrine on mean systemic pressure and venous return in human septic shock. Crit Care Med 2012;40:3146-3153.", "Levy B et al. Vasoplegia treatments: the past, the present, and the future. Crit Care 2018;22:52.", "Asfar P et al. High versus low blood-pressure target in patients with septic shock (SEPSISPAM). N Engl J Med 2014;370:1583-1593.", "Lamontagne F et al. Effect of reduced exposure to vasopressors on 90-day mortality in older critically ill patients with vasodilatory hypotension (65 trial). JAMA 2020;323:938-949.", "Prescott HC, Antonelli M, Alhazzani W et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med 2026 (doi:10.1097/CCM.0000000000007075) et Intensive Care Med 2026 (doi:10.1007/s00134-026-08361-1)."],
  html:`
 <h4>Pourquoi les vaisseaux lâchent dans le sepsis</h4>
 <p>Le choc septique est d'abord une <b>vasoplégie</b> : les artérioles ne se contractent plus assez, la pression diastolique s'effondre et la pression de perfusion des organes baisse. Plusieurs mécanismes s'additionnent :</p>
@@ -266,7 +266,7 @@ ${aAnnot()}
 <p>Si les doses augmentent : vasopressine en association, hydrocortisone, échographie pour chercher une dysfonction cardiaque. Ces étapes relèvent du niveau Approfondissement. Effets indésirables à surveiller : arythmies, ischémie (extrémités, digestive), extravasation.</p>`},
 {id:'c5',t:'Échographie et monitorage de base',
  goal:"Mesurer l'ITV sous-aortique, conduire un lever de jambes passif et savoir ce que disent les autres paramètres.",
- refs:["Romagnoli S et al. Accuracy of invasive arterial pressure monitoring in cardiovascular patients: an observational study. Crit Care 2014;18:644.", "Monnet X, Teboul JL. Passive leg raising: five rules, not a drop of fluid! Crit Care 2015;19:18.", "Cecconi M et al. Consensus on circulatory shock and hemodynamic monitoring. Intensive Care Med 2014;40:1795-1815.", "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026."],
+ refs:["Romagnoli S et al. Accuracy of invasive arterial pressure monitoring in cardiovascular patients: an observational study. Crit Care 2014;18:644.", "Monnet X, Teboul JL. Passive leg raising: five rules, not a drop of fluid! Crit Care 2015;19:18.", "Cecconi M et al. Consensus on circulatory shock and hemodynamic monitoring. Intensive Care Med 2014;40:1795-1815.", "Prescott HC, Antonelli M, Alhazzani W et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med 2026 (doi:10.1097/CCM.0000000000007075) et Intensive Care Med 2026 (doi:10.1007/s00134-026-08361-1)."],
  html:`
 <h4>L'ITV sous-aortique</h4>
 <ul><li>En coupe apicale cinq cavités, Doppler pulsé dans la chambre de chasse du VG, juste sous la valve aortique.</li>
