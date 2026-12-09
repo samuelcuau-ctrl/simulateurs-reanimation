@@ -363,12 +363,12 @@ c4:(v)=>{const age=v?Math.round(rnd(55,75)):66;
   debrief:"La dobutamine relève le débit par paliers ; la noradrénaline garde la pression de perfusion coronaire. Pas de remplissage : le poumon est déjà congestif. Un lactate qui remonte sous traitement fait passer au stade D et appeler l'équipe d'assistance."};},
 c5:(v)=>{const age=v?Math.round(rnd(30,48)):38;
  return {title:'Le ventricule droit qui lâche',
-  ctx:`Femme de ${age} ans, contraception œstroprogestative, retour d'un vol de 12 heures il y a 3 jours, dyspnée brutale puis malaise. PAM vers 62 mmHg, SpO₂ 90 % sous oxygène. L'interne des urgences propose « un bon remplissage ».`,
-  look:look('low'),
+  ctx:`Femme de ${age} ans, contraception œstroprogestative, retour d'un vol de 12 heures il y a 3 jours, dyspnée brutale puis malaise. PAM vers 60 mmHg, SpO₂ 90 % sous oxygène. L'interne des urgences propose « un bon remplissage ».`,
+  look:look('low',{why:"Pression pulsée pincée, diastolique conservée et incisure haute, avec tachycardie : le volume d'éjection est bas et les résistances sont élevées par vasoconstriction réflexe. Ce n'est pas une vasoplégie."}),
   task:"Regardez d'abord la courbe. Puis examinez, faites l'échographie, ramenez la PAM à 65 mmHg ou plus sans aggraver le ventricule droit, puis identifiez la cause et le traitement.",
-  P:{age,Vs:v?rnd(880,920):900,contr:1,rv:1.5,rvThr:650,rvs0:v?rnd(720,760):740,hr0:115,lac:3.8,leak:0,spo2b:90,coCrit:4.5,examAdd:'Turgescence jugulaire, mollet gauche gonflé.'},S:{},
+  P:{age,Vs:v?rnd(880,920):900,contr:1,rv:4,rvThr:650,rvs0:v?rnd(1250,1350):1300,hr0:115,lac:3.8,leak:0,spo2b:90,coCrit:4.5,examAdd:'Turgescence jugulaire, mollet gauche gonflé.'},S:{},
   tools:['ne','fluid','echo','exam','lac','wait'],
-  diag:{q1:'Quelle est la cause la plus probable ?',dx:[["Une embolie pulmonaire à haut risque",1],["Une tamponnade péricardique abondante",0],["Un choc hémorragique digestif occulte",0],["Un choc cardiogénique gauche aigu",0]],why:"VD dilaté avec septum paradoxal, VG petit et hyperkinétique, PVC haute, contexte post-opératoire et mollet gonflé : embolie pulmonaire grave.",hint:"Regardez le VD à l'échographie.",
+  diag:{q1:'Quelle est la cause la plus probable ?',dx:[["Une embolie pulmonaire à haut risque",1],["Une tamponnade péricardique abondante",0],["Un choc hémorragique digestif occulte",0],["Un choc cardiogénique gauche aigu",0]],why:"VD dilaté avec septum paradoxal, VG petit et hyperkinétique, PVC haute, long voyage récent et mollet gonflé : embolie pulmonaire grave.",hint:"Regardez le VD à l'échographie.",
    q2:'Quel traitement de la cause ?',act:[["Thrombolyse systémique sans contre-indication",1],["Remplissage de 2 litres en une heure, puis voir",0],["Dobutamine seule à forte dose, sans autre",0],["Anticoagulation seule et surveillance simple",0]],why2:"Embolie avec choc : thrombolyse systémique, après avoir vérifié l'absence de contre-indication (saignement actif, AVC, chirurgie ou traumatisme récents) ; sinon, traitement percutané ou chirurgical.",hint2:"Que recommande-t-on pour une embolie à haut risque ?"},
   check(S,m,st){return [
    crit('Pas de remplissage (VD dilaté)',st.bol.length===0),
