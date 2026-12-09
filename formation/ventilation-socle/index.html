@@ -517,6 +517,7 @@ function mountVent(root,ex,opt){
   settingsUI();values();requestAnimationFrame(t=>{last=t;tick(t);});
 }
 
+const DEV=Object.assign({tab:'Au respirateur',how:"Un patient à régler : le respirateur vérifie si l'objectif est atteint.",ex:"l'exercice au respirateur",ep:'épreuve au respirateur',eps:'épreuves au respirateur',link:'../../ventilation/',linkTxt:'ouvrir le simulateur de ventilation complet'},(typeof MOD!=='undefined'&&MOD.dev)||{});
 // ===== Parcours : progression, cours, quiz, examen, attestation =====
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -560,9 +561,9 @@ function home(){
     <span class="steps3"><i class="${p.read?'y':''}">Cours</i><i class="${p.sim?'y':''}">Exercice</i><i class="${p.quiz>=QUIZ_PASS?'y':''}">Quiz ${p.quiz?Math.round(p.quiz*100)+' %':''}</i></span><span class="st">${s}</span></a>`;};
   const lock=examLock();
   V.innerHTML=`<h1>${MOD.title} <span class="lvl">Niveau ${MOD.level}</span></h1><p class="lede">${MOD.intro}</p>
-  <div class="howto"><div><b>1. Cours</b><span>Dix minutes de lecture, les repères à retenir.</span></div><div><b>2. Au respirateur</b><span>Un patient à régler : le respirateur vérifie si l'objectif est atteint.</span></div><div><b>3. Quiz</b><span>${QUIZ_N} questions tirées au hasard, ${Math.round(QUIZ_PASS*100)} % pour passer au chapitre suivant.</span></div></div>
+  <div class="howto"><div><b>1. Cours</b><span>Dix minutes de lecture, les repères à retenir.</span></div><div><b>2. ${DEV.tab}</b><span>${DEV.how}</span></div><div><b>3. Quiz</b><span>${QUIZ_N} questions tirées au hasard, ${Math.round(QUIZ_PASS*100)} % pour passer au chapitre suivant.</span></div></div>
   <h2>Chapitres</h2><div class="chlist">${CH.map((c,i)=>btn(i)).join('')}
-  <a class="chcard ${allDone()?'':'locked'}" ${allDone()?'href="#exam"':''}><span class="num">✓</span><span><b>Examen du module</b><small>${CH.length*EXAM_PER_CH} questions sur tout le module et 2 épreuves au respirateur · ${Math.round(EXAM_PASS*100)} % pour valider · 2 tentatives, puis 24 heures d'attente</small></span><span class="st">${passed()?'Validé':lock?'Disponible le '+new Date(lock).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):allDone()?'Disponible':'Verrouillé'}</span></a></div>
+  <a class="chcard ${allDone()?'':'locked'}" ${allDone()?'href="#exam"':''}><span class="num">✓</span><span><b>Examen du module</b><small>${CH.length*EXAM_PER_CH} questions sur tout le module et 2 ${DEV.eps} · ${Math.round(EXAM_PASS*100)} % pour valider · 2 tentatives, puis 24 heures d'attente</small></span><span class="st">${passed()?'Validé':lock?'Disponible le '+new Date(lock).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):allDone()?'Disponible':'Verrouillé'}</span></a></div>
   <details class="refs"><summary>Références</summary><ul>${MOD.refs.map(r=>`<li>${r}</li>`).join('')}</ul></details>
   <div class="saverow"><p class="mut small">La progression est enregistrée dans ce navigateur, sur cet appareil. Pour changer d'appareil, sauvegardez-la dans un fichier puis importez-la.</p>
   <button id="bExp">Sauvegarder ma progression</button><label class="btn">Importer une progression<input type="file" id="bImp" accept="application/json" hidden></label></div>`;
@@ -575,11 +576,11 @@ function alertBox(m){const d=document.createElement('p');d.className='ko-t';d.te
 function chapter(i,step){
   const c=CH[i],p=chP(c.id);step=step||(!p.read?'cours':!p.sim?'ex':'quiz');sidebar(c.id);
   const tab=(k,l,y)=>`<a href="#${c.id}/${k}" class="${step===k?'on':''}">${y?'✓ ':''}${l}</a>`;
-  V.innerHTML=`<p class="kick">Chapitre ${i+1} sur ${CH.length}</p><h1>${c.t}</h1><nav class="ctabs">${tab('cours','Cours',p.read)}${tab('ex','Au respirateur',p.sim)}${tab('quiz','Quiz',p.quiz>=QUIZ_PASS)}</nav><div id="cbody"></div>`;
+  V.innerHTML=`<p class="kick">Chapitre ${i+1} sur ${CH.length}</p><h1>${c.t}</h1><nav class="ctabs">${tab('cours','Cours',p.read)}${tab('ex',DEV.tab,p.sim)}${tab('quiz','Quiz',p.quiz>=QUIZ_PASS)}</nav><div id="cbody"></div>`;
   const B=document.getElementById('cbody');
   if(step==='cours'){B.innerHTML=`<article class="cours">${c.html}</article><button class="primary" id="bRead">J'ai lu : passer à l'exercice</button>`;
     document.getElementById('bRead').onclick=()=>{p.read=true;save();go(c.id+'/ex');};}
-  else if(step==='ex'){B.innerHTML=`<div id="vent"></div><p class="mut small">Pour aller plus loin en dehors du parcours : <a href="../../ventilation/">ouvrir le simulateur de ventilation complet</a>.</p><div id="next"></div>`;
+  else if(step==='ex'){B.innerHTML=`<div id="vent"></div><p class="mut small">Pour aller plus loin en dehors du parcours : <a href="${DEV.link}">${DEV.linkTxt}</a>.</p><div id="next"></div>`;
     const ex0=EX[c.id](false),list=Array.isArray(ex0)?ex0:[ex0];let n=0;
     const mountNext=()=>{const box=document.getElementById('vent');box.innerHTML='';if(list.length>1)box.insertAdjacentHTML('beforebegin','');
       const hold=document.createElement('div');box.appendChild(hold);if(list.length>1)hold.insertAdjacentHTML('beforebegin',`<p class="kick">Cas ${n+1} sur ${list.length}</p>`);
@@ -600,7 +601,7 @@ function quiz(i,B){
     if(k>=qs.length){const r=good/qs.length,ok=r>=QUIZ_PASS;if(r>p.quiz)p.quiz=r;save();sidebar(c.id);
       const nx=CH[i+1];
       B.innerHTML=`<div class="score ${ok?'ok':'ko'}"><b>${good} / ${qs.length}</b> · ${Math.round(r*100)} %</div><p>${ok?(nx?'Chapitre validé : le chapitre suivant est ouvert.':'Dernier chapitre validé.'):`Il faut ${Math.round(QUIZ_PASS*100)} % pour valider. Relisez le cours si besoin, puis recommencez : les questions changent.`}</p>
-      ${!p.sim||!p.read?'<p class="ko-t">Pour terminer le chapitre, il reste '+(!p.read?'le cours':'')+(!p.read&&!p.sim?' et ':'')+(!p.sim?"l'exercice au respirateur":'')+'.</p>':''}
+      ${!p.sim||!p.read?'<p class="ko-t">Pour terminer le chapitre, il reste '+(!p.read?'le cours':'')+(!p.read&&!p.sim?' et ':'')+(!p.sim?DEV.ex:'')+'.</p>':''}
       <div class="row"><button id="bAgain">Recommencer le quiz</button>${chDone(c.id)?(nx?`<a class="primary btn" href="#${nx.id}">Chapitre suivant</a>`:allDone()?`<a class="primary btn" href="#exam">Aller à l'examen</a>`:''):''}</div>`;
       document.getElementById('bAgain').onclick=()=>quiz(i,B);return;}
     const q=qs[k];B.innerHTML=`<p class="kick">Question ${k+1} sur ${qs.length}</p><div class="qbox"></div><div class="row"><button class="primary" id="bNext" hidden>Question suivante</button></div>`;
@@ -619,7 +620,7 @@ function exam(){
     document.getElementById('bRe').onclick=()=>runExam();return;}
   if(lock){V.innerHTML=`<h1>Examen du module</h1><p>Deux tentatives non validées : prochaine tentative possible le <b>${new Date(lock).toLocaleString('fr-FR',{dateStyle:'full',timeStyle:'short'})}</b>.</p><p>D'ici là, reprenez les chapitres et les quiz.</p>`;return;}
   const n=prog.exam.tries.length;
-  V.innerHTML=`<h1>Examen du module</h1><ul class="rules"><li>${CH.length*EXAM_PER_CH} questions tirées au hasard (${EXAM_PER_CH} par chapitre), puis 2 épreuves au respirateur.</li><li>Une seule réponse par question. Les corrections ne s'affichent qu'à la fin.</li><li>Il faut ${Math.round(EXAM_PASS*100)} % du total (questions et épreuves comptent chacune 1 point).</li><li>Après deux tentatives non validées, l'examen se rouvre 24 heures plus tard.</li></ul>
+  V.innerHTML=`<h1>Examen du module</h1><ul class="rules"><li>${CH.length*EXAM_PER_CH} questions tirées au hasard (${EXAM_PER_CH} par chapitre), puis 2 ${DEV.eps}.</li><li>Une seule réponse par question. Les corrections ne s'affichent qu'à la fin.</li><li>Il faut ${Math.round(EXAM_PASS*100)} % du total (questions et épreuves comptent chacune 1 point).</li><li>Après deux tentatives non validées, l'examen se rouvre 24 heures plus tard.</li></ul>
   <p class="mut">${n?`Tentatives déjà faites : ${n}.`:''}</p><button class="primary" id="bGo">Commencer l'examen</button>`;
   document.getElementById('bGo').onclick=()=>runExam();
 }
@@ -631,7 +632,7 @@ function runExam(){
     if(k<qs.length){const q=qs[k];V.innerHTML=`<p class="kick">Examen · question ${k+1} sur ${qs.length}</p><div class="pbar thin"><span style="width:${100*k/(qs.length+2)}%"></span></div><div class="qbox"></div>`;
       qButtons(V.querySelector('.qbox'),q,(o,b,opts)=>{ans.push({q,o,opts});k++;show();});return;}
     const j=k-qs.length;
-    if(j<exs.length){V.innerHTML=`<p class="kick">Examen · épreuve au respirateur ${j+1} sur ${exs.length}</p><div class="pbar thin"><span style="width:${100*k/(qs.length+2)}%"></span></div><div id="vent"></div><div id="next"></div>`;
+    if(j<exs.length){V.innerHTML=`<p class="kick">Examen · ${DEV.ep} ${j+1} sur ${exs.length}</p><div class="pbar thin"><span style="width:${100*k/(qs.length+2)}%"></span></div><div id="vent"></div><div id="next"></div>`;
       mountVent(document.getElementById('vent'),exs[j],{exam:true,onDone(ok,crit,ex){sims.push({ok,crit,ex});document.getElementById('next').innerHTML='<button class="primary" id="bN">Continuer</button>';document.getElementById('bN').onclick=()=>{k++;show();};}});return;}
     finish();
   }
@@ -639,7 +640,7 @@ function runExam(){
     const sq=ans.filter(a=>a.o.ok).length,ss=sims.filter(s=>s.ok).length,tot=qs.length+sims.length,sc=sq+ss,ok=sc/tot>=EXAM_PASS-1e-9;
     const t={at:Date.now(),score:sc,total:tot,pass:ok};prog.exam.tries.push(t);if(ok&&!passed())prog.exam.passed=t;save();sidebar('exam');
     V.innerHTML=`<h1>Résultat de l'examen</h1><div class="score ${ok?'ok':'ko'}"><b>${sc} / ${tot}</b> · ${Math.round(100*sc/tot)} % · ${ok?'module validé':'non validé'}</div>
-    <p>Questions : ${sq} / ${qs.length} · épreuves au respirateur : ${ss} / ${sims.length}.</p>
+    <p>Questions : ${sq} / ${qs.length} · ${DEV.eps} : ${ss} / ${sims.length}.</p>
     ${ok?'<p><a class="primary btn" href="#cert">Obtenir l\'attestation</a></p>':`<p>Il fallait ${Math.ceil(EXAM_PASS*tot)} points. ${examLock()?'Prochaine tentative dans 24 heures.':'Vous pouvez faire une autre tentative.'}</p>`}
     <h2>Correction</h2><ol class="review">${ans.map(a=>`<li class="${a.o.ok?'ok':'ko'}"><p class="qq">${a.q.q}</p><p>${a.o.ok?'✓':'✗'} Votre réponse : ${esc(a.o.t)}${a.o.ok?'':`<br>Réponse attendue : <b>${esc(a.opts.find(x=>x.ok).t)}</b>`}</p><p class="mut">${a.q.e}</p></li>`).join('')}
     ${sims.map(s=>`<li class="${s.ok?'ok':'ko'}"><p class="qq">Épreuve : ${s.ex.title}</p><ul class="crit">${s.crit.map(x=>`<li class="${x.ok?'ok':'ko'}">${x.ok?'✓':'✗'} ${x.label}</li>`).join('')}</ul><p class="mut">${s.ex.debrief}</p></li>`).join('')}</ol>`;
