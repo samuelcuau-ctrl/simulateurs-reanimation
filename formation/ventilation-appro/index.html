@@ -103,6 +103,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}th,td{bord
 @media print{.top,aside,.noprint{display:none!important}body{background:#fff}.wrap{display:block;padding:0}.cert{margin:0 auto;box-shadow:none}#view>h1{display:none}}
 @media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}body.inch .toc{display:none}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.vent{grid-template-columns:minmax(0,1fr)}.vvals{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.howto,.two{grid-template-columns:minmax(0,1fr)}.chcard{grid-template-columns:36px minmax(0,1fr)}.chcard .steps3,.chcard .st{grid-column:2}.toc{grid-template-columns:minmax(0,1fr)}.cert{padding:24px 18px}}
+.crefs{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.crefs h4{margin:0 0 6px}.crefs ol{padding-left:20px;margin:0}.crefs li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -622,7 +623,7 @@ function chapter(i,step){
   const tab=(k,l,y)=>`<a href="#${c.id}/${k}" class="${step===k?'on':''}">${y?'✓ ':''}${l}</a>`;
   V.innerHTML=`<p class="kick">Chapitre ${i+1} sur ${CH.length}</p><h1>${c.t}</h1><nav class="ctabs">${tab('cours','Cours',p.read)}${tab('ex',DEV.tab,p.sim)}${tab('quiz','Quiz',p.quiz>=QUIZ_PASS)}</nav><div id="cbody"></div>`;
   const B=document.getElementById('cbody');
-  if(step==='cours'){B.innerHTML=`<article class="cours">${c.html}</article><button class="primary" id="bRead">J'ai lu : passer à l'exercice</button>`;
+  if(step==='cours'){const rf=c.refs&&c.refs.length?c.refs:MOD.refs;B.innerHTML=`<article class="cours">${c.html}<section class="crefs"><h4>Références</h4>${c.refs&&c.refs.length?'':'<p class="mut">Références du module :</p>'}<ol>${rf.map(r=>`<li>${r}</li>`).join('')}</ol></section></article><button class="primary" id="bRead">J'ai lu : passer à l'exercice</button>`;
     document.getElementById('bRead').onclick=()=>{p.read=true;save();go(c.id+'/ex');};}
   else if(step==='ex'){B.innerHTML=`<div id="vent"></div><p class="mut small">Pour aller plus loin en dehors du parcours : <a href="${DEV.link}">${DEV.linkTxt}</a>.</p><div id="next"></div>`;
     const ex0=EX[c.id](false),list=Array.isArray(ex0)?ex0:[ex0];let n=0;

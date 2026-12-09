@@ -103,6 +103,7 @@ table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}th,td{bord
 @media print{.top,aside,.noprint{display:none!important}body{background:#fff}.wrap{display:block;padding:0}.cert{margin:0 auto;box-shadow:none}#view>h1{display:none}}
 @media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}body.inch .toc{display:none}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.vent{grid-template-columns:minmax(0,1fr)}.vvals{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:640px){.howto,.two{grid-template-columns:minmax(0,1fr)}.chcard{grid-template-columns:36px minmax(0,1fr)}.chcard .steps3,.chcard .st{grid-column:2}.toc{grid-template-columns:minmax(0,1fr)}.cert{padding:24px 18px}}
+.crefs{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.crefs h4{margin:0 0 6px}.crefs ol{padding-left:20px;margin:0}.crefs li{margin:3px 0}
 </style>
 </head>
 <body>
@@ -128,9 +129,36 @@ const MOD={id:'hemodynamique-socle',title:'Hémodynamique',level:'Socle',
   "Lamontagne F et al. Effect of reduced exposure to vasopressors on 90-day mortality in older critically ill patients with vasodilatory hypotension (65 trial). JAMA 2020;323:938-949."
  ]};
 
+// ===== Petites figures de courbes artérielles =====
+const AG=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+function aBeat(x,o){const ts=o.ts||0.32,G=(m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+ if(x<o.tu)return 0.5-0.5*Math.cos(Math.PI*x/o.tu);
+ if(x<ts){const u=(x-o.tu)/(ts-o.tu);return 1-(1-o.N)*Math.pow(u,o.k||1.7);}
+ const E=Math.exp(-(1-ts)/o.tau),v=o.N*(Math.exp(-(x-ts)/o.tau)-E)/(1-E);
+ return v-(o.dip??0.04)*G(ts+0.006,0.007)+o.dic*G(ts+0.045,0.022);}
+const BP={n:{tu:0.075,N:0.42,tau:0.42,dic:0.05},vaso:{tu:0.07,N:0.15,tau:0.12,dic:0.09},low:{tu:0.09,N:0.55,tau:0.6,dic:0.03},as:{tu:0.26,ts:0.36,N:0.6,k:1.6,dic:0,dip:0,tau:0.5},ar:{tu:0.06,N:0.12,tau:0.1,dic:0.03,dip:0.02}};
+// niveau 0 = 40 mmHg, 1 = 120 mmHg
+const ABEAT={n:x=>aBeat(x,BP.n),
+ mini:{n:(x)=>0.45+0.55*aBeat(x,BP.n),vaso:(x)=>0.92*aBeat(x,BP.vaso),low:(x)=>0.5+0.3*aBeat(x,BP.low),as:(x)=>0.45+0.45*aBeat(x,BP.as),ar:(x)=>1.5*aBeat(x,BP.ar),
+  iabp:(x)=>0.45+0.5*aBeat(x,BP.n)+0.6*Math.exp(-((x-0.42)**2)/(2*0.055**2))-0.15*Math.exp(-((x-0.96)**2)/(2*0.03**2))}};
+function aMini(k){const W=160,H=56,n=k==='pp'?6:3,pts=[],lo=-0.1,hi=1.65;
+ for(let i=0;i<=320;i++){const t=i/320*n,b=Math.floor(t),x=t-b;let v;
+  if(k==='alt')v=0.45+0.55*aBeat(x,BP.n)*(b%2?0.45:1);else if(k==='pp')v=0.45+0.55*aBeat(x,BP.n)*(1-0.6*(0.5+0.5*Math.sin(2*Math.PI*t/3)));else v=ABEAT.mini[k](x);
+  pts.push((i/320*W).toFixed(1)+','+(H-4-(v-lo)/(hi-lo)*(H-8)).toFixed(1));}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Courbe" style="display:block;width:100%;max-width:160px;min-width:84px;height:auto;background:#060b0d;border-radius:6px"><polyline points="${pts.join(' ')}" fill="none" stroke="#ff6b5e" stroke-width="1.8"/></svg>`;}
+function aAnnot(){const W=560,H=240,x0=150,w=300,y=v=>215-v*165,pts=[];
+ for(let i=0;i<=400;i++){const x=i/400;pts.push((x0+x*w).toFixed(1)+','+y(ABEAT.n(x)*0.85+0.12).toFixed(1));}
+ const P=x=>[x0+x*w,y(ABEAT.n(x)*0.85+0.12)];
+ const lab=(x,dx,dy,n)=>{const [a,b]=P(x);return `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="3.5" fill="#e9f1f3"/><circle cx="${(a+dx).toFixed(1)}" cy="${(b+dy).toFixed(1)}" r="10" fill="#16242a" stroke="#93a8af"/><text x="${(a+dx).toFixed(1)}" y="${(b+dy+4.5).toFixed(1)}" fill="#e9f1f3" font-size="13" font-weight="600" text-anchor="middle">${n}</text>`;};
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:560px;height:auto;display:block;background:#060b0d;border-radius:10px;margin:10px 0" role="img" aria-label="Un battement de pression artérielle, parties numérotées de 1 à 6 comme dans le tableau">
+ <polyline points="${pts.join(' ')}" fill="none" stroke="#ff6b5e" stroke-width="2.5"/>
+ ${lab(0.04,-22,0,1)}${lab(0.075,0,-22,2)}${lab(0.326,-6,22,3)}${lab(0.365,14,-20,4)}${lab(0.7,0,-24,5)}${lab(0.999,0,-24,6)}
+ <line x1="${x0+w+40}" y1="${y(0.12).toFixed(1)}" x2="${x0+w+40}" y2="${y(0.97).toFixed(1)}" stroke="#4fd8ea" stroke-width="1.5"/><text x="${x0+w+46}" y="${((y(0.12)+y(0.97))/2).toFixed(1)}" fill="#4fd8ea" font-size="14">Pression</text><text x="${x0+w+46}" y="${((y(0.12)+y(0.97))/2+17).toFixed(1)}" fill="#4fd8ea" font-size="14">pulsée</text></svg>`;}
+
 const CH=[
 {id:'c1',t:'Ce qui fait la pression artérielle',
  goal:"Relier la pression artérielle au débit cardiaque et aux résistances, et reconnaître les quatre profils de choc.",
+ refs:["Cecconi M et al. Consensus on circulatory shock and hemodynamic monitoring. Intensive Care Med 2014;40:1795-1815.", "Vincent JL, De Backer D. Circulatory shock. N Engl J Med 2013;369:1726-1734.", "Esper SA, Pinsky MR. Arterial waveform analysis. Best Pract Res Clin Anaesthesiol 2014;28:363-380."],
  html:`
 <p>Le choc est une <b>défaillance circulatoire aiguë</b> : l'apport d'oxygène ne couvre plus les besoins des tissus. Pour la comprendre, on part de deux équations.</p>
 <div class="eq">PAM ≈ débit cardiaque × résistances vasculaires systémiques (+ pression veineuse centrale)</div>
@@ -139,10 +167,28 @@ const CH=[
 <ul><li><b>Précharge</b> : le remplissage du ventricule en fin de diastole. Selon la loi de <b>Frank-Starling</b>, le volume d'éjection augmente avec la précharge, puis plafonne : sur la partie plate de la courbe, remplir n'augmente plus le débit.</li>
 <li><b>Contractilité</b> : la force de contraction du myocarde.</li>
 <li><b>Postcharge</b> : ce qui s'oppose à l'éjection ; un cœur défaillant y est très sensible.</li></ul>
-<h4>Lire la pression artérielle</h4>
-<ul><li>La <b>pression diastolique</b> reflète surtout le tonus vasculaire : une diastolique très basse évoque une vasoplégie.</li>
-<li>La <b>pression pulsée</b> (systolique moins diastolique) suit en partie le volume d'éjection : pincée, elle évoque un débit bas.</li>
-<li>La tachycardie compense un volume d'éjection bas ; elle a ses limites (remplissage diastolique raccourci).</li></ul>
+<h4>Ce qui fait chaque partie de la courbe</h4>
+${aAnnot()}
+<table><tr><th>Partie</th><th>Ce qui la détermine</th></tr>
+<tr><td>1. Montée systolique</td><td>L'éjection du VG : plus la contractilité est bonne, plus la pente est raide. Lente si l'éjection est freinée (rétrécissement aortique) ou le VG défaillant.</td></tr>
+<tr><td>2. Pic systolique</td><td>Le volume d'éjection et la rigidité des artères (une aorte rigide donne un pic plus haut), majorés par les ondes réfléchies venues de la périphérie.</td></tr>
+<tr><td>3. Incisure dicrote</td><td>La fermeture de la valve aortique : elle marque la fin de l'éjection. Basse, proche de la diastolique, quand les résistances sont basses (vasoplégie) ; haute quand elles sont élevées (vasoconstriction).</td></tr>
+<tr><td>4. Onde dicrote</td><td>Le petit rebond qui suit l'incisure : le sang revient contre la valve fermée et les ondes réfléchies arrivent. Bien visible quand les artères sont compliantes ; effacée si la courbe est sur-amortie.</td></tr>
+<tr><td>5. Décroissance diastolique</td><td>La vidange des artères vers les tissus, d'autant plus rapide que les résistances sont basses ou qu'une fuite aortique existe.</td></tr>
+<tr><td>6. Diastolique</td><td>Le tonus vasculaire et la durée de la diastole : basse en vasoplégie, plus basse encore si la fréquence est lente.</td></tr></table>
+<p>La <b>pression pulsée</b> (systolique moins diastolique) dépend du volume d'éjection et de la compliance artérielle : pincée si le volume d'éjection est bas, large si les artères sont rigides (sujet âgé) ou en cas de fuite aortique. La <b>PAM</b> dépend du débit et des résistances.</p>
+<p>La tachycardie compense un volume d'éjection bas, avec une limite : elle raccourcit le remplissage diastolique.</p>
+<h4>Les morphologies à reconnaître</h4>
+<table><tr><th>Courbe</th><th>Ce qu'on voit</th><th>Ce que cela évoque</th></tr>
+<tr><td>${aMini('n')}</td><td>Courbe normale : montée franche, incisure et onde dicrote</td><td>Référence</td></tr>
+<tr><td>${aMini('vaso')}</td><td>Pic étroit, incisure basse proche de la diastolique, décroissance rapide puis diastole plate et basse</td><td>Vasoplégie (sepsis, anesthésie, vasodilatateurs)</td></tr>
+<tr><td>${aMini('low')}</td><td>Pression pulsée pincée, pic arrondi, incisure haute, diastolique conservée</td><td>Volume d'éjection bas avec vasoconstriction (hypovolémie, choc cardiogénique)</td></tr>
+<tr><td>${aMini('as')}</td><td>Montée lente, pic tardif, pression pulsée pincée, incisure effacée (<i>pulsus parvus et tardus</i>)</td><td>Rétrécissement aortique serré</td></tr>
+<tr><td>${aMini('ar')}</td><td>Montée rapide, pression pulsée très large, décroissance rapide, diastolique effondrée</td><td>Insuffisance aortique ; plus largement, vasoplégie profonde</td></tr>
+<tr><td>${aMini('alt')}</td><td>Un battement fort, un battement faible, en rythme régulier (pouls alternant)</td><td>Dysfonction sévère du VG</td></tr>
+<tr><td>${aMini('pp')}</td><td>Systolique qui baisse de plus de 10 mmHg à l'inspiration, en ventilation spontanée (pouls paradoxal)</td><td>Tamponnade (aussi asthme aigu grave, embolie massive)</td></tr>
+<tr><td>${aMini('iabp')}</td><td>Deuxième onde après l'incisure, plus haute que la systolique ; creux juste avant la systole suivante</td><td>Ballon de contre-pulsion intra-aortique bien synchronisé</td></tr></table>
+<p class="mut">Ces signes s'apprécient sur une courbe fiable (chapitre 5 : niveau, zéro, amortissement).</p>
 <h4>Quatre profils</h4>
 <table><tr><th>Profil</th><th>Mécanisme</th><th>Ce qu'on voit</th></tr>
 <tr><td>Hypovolémique</td><td>Précharge effondrée (hémorragie, pertes digestives)</td><td>Tachycardie, pression pulsée pincée, extrémités froides, VG petit et hyperkinétique, VCI petite</td></tr>
@@ -152,6 +198,7 @@ const CH=[
 <p class="mut">Les profils se mélangent souvent : un choc septique peut associer hypovolémie, vasoplégie et dysfonction myocardique.</p>`},
 {id:'c2',t:'Reconnaître l\'hypoperfusion',
  goal:"Diagnostiquer un choc sur la perfusion des organes, pas sur la seule pression artérielle.",
+ refs:["Singer M et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA 2016;315:801-810.", "Ait-Oufella H et al. Mottling score predicts survival in septic shock. Intensive Care Med 2011;37:801-807.", "Hernández G et al. ANDROMEDA-SHOCK. JAMA 2019;321:654-664.", "ANDROMEDA-SHOCK-2 Investigators. JAMA 2025;334:1988-1999.", "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026."],
  html:`
 <p>L'hypotension n'est <b>ni nécessaire ni suffisante</b> : un patient peut être en choc avec une PAM normale (vasoconstriction compensatrice), et une PAM à 60 sous sédation peut être bien tolérée. On regarde trois fenêtres.</p>
 <h4>Les trois fenêtres</h4>
@@ -169,6 +216,7 @@ const CH=[
 <div class="key">Choc septique (Sepsis-3) : sepsis nécessitant un vasopresseur pour maintenir une PAM ≥ 65 mmHg <b>et</b> lactate > 2 mmol/L malgré un remplissage adapté.</div>`},
 {id:'c3',t:'Remplir, mais pas à l\'aveugle',
  goal:"Tester la précharge-dépendance avant chaque remplissage et savoir s'arrêter.",
+ refs:["Monnet X, Teboul JL. Passive leg raising: five rules, not a drop of fluid! Crit Care 2015;19:18.", "Monnet X, Shi R, Teboul JL. Prediction of fluid responsiveness. What's new? Ann Intensive Care 2022;12:46.", "Semler MW et al. Balanced crystalloids versus saline in critically ill adults (SMART). N Engl J Med 2018;378:829-839.", "Shapiro NI et al. Early restrictive or liberal fluid management for sepsis-induced hypotension (CLOVERS). N Engl J Med 2023;388:499-510.", "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026."],
  html:`
 <p>Le remplissage est un <b>médicament</b> : il a une indication, une dose et des effets indésirables. Sans test préalable, un bolus n'augmente le débit cardiaque qu'une fois sur deux environ ; l'excès de liquide, lui, est délétère (poumon, rein, abdomen).</p>
 <h4>Au tout début</h4>
@@ -185,6 +233,7 @@ const CH=[
 <div class="key">On arrête le remplissage quand la perfusion est restaurée, quand le test est négatif, ou quand il devient mal toléré (désaturation, lignes B, congestion).</div>`},
 {id:'c4',t:'La noradrénaline',
  goal:"Débuter, titrer et surveiller la noradrénaline vers une cible de PAM adaptée.",
+ refs:["Persichini R et al. Effects of norepinephrine on mean systemic pressure and venous return in human septic shock. Crit Care Med 2012;40:3146-3153.", "Levy B et al. Vasoplegia treatments: the past, the present, and the future. Crit Care 2018;22:52.", "Asfar P et al. High versus low blood-pressure target in patients with septic shock (SEPSISPAM). N Engl J Med 2014;370:1583-1593.", "Lamontagne F et al. Effect of reduced exposure to vasopressors on 90-day mortality in older critically ill patients with vasodilatory hypotension (65 trial). JAMA 2020;323:938-949.", "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026."],
  html:`
 <h4>Pourquoi les vaisseaux lâchent dans le sepsis</h4>
 <p>Le choc septique est d'abord une <b>vasoplégie</b> : les artérioles ne se contractent plus assez, la pression diastolique s'effondre et la pression de perfusion des organes baisse. Plusieurs mécanismes s'additionnent :</p>
@@ -217,6 +266,7 @@ const CH=[
 <p>Si les doses augmentent : vasopressine en association, hydrocortisone, échographie pour chercher une dysfonction cardiaque. Ces étapes relèvent du niveau Approfondissement. Effets indésirables à surveiller : arythmies, ischémie (extrémités, digestive), extravasation.</p>`},
 {id:'c5',t:'Échographie et monitorage de base',
  goal:"Mesurer l'ITV sous-aortique, conduire un lever de jambes passif et savoir ce que disent les autres paramètres.",
+ refs:["Romagnoli S et al. Accuracy of invasive arterial pressure monitoring in cardiovascular patients: an observational study. Crit Care 2014;18:644.", "Monnet X, Teboul JL. Passive leg raising: five rules, not a drop of fluid! Crit Care 2015;19:18.", "Cecconi M et al. Consensus on circulatory shock and hemodynamic monitoring. Intensive Care Med 2014;40:1795-1815.", "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026."],
  html:`
 <h4>L'ITV sous-aortique</h4>
 <ul><li>En coupe apicale cinq cavités, Doppler pulsé dans la chambre de chasse du VG, juste sous la valve aortique.</li>
@@ -257,6 +307,13 @@ const QB=[
 {c:'c1',q:"Pourquoi la tachycardie a-t-elle des limites pour compenser ?",o:[["Elle raccourcit la diastole et donc le remplissage",1],["Elle augmente trop la contractilité du myocarde",0],["Elle fait baisser les résistances vasculaires",0],["Elle augmente le retour veineux de façon excessive",0]],e:"Au-delà d'une certaine fréquence, le volume d'éjection baisse."},
 {c:'c1',q:"Un choc septique peut associer :",o:[["Hypovolémie, vasoplégie et dysfonction myocardique",1],["Seulement une vasoplégie, jamais d'autre mécanisme",0],["Seulement une hypovolémie, corrigée par le remplissage",0],["Une hypertension artérielle et une bradycardie",0]],e:"D'où l'intérêt de réévaluer le mécanisme dominant."},
 {c:'c1',q:"Quel déterminant du volume d'éjection est le plus pénalisant pour un cœur défaillant ?",o:[["Une postcharge élevée",1],["Une précharge normale",0],["Une fréquence de 80",0],["Une contractilité normale",0]],e:"Le VG défaillant éjecte mal contre des résistances élevées."},
+{c:'c1',q:"Que marque l'incisure dicrote ?",o:[["La fermeture de la valve aortique",1],["L'ouverture de la valve mitrale",0],["La contraction de l'oreillette",0],["Le pic de pression du VG",0]],e:"Elle signe la fin de l'éjection ; l'onde dicrote qui suit est un rebond contre la valve fermée."},
+{c:'c1',q:"Une incisure dicrote basse, proche de la diastolique, évoque :",o:[["Des résistances vasculaires basses",1],["Des résistances vasculaires élevées",0],["Un rétrécissement aortique serré",0],["Une courbe nettement sous-amortie",0]],e:"Elle est haute en vasoconstriction, basse en vasoplégie."},
+{c:'c1',q:"Montée lente, pic tardif, pression pulsée pincée. Quel diagnostic évoquer ?",o:[["Un rétrécissement aortique serré",1],["Une insuffisance aortique sévère",0],["Une vasoplégie septique profonde",0],["Une courbe sous-amortie",0]],e:"C'est le pulsus parvus et tardus."},
+{c:'c1',q:"Pression pulsée très large avec diastolique effondrée évoque :",o:[["Une fuite aortique ou une vasoplégie profonde",1],["Un rétrécissement aortique ou une hypovolémie",0],["Une tamponnade ou une embolie pulmonaire",0],["Un ballon de contre-pulsion bien réglé",0]],e:"La diastolique reflète le tonus vasculaire et l'étanchéité de la valve aortique."},
+{c:'c1',q:"Qu'est-ce que le pouls alternant ?",o:[["Un battement fort, un faible, en rythme régulier",1],["Une baisse de la systolique à chaque inspiration",0],["Des battements irréguliers d'amplitude variable",0],["Une deuxième onde après l'incisure dicrote",0]],e:"Il témoigne d'une dysfonction sévère du VG."},
+{c:'c1',q:"Quel seuil définit le pouls paradoxal ?",o:[["Baisse inspiratoire de la systolique > 10 mmHg",1],["Hausse inspiratoire de la systolique > 10 mmHg",0],["Baisse inspiratoire de la diastolique > 20 mmHg",0],["Variation de la PAM supérieure à 5 mmHg",0]],e:"En ventilation spontanée ; il évoque la tamponnade."},
+{c:'c1',q:"Sous ballon de contre-pulsion bien synchronisé, que voit-on ?",o:[["Une augmentation diastolique après l'incisure",1],["Une systolique plus haute à chaque battement",0],["Une courbe plate sans pression pulsée",0],["Un pouls alternant d'un battement sur deux",0]],e:"Et un creux présystolique qui traduit la baisse de postcharge."},
 // ---- c2
 {c:'c2',q:"Un patient peut-il être en choc avec une PAM normale ?",o:[["Oui, si la vasoconstriction compense un débit bas",1],["Non, le choc se définit par une PAM inférieure à 65",0],["Non, une PAM normale exclut l'hypoperfusion",0],["Oui, mais seulement chez l'enfant de moins de 5 ans",0]],e:"On juge le choc sur la perfusion des organes."},
 {c:'c2',q:"Comment mesure-t-on le temps de recoloration cutanée ?",o:[["Pression ferme sur la pulpe de l'index, 10 secondes",1],["Pression légère sur le front pendant une seconde",0],["Garrot au bras pendant une minute puis relâchement",0],["Observation de la couleur des lèvres sans pression",0]],e:"Anormal au-delà de 3 secondes."},
@@ -317,61 +374,64 @@ const QB=[
 const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
 const crit=(label,ok)=>({label,ok});
 const f0=x=>Math.round(x),f2=x=>x.toFixed(2).replace('.',',');
-const TYPES=[["Choc hypovolémique",'hypo'],["Choc distributif (vasoplégique)",'sept'],["Choc cardiogénique",'card'],["Choc obstructif",'tamp']];
+const TYPES=[["Choc hypovolémique (précharge basse)",'hypo'],["Choc distributif (vasoplégie profonde)",'sept'],["Choc cardiogénique (pompe défaillante)",'card'],["Choc obstructif (obstacle au cœur)",'tamp']];
 const tyDx=k=>TYPES.map(t=>[t[0],t[1]===k?1:0]);
 const plrOk=st=>st.plrN>0;
 const bolOk=st=>st.bol.every(b=>b.tested==='pos');
 
+const ASP={low:"Pression pulsée pincée : volume d'éjection bas",vaso:"Diastolique basse, pulsée large : vasoplégie",alt:"Pouls alternant : dysfonction sévère du VG",pp:"Pouls paradoxal : chute inspiratoire de la PAS",n:"Courbe normale : aucun signe d'alerte visible"};
+const ASPW={low:"Pression pulsée étroite et tachycardie : le volume d'éjection est bas.",vaso:"Diastolique basse avec une pression pulsée large et une incisure basse : les résistances sont effondrées.",alt:"Un battement sur deux est plus faible en rythme régulier : dysfonction sévère du VG.",pp:"La systolique baisse nettement à chaque inspiration en ventilation spontanée : pouls paradoxal.",n:"Montée franche, pression pulsée et diastolique normales, incisure bien placée."};
+const look=(k,extra)=>Object.assign({o:[[ASP[k],1]].concat(shuf(Object.keys(ASP).filter(x=>x!==k)).slice(0,3).map(x=>[ASP[x],0])),why:ASPW[k]},extra||{});
 const EX={
 c1:(v)=>{const j=v?()=>rnd(0.95,1.05):()=>1;
  const cases=[
   {k:'hypo',P:{sex:'H',age:54,Vs:170*j(),contr:1.1,rvs0:1200*j(),hr0:110,lac:3.8,leak:0,coCrit:4.8,examAdd:'Méléna au toucher rectal.'},ctx:"Homme de 54 ans, cirrhose connue, admis pour malaise."},
   {k:'sept',P:{sex:'F',age:67,Vs:600*j(),contr:1.0,rvs0:450*j(),hr0:100,temp:39.2,lac:3.4,coCrit:5.5,examAdd:'Pyélonéphrite probable (fosse lombaire droite douloureuse).'},ctx:"Femme de 67 ans, frissons et fièvre depuis la veille."},
-  {k:'card',P:{sex:'H',age:71,Vs:1100*j(),contr:0.32,rvs0:1500*j(),hr0:95,lac:4,blines:true,wet:900,spo2b:96,examAdd:'Crépitants bilatéraux, turgescence jugulaire.'},ctx:"Homme de 71 ans, douleur thoracique depuis 12 heures."},
-  {k:'tamp',P:{sex:'F',age:59,Vs:1000*j(),contr:1.0,obs:0.88,rvs0:1150*j(),hr0:105,lac:3.6,coCrit:4.5,examAdd:'Turgescence jugulaire, bruits du cœur assourdis.'},ctx:"Femme de 59 ans, cancer du poumon, dyspnée croissante depuis une semaine."}];
+  {k:'card',P:{sex:'H',age:71,Vs:1100*j(),contr:0.32,rvs0:1500*j(),hr0:95,lac:4,blines:true,wet:900,spo2b:96,examAdd:'Crépitants bilatéraux, turgescence jugulaire.',wave:'alt'},ctx:"Homme de 71 ans, douleur thoracique depuis 12 heures."},
+  {k:'tamp',P:{sex:'F',age:59,Vs:1000*j(),contr:1.0,obs:0.88,rvs0:1150*j(),hr0:105,lac:3.6,coCrit:4.5,examAdd:'Turgescence jugulaire, bruits du cœur assourdis.',wave:'pp'},ctx:"Femme de 59 ans, cancer du poumon, dyspnée croissante depuis une semaine."}];
  return shuf(cases).map((c,i)=>({title:`Quatre hypotensions · patient ${i+1} sur 4`,lock:true,noWait:true,tools:['echo','exam','lac'],
   ctx:c.ctx+" Admission en réanimation pour hypotension. Les traitements viendront ensuite : examinez d'abord.",
-  task:"Examinez le patient, faites une échographie, puis identifiez le profil de choc.",
-  P:c.P,S:{},
+  task:"Regardez d'abord la courbe de pression et décrivez-la, puis confirmez par l'examen et l'échographie, enfin identifiez le profil de choc.",
+  P:c.P,S:{},look:look({hypo:'low',sept:'vaso',card:'alt',tamp:'pp'}[c.k]),
   diag:{q1:'Quel est le profil de choc dominant ?',dx:tyDx(c.k),why:{hypo:"Tachycardie, pression pulsée pincée, VG petit et hyperkinétique, VCI petite et PVC basse : la précharge est effondrée (hémorragie digestive).",sept:"Diastolique basse, débit élevé (ITV haute), VG hyperkinétique, fièvre : vasoplégie.",card:"Débit bas, FEVG altérée, VCI dilatée et fixe, lignes B : la pompe est défaillante.",tamp:"Débit bas, épanchement avec collapsus diastolique des cavités droites, VCI dilatée : tamponnade."}[c.k],hint:"Regardez la diastolique, l'ITV, le VG et la VCI."},
   check(S,m,st){return [crit('Échographie faite',st.echo.length>0),crit('Patient examiné',st.exam>0),crit('Profil identifié',st.dxOk)];},
   debrief:{hypo:"L'hypovolémie se reconnaît à un ventricule qui se vide et à une VCI petite ; ici l'hémorragie digestive appelle remplissage, transfusion et endoscopie.",sept:"Le choc septique est d'abord vasoplégique : diastolique basse, débit souvent élevé. Remplissage testé et noradrénaline précoce.",card:"Pas de remplissage à l'aveugle : le VG est défaillant et les poumons sont déjà congestifs. Ce choc relève de l'Approfondissement (inotropes, assistance).",tamp:"La tamponnade se draine ; le remplissage n'est qu'une mesure d'attente."}[c.k]}));},
 c2:(v)=>{const a={title:'Choc ou pas choc · cas 1 sur 2',lock:true,noWait:true,tools:['echo','exam','lac'],
   ctx:"Homme de 46 ans, pancréatite aiguë depuis 24 heures, vomissements abondants. La PAM dépasse 70 mmHg et l'infirmière vous dit que « la tension est bonne ».",
-  task:"Évaluez la perfusion (examen, lactate) avant de conclure.",
+  task:"Regardez la courbe, puis évaluez la perfusion (examen, lactate) avant de conclure.",look:look('low',{why:"Pression pulsée étroite et tachycardie malgré une PAM correcte : le volume d'éjection est bas, la vasoconstriction maintient la pression."}),
   P:{sex:'H',age:46,Vs:v?rnd(190,210):200,contr:1.1,rvs0:1400,hr0:108,lac:4.4,leak:0,coCrit:5.2,trcAdd:1.2,uoAdd:-15},S:{},
   diag:{q1:'Ce patient est-il en état de choc ?',dx:[["Oui : hypoperfusion malgré une PAM conservée",1],["Non : la PAM est supérieure à 65 mmHg",0],["Non : la tachycardie est due à la douleur",0],["On ne peut pas conclure sans scanner",0]],why:"TRC allongé, marbrures, lactate élevé, diurèse basse : la vasoconstriction maintient la pression mais pas le débit.",hint:"Regardez la peau, le lactate et la diurèse plutôt que la PAM."},
   check(S,m,st){return [crit('Patient examiné',st.exam>0),crit('Lactate demandé',st.lacN>0),crit('Bonne conclusion',st.dxOk)];},
   debrief:"Un choc à pression conservée : la vasoconstriction masque un débit bas. Ce patient est hypovolémique (troisième secteur, vomissements) et doit être réanimé."};
  const b={title:'Choc ou pas choc · cas 2 sur 2',lock:true,noWait:true,tools:['echo','exam','lac'],
   ctx:"Femme de 52 ans, intubée hier pour un état de mal épileptique contrôlé, sédatée par propofol. La PAM est à 62 mmHg depuis une heure.",
-  task:"Évaluez la perfusion avant de décider d'un traitement.",
+  task:"Regardez la courbe, puis évaluez la perfusion avant de décider d'un traitement.",look:look('vaso',{why:"Diastolique basse et pression pulsée large, sans tachycardie : vasodilatation, ici très probablement liée au propofol."}),
   P:{sex:'F',age:52,Vs:v?rnd(660,700):680,contr:1.0,rvs0:760,hr0:68,lac:1.1,coCrit:3.5,uoAdd:45},S:{},
-  diag:{q1:'Que concluez-vous ?',dx:[["Pas d'hypoperfusion : surveiller et revoir la sédation",1],["Choc : débuter la noradrénaline sans attendre",0],["Choc : remplir de 1 litre en 30 minutes",0],["Choc : demander un avis de cardiologie urgent",0]],why:"TRC normal, pas de marbrures, lactate normal, diurèse conservée : la PAM basse est probablement liée à la sédation.",hint:"Tous les signes de perfusion sont-ils anormaux ?"},
+  diag:{q1:'Que concluez-vous ?',dx:[["Pas d'hypoperfusion : surveiller la sédation",1],["Choc : débuter la noradrénaline sans attendre",0],["Choc : remplir de 1 litre en 30 minutes",0],["Choc : demander un avis de cardiologie urgent",0]],why:"TRC normal, pas de marbrures, lactate normal, diurèse conservée : la PAM basse est probablement liée à la sédation.",hint:"Tous les signes de perfusion sont-ils anormaux ?"},
   check(S,m,st){return [crit('Patient examiné',st.exam>0),crit('Lactate demandé',st.lacN>0),crit('Bonne conclusion',st.dxOk)];},
   debrief:"Une PAM à 62 sans aucun signe d'hypoperfusion n'est pas un choc. On surveille, on adapte la sédation, et on réévalue."};
  return [a,b];},
 c3:(v)=>{const j=v?()=>rnd(0.95,1.05):()=>1;
- const OPT=[["Remplir : bolus de 250 mL, puis réévaluer",'fill'],["Ne pas remplir : débuter la noradrénaline",'ne'],["Ne pas remplir : perfusion correcte, surveiller",'watch'],["Remplir d'emblée 1 litre, sans réévaluer",'big']];
- const mk=(k,P,ctx,why,deb,after)=>({title:'',lock:true,noWait:true,setTitle:'Décision',tools:['plrAuto','exam','lac'],ctx,
-  task:"Faites le lever de jambes passif (le test mesure l'ITV avant et pendant), regardez la perfusion, puis décidez.",P,S:{},
+ const OPT=[["Remplir : bolus de 250 mL, puis réévaluer",'fill'],["Ne pas remplir : débuter la noradrénaline",'ne'],["Ne pas remplir : perfusion bonne, surveiller",'watch'],["Remplir d'emblée 1 litre, sans réévaluer",'big']];
+ const mk=(k,P,ctx,why,deb,after,asp)=>({title:'',lock:true,noWait:true,setTitle:'Décision',tools:['plrAuto','exam','lac'],ctx,
+  task:"Regardez la courbe, puis testez la précharge-dépendance (un seul bouton : lever de jambes avec ITV avant et pendant) et regardez la perfusion. Enfin, décidez.",P,S:{},look:look(asp),
   diag:{q1:'Que faites-vous ?',dx:OPT.map(o=>[o[0],o[1]===k?1:0]),why,hint:"Le test est-il positif ? Le patient est-il hypoperfusé ?",after},
   check(S,m,st){return [crit('Lever de jambes passif réalisé',st.plrN>0),crit('Décision juste',st.dxOk)];},debrief:deb});
  const bol=(sim,log)=>{const a=sim.calc().vti;sim.bolus();sim.step(720);const c=sim.calc();log(`<b>Bolus de 250 mL passé.</b> ITV ${fmH(a,1)} → ${fmH(c.vti,1)} cm, PAM ${fmH(c.pam)} mmHg.`);};
  const nad=(sim,log)=>{sim.S.ne=0.15;sim.step(600);const c=sim.calc();log(`<b>Noradrénaline à 0,15 µg/kg/min.</b> 10 minutes plus tard : PAM ${fmH(c.pam)} mmHg.`);};
  const cases=[
   mk('fill',{age:58,Vs:400*j(),contr:1.0,rvs0:620*j(),hr0:100,temp:38.9,lac:3.4,coCrit:6,leak:0,trcAdd:2,uoAdd:-5},"Homme de 58 ans, pneumonie, PAM basse depuis une heure, 500 mL de cristalloïde reçus aux urgences.",
-   "Le test est positif (ITV + 10 % ou plus) et le patient est hypoperfusé : un bolus va augmenter le débit.","Test positif chez un patient hypoperfusé : on remplit par petit volume, puis on refait le test avant tout nouveau bolus.",bol),
+   "Le test est positif (ITV + 10 % ou plus) et le patient est hypoperfusé : un bolus va augmenter le débit.","Test positif chez un patient hypoperfusé : on remplit par petit volume, puis on refait le test avant tout nouveau bolus.",bol,'vaso'),
   mk('ne',{age:66,Vs:1150*j(),contr:1.0,rvs0:320*j(),hr0:105,temp:38.7,lac:3.6,coCrit:5,leak:0,trcAdd:1.8},"Femme de 66 ans, péritonite, 3 litres de cristalloïdes reçus depuis ce matin, toujours hypotendue.",
-   "Le test est négatif : le patient est sur le plateau de la courbe. Remplir n'augmentera pas le débit ; la vasoplégie se traite par noradrénaline.","Test négatif : remplir de nouveau n'ajouterait que de l'eau au poumon. La noradrénaline corrige la vasoplégie.",nad),
+   "Le test est négatif : le patient est sur le plateau de la courbe. Remplir n'augmentera pas le débit ; la vasoplégie se traite par noradrénaline.","Test négatif : remplir de nouveau n'ajouterait que de l'eau au poumon. La noradrénaline corrige la vasoplégie.",nad,'vaso'),
   mk('watch',{age:45,Vs:450*j(),contr:1.05,rvs0:1050*j(),hr0:85,temp:37.4,lac:1.2,coCrit:3.5,leak:0,uoAdd:20},"Homme de 45 ans, post-opératoire d'une colectomie programmée, PAM correcte. L'interne de garde demande s'il faut « le remplir parce qu'il est répondeur ».",
-   "Le test est positif, mais la perfusion est normale : être précharge-dépendant est physiologique et n'impose pas de remplir.","Précharge-dépendant ne veut pas dire qu'il faut remplir : on remplit un patient hypoperfusé ET répondeur. Ici, on surveille.",null)];
+   "Le test est positif, mais la perfusion est normale : être précharge-dépendant est physiologique et n'impose pas de remplir.","Précharge-dépendant ne veut pas dire qu'il faut remplir : on remplit un patient hypoperfusé ET répondeur. Ici, on surveille.",null,'n')];
  return shuf(cases).map((c,i)=>Object.assign(c,{title:`Remplir ou non · patient ${i+1} sur 3`}));},
 c4:(v)=>{const age=v?Math.round(rnd(40,60)):58,rvs=v?rnd(300,330):315;
  return {title:'Titrer la noradrénaline',
   ctx:`${pick(['Homme','Femme'])} de ${age} ans, péritonite opérée, 2,5 litres de cristalloïdes reçus. Le dernier lever de jambes passif était négatif (ITV + 3 %). Noradrénaline préparée, voie périphérique de bon calibre en place.`,
-  task:"Amenez la PAM entre 65 et 75 mmHg et maintenez-la au moins 5 minutes après le dernier changement de dose, sans remplissage supplémentaire.",
-  P:{age,Vs:v?rnd(1080,1150):1100,contr:1.0,rvs0:rvs,hr0:105,temp:38.6,lac:3.2,coCrit:5,wet:1250,leak:0.3,cvc:false},S:{},tools:['echo','exam','lac','plr','fluid','ne','wait'],
+  task:"Regardez la courbe, puis amenez la PAM entre 65 et 75 mmHg et maintenez-la au moins 5 minutes après le dernier changement de dose, sans remplissage supplémentaire.",look:look('vaso'),
+  P:{age,Vs:v?rnd(1080,1150):1100,contr:1.0,rvs0:rvs,hr0:105,temp:38.6,lac:3.2,coCrit:5,wet:1250,leak:0.3,cvc:false},S:{},tools:['echo','exam','lac','plrAuto','fluid','ne','wait'],
   diag:{q1:"Ce patient est hypertendu chronique, mais n'a aucune autre particularité. Quelle cible initiale ?",dx:[["65 mmHg, puis réévaluation sur la perfusion",1],["85 mmHg, à atteindre dans l'heure",0],["55 mmHg, pour limiter la noradrénaline",0],["Aucune cible : suivre seulement le lactate",0]],why:"Cible initiale de 65 mmHg ; dans SEPSISPAM, la cible haute a réduit l'épuration extrarénale des hypertendus sans changer la mortalité, ce qui justifie de réévaluer, pas de viser haut d'emblée.",hint:"Quelle est la cible initiale recommandée ?"},
   check(S,m,st){return [
    crit(`PAM entre 65 et 75 mmHg (actuellement ${f0(m.pam)})`,m.pam>=64.5&&m.pam<=75.5),
@@ -382,11 +442,10 @@ c4:(v)=>{const age=v?Math.round(rnd(40,60)):58,rvs=v?rnd(300,330):315;
 c5b:(v)=>{const resp=v?Math.random()<0.5:true,age=v?Math.round(rnd(62,80)):74;
  return {title:'Le lever de jambes, mesure en main',
   ctx:`${pick(['Homme','Femme'])} de ${age} ans, sepsis urinaire, en fibrillation atriale, respire spontanément sous oxygène. PAM 60 mmHg, déjà 1 litre de cristalloïde. Le moniteur affiche une VPP.`,
-  task:"Jugez la VPP, conduisez un lever de jambes passif complet (ITV demi-assis puis jambes levées), puis traitez en fonction du résultat : PAM ≥ 65 mmHg.",
+  task:"Jugez d'abord la VPP affichée, puis testez la précharge-dépendance (un seul bouton) et traitez selon le résultat : PAM ≥ 65 mmHg.",tools:['plrAuto','fluid','ne','exam','lac','wait'],
   P:{age,af:true,vent:false,ppv:true,Vs:resp?380:1150,contr:1.0,rvs0:resp?620:410,hr0:105,temp:38.8,lac:3,coCrit:5,wet:1300,leak:0.3},S:{},ppvShown:17,
-  diag:{q1:"Le moniteur affiche une VPP à 17 %. Peut-on s'en servir ?",dx:[["Non : respiration spontanée et fibrillation atriale",1],["Oui : au-dessus de 13 %, il faut remplir",0],["Oui, à condition de la mesurer deux fois",0],["Non : la VPP ne s'utilise qu'au bloc opératoire",0]],why:"La VPP n'est interprétable que chez un patient intubé sans respiration spontanée, en rythme sinusal.",hint:"Relisez les conditions de validité de la VPP."},
+  look:{q:"Le moniteur affiche une VPP à 17 %. Peut-on s'en servir ?",o:[["Non : respiration spontanée et fibrillation atriale",1],["Oui : au-dessus de 13 %, il faut remplir",0],["Oui, à condition de la mesurer deux fois",0],["Non : la VPP ne s'utilise qu'au bloc opératoire",0]],why:"La VPP n'est interprétable que chez un patient intubé sans respiration spontanée, en rythme sinusal.",hint:"Relisez les conditions de validité de la VPP."},
   check(S,m,st){const r=st.plr;return [
-   crit('VPP jugée',st.dxOk),
    crit('Lever de jambes passif mesuré à l\'ITV',plrOk(st)),
    crit(r?(r.pos?'Test positif : remplissage donné après le test':'Test négatif : pas de remplissage, noradrénaline débutée'):'Conduite adaptée au résultat du test',!!r&&(r.pos?st.bol.length>0&&bolOk(st):st.bol.length===0&&S.ne>0)),
    crit(`PAM ≥ 65 mmHg (actuellement ${f0(m.pam)})`,m.pam>=64.5)];},
@@ -409,40 +468,56 @@ const EXAM_EX=['c4','c5b'];
 // ===== Moteur hémodynamique (formation SIM-ICU) =====
 const SPD=20; // secondes simulées par seconde réelle
 function svCurve(pr,contr,rvs){let sv=100*contr*(1-Math.exp(-Math.max(0,pr)/450));sv/=1+Math.max(0,1-contr)*Math.max(0,rvs-900)/1200;return sv;}
+// Forme d'un battement artériel (0 = diastolique, 1 = systolique), x = phase dans le battement
+// tu : durée de la montée ; N : hauteur de l'incisure ; tau : vitesse de la décroissance diastolique ; dic : onde dicrote
+function beatShape(x,o){const ts=o.ts||0.32,G=(m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+  if(x<o.tu)return 0.5-0.5*Math.cos(Math.PI*x/o.tu);
+  if(x<ts){const u=(x-o.tu)/(ts-o.tu);return 1-(1-o.N)*Math.pow(u,o.k||1.7);}
+  const E=Math.exp(-(1-ts)/o.tau),v=o.N*(Math.exp(-(x-ts)/o.tau)-E)/(1-E);
+  return v-(o.dip??0.04)*G(ts+0.006,0.007)+o.dic*G(ts+0.045,0.022);}
+function beatParams(c,w){const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),r=cl(c.rvs/1100,0.3,1.8),k=cl(c.contr,0.3,1.2);
+  const o={tu:0.075+0.06*(1-Math.min(1,k)),N:cl(0.15+0.45*(r-0.4),0.12,0.62),tau:cl(0.1+0.45*(r-0.3),0.09,0.8),dic:0.04+0.07*(1-Math.min(1,r))};
+  if(w==='as')Object.assign(o,{tu:0.26,ts:0.36,N:0.6,k:1.6,dic:0,dip:0,tau:0.5});
+  if(w==='ar')Object.assign(o,{tu:0.06,N:0.12,tau:0.1,dic:0.03,dip:0.02});
+  return o;}
 function makeHemo(P0,S0){
-  const P=Object.assign({sex:'H',age:60,w:75,Vs:800,contr:1,rvs0:900,hr0:90,obs:0,leak:0.3,bleed:0,wet:1500,lac:2,temp:37,vent:false,af:false,blines:false,spo2b:97,coCrit:4,cvc:false,ppv:false,trcAdd:0,uoAdd:0,rvDil:false},P0);
+  const P=Object.assign({sex:'H',age:60,w:75,Vs:800,contr:1,rvs0:900,hr0:90,obs:0,leak:0.3,bleed:0,wet:1500,lac:2,temp:37,vent:false,af:false,blines:false,spo2b:97,coCrit:4,cvc:false,ppv:false,trcAdd:0,uoAdd:0,rvDil:false,bsa:1.9,hb:11,vo2:250,dpk:27,evlw:0,pvpi:2,sens:1,rv:0,rvThr:900,wave:null,coMon:false,lacAdd:0},P0);
   P.Vbase=P.Vbase??P.Vs;
-  const S=Object.assign({ne:0,legs:false},S0||{});
-  const sim={line:{fault:P.lineFault||null},P,S,t:0,Vs:P.Vs,neEff:S.ne,legsEff:S.legs?1:0,inf:0,fluids:0,leaked:0,lac:P.lac,hr:P.hr0,lastAct:-1e9,bol:[]};
+  const S=Object.assign({ne:0,dobu:0,epi:0,avp:0,hc:false,legs:false},S0||{});
+  const sim={line:{fault:P.lineFault||null},P,S,t:0,Vs:P.Vs,neEff:S.ne,dobEff:S.dobu,epiEff:S.epi,avpEff:S.avp,hcT:S.hc?-1e9:null,legsEff:S.legs?1:0,inf:0,fluids:0,leaked:0,lac:P.lac,hr:P.hr0,lastAct:-1e9,bol:[]};
   sim.calc=function(){
-    const ne=sim.neEff,rvs=P.rvs0*(1+1.6*ne),contr=P.contr*(1+0.15*ne);
-    const vol=sim.Vs*(1+0.35*ne),pr=(vol+220*sim.legsEff)*(1-P.obs);
-    const sv=svCurve(pr,contr,rvs),hr=sim.hr,co=sv*hr/1000;
-    const pvc=Math.max(1,1+vol/120+P.obs*14+(contr<0.7?(1-contr)*12:0)+sim.legsEff*1.5);
-    const pam=co*rvs/80+pvc,pp=sv*0.95,pad=pam-pp/3,pas=pad+pp;
+    const ne=sim.neEff,dob=sim.dobEff,epi=sim.epiEff,avp=sim.avpEff,hcF=sim.hcT==null?0:Math.min(1,Math.max(0,(sim.t-sim.hcT)/14400))*0.4,sens=P.sens*(1+hcF);
+    const rvs=P.rvs0*(1+1.6*ne*sens+1.2*epi*sens+18*avp-0.012*dob),contr=P.contr*(1+0.15*ne+0.9*epi+0.035*dob);
+    const vol=sim.Vs*(1+0.35*ne+0.2*epi),pr=(vol+220*sim.legsEff)*(1-P.obs);
+    const rvF=P.rv?1/(1+P.rv*Math.max(0,vol-P.rvThr*(1+0.5*ne+0.3*epi))/300):1;
+    const sv=svCurve(pr,contr,rvs)*rvF,hr=sim.hr,co=sv*hr/1000;
+    const pvc=Math.max(1,1+vol/120+P.obs*14+(contr<0.7?(1-contr)*12:0)+sim.legsEff*1.5+(P.rv?6+Math.max(0,vol-P.rvThr)/60:0));
+    const pam=co*rvs/80+pvc;let pp=sv*0.95*(P.wave==='as'?0.55:P.wave==='ar'?1.6:1);const pad=pam-pp/3,pas=pad+pp;
     const spo2=Math.max(70,Math.min(100,P.spo2b-Math.max(0,pr-P.wet)/40-sim.leaked/350-(P.blines?3:0)));
-    const ppv=P.vent&&!P.af?100*(svCurve(pr+70,contr,rvs)-svCurve(pr-70,contr,rvs))/sv*0.9:null;
-    const trc=Math.max(1.5,Math.min(7,2+Math.max(0,P.coCrit-co)*1.4+Math.max(0,60-pam)*0.06+Math.max(0,ne-0.5)*2+P.trcAdd));
+    const ppv=P.ppvForce!=null?P.ppvForce:P.vent&&!P.af?100*(svCurve(pr+70,contr,rvs)-svCurve(pr-70,contr,rvs))/sv*0.9:null;
+    const trc=Math.max(1.5,Math.min(7,2+Math.max(0,P.coCrit-co)*1.4+Math.max(0,60-pam)*0.06+Math.max(0,ne+epi-0.5)*2+P.trcAdd));
     const uo=Math.max(0,(pam<60?5:pam<65?20:Math.min(90,Math.max(25,co*10)))+P.uoAdd);
     const def=Math.max(0,(P.coCrit-co)/P.coCrit)*2+Math.max(0,(60-pam)/20);
-    return {ne,rvs,contr,pr,vol,sv,hr,co,pvc,pam,pas,pad,pp,spo2,ppv,trc,mottle:Math.max(0,Math.min(5,Math.round((trc-2.2)*1.3))),uo,def,vti:sv/3.14};
+    const sat=Math.min(100,P.spo2b)/100,scvo2=Math.max(20,Math.min(90,100*(sat-P.vo2/(co*P.hb*13.4))+5)),dpco2=P.dpk/co;
+    const gedi=450+vol*0.35,evlwi=7+Math.max(0,pr-P.wet)/35+sim.leaked/150+P.evlw;
+    return {ne,rvs,contr,pr,vol,sv,hr,co,pvc,pam,pas,pad,pp,spo2,ppv,trc,mottle:Math.max(0,Math.min(5,Math.round((trc-2.2)*1.3))),uo,def,vti:sv/3.14,dob,epi,avp,ci:co/P.bsa,svi:sv/P.bsa,scvo2,dpco2,gedi,evlwi,pvpi:P.pvpi};
   };
   sim.step=function(dt){ // dt en secondes simulées
     while(dt>0){const h=Math.min(1,dt);dt-=h;sim.t+=h;
       if(sim.inf>0){const r=Math.min(sim.inf,25/60*h);sim.inf-=r;sim.Vs+=r;sim.fluids+=r;}
       const ex=sim.Vs-P.Vbase;if(ex>0&&P.leak){const l=ex*P.leak/3600*h;sim.Vs-=l;sim.leaked+=l;}
       sim.Vs=Math.max(150,sim.Vs-P.bleed/60*h);
-      sim.neEff+=(S.ne-sim.neEff)*Math.min(1,h/120);
+      sim.neEff+=(S.ne-sim.neEff)*Math.min(1,h/120);sim.dobEff+=(S.dobu-sim.dobEff)*Math.min(1,h/150);sim.epiEff+=(S.epi-sim.epiEff)*Math.min(1,h/120);sim.avpEff+=(S.avp-sim.avpEff)*Math.min(1,h/300);
       sim.legsEff+=((S.legs?1:0)-sim.legsEff)*Math.min(1,h/25);
       const c=sim.calc();
-      const hrT=Math.max(55,Math.min(150,P.hr0+0.9*(70-c.pam)+(P.temp-37)*6+c.ne*10));
+      const hrT=Math.max(55,Math.min(150,P.hr0+0.9*(70-c.pam)+(P.temp-37)*6+c.ne*10+c.dob*1.2+c.epi*40));
       sim.hr+=(hrT-sim.hr)*Math.min(1,h/30);
-      const lt=1+6*c.def;sim.lac+=(lt-sim.lac)*h/(lt>sim.lac?1500:2400);
+      const lt=1+6*c.def+c.epi*5+P.lacAdd;sim.lac+=(lt-sim.lac)*h/(lt>sim.lac?1500:2400);
     }
   };
   sim.derived=function(){const c=sim.calc();return Object.assign(c,{lac:sim.lac,fluids:sim.fluids,t:sim.t});};
   sim.disp=function(c){const f=sim.line.fault;let s=c.pas,d=c.pad,m=c.pam;
-    if(f==='over'){s=m+(c.pas-m)*0.5;d=m-(m-c.pad)*0.5;}else if(f==='under'){s=c.pas+0.3*c.pp;d=c.pad-0.06*c.pp;}else if(f==='low'){s+=15;d+=15;m+=15;}
+    if(f==='over'){s=m+(c.pas-m)*0.5;d=m-(m-c.pad)*0.5;}else if(f==='under'){s=c.pas+0.3*c.pp;d=c.pad-0.06*c.pp;}else if(f==='low'){s+=15;d+=15;m+=15;}else if(f==='rad'){s-=22;d-=8;m-=13;}
     return {pas:s,pad:d,pam:m};};
   sim.bolus=function(st){sim.inf+=250;sim.lastAct=sim.t;};
   return sim;
@@ -450,32 +525,36 @@ function makeHemo(P0,S0){
 // ---------- interface ----------
 const fmH=(x,d=0)=>x==null||isNaN(x)?'—':(+x).toFixed(d).replace('.',',');
 function mountVent(root,ex,opt){
-  if(!document.getElementById('hemoCss')){const s=document.createElement('style');s.id='hemoCss';s.textContent=`.hlog{margin-top:8px;font-size:14.5px;color:#d6e2e5;max-height:260px;overflow:auto}.hlog p{margin:4px 0;padding:6px 8px;background:var(--panel);border-radius:8px}.hlog p:first-child{border:1px solid var(--line)}.hlog .ttag{color:var(--mut);font-size:13px;margin-right:6px}.tbtn{width:100%;min-height:42px;margin-bottom:6px;font-size:15px}.tbtn.on{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}.hsum{font-size:14px;margin-top:8px}.hclock{font:600 18px "Barlow Condensed",sans-serif;color:var(--q);margin-bottom:6px}`;document.head.appendChild(s);}
+  if(!document.getElementById('hemoCss')){const s=document.createElement('style');s.id='hemoCss';s.textContent=`.hlog{margin-top:8px;font-size:14.5px;color:#d6e2e5;max-height:260px;overflow:auto}.hlog p{margin:4px 0;padding:6px 8px;background:var(--panel);border-radius:8px}.hlog p:first-child{border:1px solid var(--line)}.hlog .ttag{color:var(--mut);font-size:13px;margin-right:6px}.tbtn{width:100%;min-height:42px;margin-bottom:6px;font-size:15px}.tbtn.on{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}.hsum{font-size:14px;margin-top:8px}\.step{font-weight:600;color:var(--q);margin:4px 0 6px}.vbtns button:disabled,.tbtn:disabled{opacity:.45}.hclock{font:600 18px "Barlow Condensed",sans-serif;color:var(--q);margin-bottom:6px}`;document.head.appendChild(s);}
   const sim=makeHemo(ex.P,ex.S),P=sim.P,S=sim.S,exam=!!opt.exam,lock=!!ex.lock;
   const tools=ex.tools||['echo','exam','lac','plr','fluid','ne','wait'],has=k=>tools.includes(k);
-  const st={validated:false,dxOk:false,actOk:false,dxTried:0,actTried:0,echo:[],exam:0,lacN:0,plr:null,plrN:0,bol:[],neMax:0};
+  const gated=()=>!!ex.look&&!st.lookDone;const st={validated:false,dxOk:false,actOk:false,dxTried:0,actTried:0,echo:[],exam:0,lacN:0,plr:null,plrN:0,bol:[],neMax:0};
   root.innerHTML=`<div class="excard"><div class="exhead"><span class="tag">${DEV.tab}</span><h3>${ex.title}</h3></div>
   <p>${ex.ctx}</p><p class="task"><b>Objectif.</b> ${ex.task}</p></div>
   <div class="vent"><div class="vscreen"><div class="alarms"></div><canvas class="vcv" width="760" height="300"></canvas><div class="vvals"></div>
-    <div class="vbtns">${has('echo')?'<button data-a="echo">Échographie : mesurer l\'ITV</button>':''}${has('exam')?'<button data-a="exam">Examen clinique</button>':''}${has('plrAuto')?'<button data-a="plrAuto">Lever de jambes passif (test complet)</button>':''}${has('lac')?'<button data-a="lac">Lactate artériel</button>':''}${has('line')?'<button data-a="flush">Test de purge rapide</button><button data-a="cuff">Pression au brassard</button>':''}<button data-a="frz" class="frz">Figer les courbes</button></div>
+    <div class="vbtns">${has('echo')?'<button data-a="echo">Échographie : mesurer l\'ITV</button>':''}${has('exam')?'<button data-a="exam">Examen clinique</button>':''}${has('plrAuto')?'<button data-a="plrAuto">Tester la précharge-dépendance (lever de jambes + ITV)</button>':''}${has('lac')?'<button data-a="lac">Lactate artériel</button>':''}${has('thermo')?'<button data-a="thermo">Thermodilution transpulmonaire</button>':''}${has('gaz')?'<button data-a="gaz">Gaz du sang veineux central</button>':''}${has('fem')?'<button data-a="fem">Pression fémorale</button>':''}${has('line')?'<button data-a="flush">Test de purge rapide</button><button data-a="cuff">Pression au brassard</button>':''}<button data-a="frz" class="frz">Figer les courbes</button></div>
     <div class="hlog"></div></div>
   <div class="vset"><div class="hclock"></div><div class="sethead">${ex.setTitle||'Traitements'}${lock&&!ex.setTitle?' <span class="mut">(observation seule)</span>':''}</div><div class="ctls"></div><div class="hsum mut"></div></div></div>
-  ${ex.diag?'<div class="diag"></div>':''}
+  ${ex.look?'<div class="look diag"><p class="step">Étape 1 · Regardez la courbe et répondez avant toute mesure.</p></div>':''}${ex.diag?`<div class="diag dmain"${ex.look?' hidden':''}>${ex.look?'<p class="step">Étape 3 · Décidez.</p>':''}</div>`:''}
   <div class="exfoot"><button class="primary val">${exam?'Valider cette épreuve (une seule fois)':'Vérifier'}</button><div class="res"></div></div>`;
   const $=s=>root.querySelector(s);
   const narrow=root.clientWidth<600,cv=$('.vcv');if(narrow){cv.width=420;cv.height=300;}
   const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,X0=34,WIN=narrow?4:6;
-  const buf=new Array(W-X0).fill(null);let filt=60,flushT=null,xPrev=-1,last=performance.now(),frozen=false,lastV=0,rt=0,ph=0,rr=60/sim.hr;
+  const buf=new Array(W-X0).fill(null);let par=true,filt=60,flushT=null,xPrev=-1,last=performance.now(),frozen=false,lastV=0,rt=0,ph=0,rr=60/sim.hr;
   const stamp=()=>`<span class="ttag">T + ${Math.floor(sim.t/60)} min</span>`;
   const log=h=>{const p=document.createElement('p');p.innerHTML=stamp()+h;$('.hlog').prepend(p);};
   const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
   function wave(c){ // échantillon temps réel
     const f=ph,ecg=(P.af?0.05*Math.sin(rt*41)+0.04*Math.sin(rt*57):0.15*g(f,0.1,0.02))+1.0*g(f,0.2,0.008)-0.25*g(f,0.215,0.008)+0.3*g(f,0.45,0.04);
-    const x=(f-0.24+1)%1,sh=x<0.12?Math.sin(x/0.12*Math.PI/2):Math.exp(-(x-0.12)*3.2)+0.12*g(x,0.32,0.02);
+    const x=(f-0.24+1)%1,sh=beatShape(x,beatParams(c,P.wave));
     const resp=c.ppv!=null?1+c.ppv/200*Math.sin(2*Math.PI*rt/4):1;
-    let pa=c.pad-c.pp*0.05+c.pp*resp*sh;const lf=sim.line.fault;
+    const w=P.wave;let shp=sh;
+    if(w==='alt')shp*=par?1:0.5;
+    if(w==='pp')shp*=1-0.6*(0.5+0.5*Math.sin(2*Math.PI*rt/4));
+    let pa=c.pad+c.pp*resp*shp;const lf=sim.line.fault;
+    if(w==='iabp')pa+=c.pp*1.0*g(x,0.42,0.055)-c.pp*0.25*g(x,0.96,0.03);
     if(lf==='under')pa+=0.32*c.pp*Math.exp(-x*9)*Math.sin(x*2*Math.PI*7)*(x<0.12?x/0.12:1);
-    if(lf==='low')pa+=15;
+    if(lf==='low')pa+=15;if(lf==='rad')pa-=8+14*shp;
     if(lf==='over'){filt+=(pa-filt)*0.06;pa=c.pam+(filt-c.pam)*1.25;}else filt=pa;
     if(flushT!=null){const t=rt-flushT;if(t<0.45)pa=155;else if(t<2){const u=t-0.45,A=155-pa;
       pa+=lf==='over'?A*Math.exp(-u/0.18):(lf==='under'?55:-50)*Math.exp(-u/(lf==='under'?0.22:0.05))*Math.sin(2*Math.PI*7*u+(lf==='under'?Math.PI/2:0));}else flushT=null;}
@@ -486,16 +565,16 @@ function mountVent(root,ex,opt){
     if(!root.isConnected)return;
     const dt=Math.min(0.1,(now-last)/1000);last=now;
     if(!frozen){sim.step(dt*SPD);const c=sim.calc();const n=Math.max(1,Math.round(dt/0.004)),h=dt/n;
-      for(let i=0;i<n;i++){rt+=h;ph+=h/rr;if(ph>=1){ph-=1;rr=60/sim.hr*(P.af?0.7+Math.random()*0.6:1);}
+      for(let i=0;i<n;i++){rt+=h;ph+=h/rr;if(ph>=1){ph-=1;par=!par;rr=60/sim.hr*(P.af?0.7+Math.random()*0.6:1);}
         const x=Math.floor(((rt%WIN)/WIN)*buf.length);buf[x]=wave(c);if(x!==xPrev){for(let k=1;k<=12;k++)buf[(x+k)%buf.length]=null;xPrev=x;}}}
     draw();if(now-lastV>400){lastV=now;values();}
     requestAnimationFrame(tick);
   }
   function draw(){
     ctx.clearRect(0,0,W,H);ctx.font='12px Barlow,sans-serif';
-    const hE=H*0.28,hA=H*0.5,hS=H-hE-hA,pmax=160;
-    const yE=v=>hE*0.62-v*hE*0.45,yA=p=>hE+hA-6-(p/pmax)*(hA-16),yS=v=>hE+hA+hS-6-v*(hS-20);
-    ctx.strokeStyle='rgba(147,168,175,.12)';ctx.lineWidth=1;[40,80,120,160].forEach(p=>{ctx.beginPath();ctx.moveTo(X0,yA(p));ctx.lineTo(W,yA(p));ctx.stroke();ctx.fillStyle='#93a8af';ctx.fillText(p,2,yA(p)+4);});
+    const hE=H*0.24,hA=H*0.56,hS=H-hE-hA,pmin=20,pmax=145;
+    const yE=v=>hE*0.62-v*hE*0.45,yA=p=>hE+hA-6-((Math.min(pmax,Math.max(pmin,p))-pmin)/(pmax-pmin))*(hA-16),yS=v=>hE+hA+hS-6-v*(hS-20);
+    ctx.strokeStyle='rgba(147,168,175,.12)';ctx.lineWidth=1;[40,80,120].forEach(p=>{ctx.beginPath();ctx.moveTo(X0,yA(p));ctx.lineTo(W,yA(p));ctx.stroke();ctx.fillStyle='#93a8af';ctx.fillText(p,2,yA(p)+4);});
     ctx.strokeStyle='rgba(255,90,78,.5)';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X0,yA(65));ctx.lineTo(W,yA(65));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,90,78,.8)';ctx.fillText('65',2,yA(65)+4);
     ctx.fillStyle='#5fe0a6';ctx.fillText(P.af?'ECG II (FA)':'ECG II',X0+4,13);ctx.fillStyle='#ff6b5e';ctx.fillText('PA (mmHg)',X0+4,hE+13);ctx.fillStyle='#4fd8ea';ctx.fillText('Pléthysmographie',X0+4,hE+hA+13);
     const tr=(i,f,col)=>{ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();let pen=false;for(let x=0;x<buf.length;x++){const s=buf[x];if(!s){pen=false;continue;}const y=f(s[i]);if(!pen){ctx.moveTo(X0+x,y);pen=true;}else ctx.lineTo(X0+x,y);}ctx.stroke();};
@@ -505,32 +584,34 @@ function mountVent(root,ex,opt){
   function values(){
     const c=Object.assign(sim.derived(),sim.disp(sim.derived())),cell=(l,v,u,k)=>`<div${k?` class="${k}"`:''}><small>${l}</small>${v}<em>${u}</em></div>`;
     $('.vvals').innerHTML=cell('FC',fmH(c.hr),'/min','s')+cell('PA (mmHg)',fmH(c.pas)+'/'+fmH(c.pad),'','r')+cell('PAM',fmH(c.pam),'mmHg','r')+cell('SpO₂',fmH(c.spo2),'%','q')
-      +(P.cvc?cell('PVC',fmH(c.pvc),'mmHg','v'):'')+(P.ppv?cell('VPP',P.vent&&!P.af?fmH(c.ppv):fmH(ex.ppvShown??17),'%','p'):'')+cell('Temp.',fmH(P.temp,1),'°C','');
+      +(P.cvc?cell('PVC',fmH(c.pvc),'mmHg','v'):'')+(P.ppv?cell('VPP',ex.ppvShown!=null?fmH(ex.ppvShown):P.vent&&!P.af?fmH(c.ppv):'—','%','p'):'')+(P.coMon?cell('IC',fmH(c.ci,1),'L/min/m²','q'):'')+(P.wave==='iabp'?cell('Augm. diast.',fmH(c.pad+c.pp*0.9),'mmHg','r'):'')+cell('Temp.',fmH(P.temp,1),'°C','');
     const al=[];if(c.pam<65)al.push('PAM basse');if(c.spo2<90)al.push('SpO₂ basse');if(c.hr>130)al.push('Tachycardie');
     $('.alarms').innerHTML=al.map(a=>`<span>${a}</span>`).join('');
     $('.hclock').textContent=`T + ${Math.floor(sim.t/60)} min`;
-    $('.hsum').innerHTML=`Remplissage reçu ici : ${Math.round(sim.fluids)} mL${sim.inf>0?` (bolus en cours : ${Math.round(sim.inf)} mL restants)`:''}<br>Noradrénaline : ${fmH(S.ne,2)} µg/kg/min (base)${Math.abs(sim.neEff-S.ne)>0.02?' · effet en cours d\'installation':''}<br>Position : ${S.legs?'jambes levées, tronc à plat':'demi-assis à 45°'}`;
+    $('.hsum').innerHTML=`Remplissage reçu ici : ${Math.round(sim.fluids)} mL${sim.inf>0?` (bolus en cours : ${Math.round(sim.inf)} mL restants)`:''}<br>Noradrénaline : ${fmH(S.ne,2)} µg/kg/min (base)${S.dobu?` · dobutamine ${fmH(S.dobu,1)} µg/kg/min`:''}${S.epi?` · adrénaline ${fmH(S.epi,2)} µg/kg/min`:''}${S.avp?` · vasopressine ${fmH(S.avp,2)} U/min`:''}${S.hc?' · hydrocortisone':''}${Math.abs(sim.neEff-S.ne)>0.02?' · effet en cours d\'installation':''}<br>Position : ${S.legs?'jambes levées, tronc à plat':'demi-assis à 45°'}`;
   }
   function ctls(){
-    const b=$('.ctls'),dis=lock?'disabled':'';
+    const b=$('.ctls'),dis=(lock||gated())?'disabled':'';
     b.innerHTML=(has('ne')?`<div class="stp" data-k="ne"><span class="sl">NAD</span><button data-d="-1" ${dis} aria-label="Diminuer la noradrénaline">−</button><output>${fmH(S.ne,2)}</output><button data-d="1" ${dis} aria-label="Augmenter la noradrénaline">+</button></div><p class="mut small" style="margin:0 0 8px">Noradrénaline en µg/kg/min de base, pas de 0,05</p>`:'')
+      +[['dobu','DOBU','dobutamine',2.5,20,'µg/kg/min, pas de 2,5',1],['epi','ADR','adrénaline',0.05,1,'µg/kg/min, pas de 0,05',2],['avp','AVP','vasopressine',0.01,0.04,'U/min, pas de 0,01',2]].filter(d=>has(d[0])).map(d=>`<div class="stp" data-k="${d[0]}" data-s="${d[3]}" data-m="${d[4]}"><span class="sl">${d[1]}</span><button data-d="-1" ${dis} aria-label="Diminuer la ${d[2]}">−</button><output>${fmH(S[d[0]],d[6])}</output><button data-d="1" ${dis} aria-label="Augmenter la ${d[2]}">+</button></div><p class="mut small" style="margin:0 0 8px">${d[2][0].toUpperCase()+d[2].slice(1)} en ${d[5]}</p>`).join('')
+      +(has('hc')?`<button class="tbtn ${S.hc?'on':''}" data-t="hc" ${dis}>${S.hc?'Hydrocortisone 200 mg/j débutée':'Débuter l\'hydrocortisone 200 mg/j'}</button>`:'')
       +(has('fluid')?`<button class="tbtn" data-t="bol" ${dis}>Bolus de 250 mL de cristalloïde balancé</button>`:'')
       +(has('plr')?`<button class="tbtn ${S.legs?'on':''}" data-t="plr" ${dis}>${S.legs?'Remettre en position demi-assise':'Lever de jambes passif'}</button>`:'')
-      +(has('line')?`<button class="tbtn" data-t="purge">Purger la ligne (bulle, caillot), vérifier la poche à 300 mmHg</button><button class="tbtn" data-t="tube">Raccourcir la ligne : tubulure courte et rigide</button><button class="tbtn" data-t="level">Replacer le capteur au niveau de l'oreillette droite</button><button class="tbtn" data-t="zero">Refaire le zéro</button>`:'')+(has('wait')?`<button class="tbtn" data-t="wait">Avancer de 10 minutes</button>`:'');
-    b.querySelectorAll('.stp button').forEach(x=>x.onclick=()=>{if(st.validated&&exam)return;S.ne=Math.max(0,Math.min(2,+(S.ne+0.05*x.dataset.d).toFixed(2)));st.neMax=Math.max(st.neMax,S.ne);sim.lastAct=sim.t;ctls();values();});
+      +(has('line')?`<button class="tbtn" data-t="purge">Purger la ligne (bulle, caillot), vérifier la poche à 300 mmHg</button><button class="tbtn" data-t="tube">Raccourcir la ligne : tubulure courte et rigide</button><button class="tbtn" data-t="level">Replacer le capteur au niveau de l'oreillette droite</button><button class="tbtn" data-t="zero">Refaire le zéro</button>`:'')+(has('wait')?`<button class="tbtn" data-t="wait">Avancer de 10 minutes</button>`:'')+(has('wait1h')?`<button class="tbtn" data-t="wait1h">Avancer d'une heure</button>`:'');
+    b.querySelectorAll('.stp button').forEach(x=>x.onclick=()=>{if(st.validated&&exam)return;const p=x.parentNode,k=p.dataset.k;if(k==='ne'){S.ne=Math.max(0,Math.min(2,+(S.ne+0.05*x.dataset.d).toFixed(2)));st.neMax=Math.max(st.neMax,S.ne);}else{S[k]=Math.max(0,Math.min(+p.dataset.m,+(S[k]+(+p.dataset.s)*x.dataset.d).toFixed(3)));st[k+'Max']=Math.max(st[k+'Max']||0,S[k]);}sim.lastAct=sim.t;ctls();values();});
     b.querySelectorAll('.tbtn').forEach(x=>x.onclick=()=>{if(st.validated&&exam)return;const t=x.dataset.t;
       const fx={purge:'over',tube:'under',level:'low'};
       if(t in fx||t==='zero'){st.lineActs=(st.lineActs||0)+1;if(sim.line.fault&&fx[t]===sim.line.fault){sim.line.fault=null;st.fixed=true;log({purge:'Ligne purgée : une petite bulle chassée, poche regonflée. La courbe retrouve son incisure dicrote.',tube:'Prolongateur retiré, tubulure courte et rigide : les oscillations disparaissent.',level:"Capteur remonté au niveau de l'oreillette droite et zéro refait : les valeurs baissent de 15 mmHg."}[t]);}
         else{st.wrongFix=(st.wrongFix||0)+1;log(t==='zero'?"Zéro refait à l'air : les valeurs ne changent pas.":'Action faite : la courbe ne change pas.');}values();return;}
       if(t==='bol'){const lb=st.bol.length?st.bol[st.bol.length-1].t:-1e9,tested=st.plr&&st.plr.t>lb?(st.plr.pos?'pos':'neg'):'none';st.bol.push({t:sim.t,tested});sim.bolus();log(`Bolus de 250 mL de cristalloïde balancé débuté (sur 10 minutes)${tested==='none'?', sans test de précharge-dépendance depuis le dernier bolus':tested==='neg'?', alors que le dernier test était négatif':''}.`);}
       else if(t==='plr'){S.legs=!S.legs;log(S.legs?'Lever de jambes passif : tronc mis à plat, jambes levées à 45°. L\'effet maximal survient en 30 à 90 secondes.':'Retour en position demi-assise.');}
-      else if(t==='wait'){frozen=false;sim.step(600);log('10 minutes plus tard.');}
+      else if(t==='wait'){frozen=false;sim.step(600);log('10 minutes plus tard.');}else if(t==='wait1h'){frozen=false;sim.step(3600);log('Une heure plus tard.');}else if(t==='hc'){if(!S.hc){S.hc=true;sim.hcT=sim.t;log('Hydrocortisone 200 mg/j débutée (50 mg toutes les 6 heures). Son effet sur la réponse aux vasopresseurs s\'installe en quelques heures.');}}
       ctls();values();});
   }
   function echo(){
     const c=sim.calc(),legsUp=S.legs&&sim.legsEff>0.85,trans=S.legs&&!legsUp;
-    const vg=c.contr<0.7?`altérée, FEVG estimée à ${Math.round(60*c.contr/5)*5} %`:sim.Vs<560&&c.contr>=1?'hyperkinétique, petite cavité (contact des parois en fin de systole)':'contraction normale';
-    const vd=P.obs>0.3?'Collapsus diastolique de l\'OD et du VD':P.rvDil?'VD dilaté, septum paradoxal':'VD non dilaté';
+    const vg=P.rv&&c.contr>=0.7?'contraction normale, petite cavité comprimée par le VD':c.contr<0.7?`altérée, FEVG estimée à ${Math.round(60*c.contr/5)*5} %`:sim.Vs<560&&c.contr>=1?'hyperkinétique, petite cavité (contact des parois en fin de systole)':'contraction normale';
+    const vd=P.obs>0.3?'Collapsus diastolique de l\'OD et du VD':(P.rvDil||P.rv)?`VD dilaté (VD/VG ${fmH(P.rv?Math.min(1.6,1.0+Math.max(0,c.vol-P.rvThr)/800+0.15):1.1,1)}), septum paradoxal, TAPSE 12 mm`:'VD non dilaté';
     const peri=P.obs>0.3?'épanchement péricardique circonférentiel abondant':'péricarde sec';
     const dv=Math.round(Math.min(27,8+c.pvc*1.0)),vci=`VCI ${dv} mm, ${c.pvc<7?'variabilité respiratoire marquée':c.pvc<12?'variabilité modérée':'sans variabilité'}`;
     const bl=(c.pr>P.wet||P.blines||sim.leaked>500)?'lignes B bilatérales':'profil A, sans lignes B';
@@ -545,19 +626,25 @@ function mountVent(root,ex,opt){
   function examen(){const c=sim.calc();st.exam++;const cold=c.trc>3.2;
     log(`<b>Examen</b> : temps de recoloration cutanée <b>${fmH(c.trc)} s</b>, score de marbrures ${c.mottle}${c.mottle?' ('+['','petite zone au centre des genoux','zone de la taille d\'une pièce au genou','jusqu\'au bord supérieur de la rotule','jusqu\'au milieu de la cuisse','jusqu\'au pli de l\'aine'][c.mottle]+')':''}, extrémités ${cold?'froides':'chaudes'}. ${c.pam<55?'Patient confus. ':'Conscience normale. '}Diurèse de la dernière heure : ${fmH(c.uo)} mL.${P.examAdd?' '+P.examAdd:''}`);}
   root.querySelectorAll('.vbtns button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
-    if(a==='flush'){flushT=rt;st.flush=(st.flush||0)+1;log('<b>Test de purge rapide</b> : regardez la courbe juste après le créneau (figez-la si besoin).');}else if(a==='cuff'){const c=sim.calc(),e=()=>Math.round(Math.random()*4-2);st.cuff=(st.cuff||0)+1;log(`<b>Pression au brassard</b> : ${fmH(c.pas+e())}/${fmH(c.pad+e())} mmHg, PAM ${fmH(c.pam+e())} mmHg.`);}else if(a==='plrAuto'){if(st.plrBusy)return;st.plrBusy=true;b.disabled=true;echo();S.legs=true;log('Lever de jambes passif : tronc à plat, jambes levées à 45°…');setTimeout(()=>{sim.step(90);echo();S.legs=false;sim.step(30);st.plrBusy=false;b.disabled=false;values();},2500);}else if(a==='echo')echo();else if(a==='exam')examen();else if(a==='lac'){st.lacN++;log(`<b>Lactate artériel</b> : ${fmH(sim.lac,1)} mmol/L.`);}
+    if(a==='fem'){const c=sim.calc();st.fem=(st.fem||0)+1;log(`<b>Pression artérielle fémorale</b> : ${fmH(c.pas)}/${fmH(c.pad)} mmHg, PAM <b>${fmH(c.pam)} mmHg</b>.`);}else if(a==='thermo'){const c=sim.calc();st.thermo=(st.thermo||0)+1;log(`<b>Thermodilution transpulmonaire</b> : IC <b>${fmH(c.ci,1)} L/min/m²</b>, VES indexé ${fmH(c.svi)} mL/m², volume télédiastolique global indexé <b>${fmH(c.gedi)} mL/m²</b>, eau pulmonaire extravasculaire indexée <b>${fmH(c.evlwi)} mL/kg</b>, indice de perméabilité vasculaire pulmonaire ${fmH(c.pvpi,1)}.`);}
+    else if(a==='gaz'){const c=sim.calc();st.gaz=(st.gaz||0)+1;log(`<b>Gaz du sang veineux central</b> : ScvO₂ <b>${fmH(c.scvo2)} %</b>, écart veino-artériel de CO₂ <b>${fmH(c.dpco2,1)} mmHg</b>, lactate ${fmH(sim.lac,1)} mmol/L.`);}
+    else if(a==='flush'){flushT=rt;st.flush=(st.flush||0)+1;log('<b>Test de purge rapide</b> : regardez la courbe juste après le créneau (figez-la si besoin).');}else if(a==='cuff'){const c=sim.calc(),e=()=>Math.round(Math.random()*4-2);st.cuff=(st.cuff||0)+1;log(`<b>Pression au brassard</b> : ${fmH(c.pas+e())}/${fmH(c.pad+e())} mmHg, PAM ${fmH(c.pam+e())} mmHg.`);}else if(a==='plrAuto'){if(st.plrBusy)return;st.plrBusy=true;b.disabled=true;echo();S.legs=true;log('Lever de jambes passif : tronc à plat, jambes levées à 45°…');setTimeout(()=>{sim.step(90);echo();S.legs=false;sim.step(30);st.plrBusy=false;b.disabled=false;values();},2500);}else if(a==='echo')echo();else if(a==='exam')examen();else if(a==='lac'){st.lacN++;log(`<b>Lactate artériel</b> : ${fmH(sim.lac,1)} mmol/L.`);}
     else{frozen=!frozen;b.textContent=frozen?'Reprendre le défilement':'Figer les courbes';last=performance.now();}});
-  if(ex.diag){const D=ex.diag,box=$('.diag'),ask=(key,okKey,title,opts,after)=>{
+  const ask=(box,key,okKey,title,opts,why,hint,after,onOk)=>{
       const div=document.createElement('div');div.className='dq';div.innerHTML=`<p class="dqt">${title}</p><div class="choices"></div><div class="fb"></div>`;box.appendChild(div);
       shuffle(opts.slice()).forEach(o=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>{
         if(st[okKey]||(exam&&div.dataset.done))return;st[key]++;div.dataset.done=1;b.classList.add(o[1]?'ok':'ko');
-        if(o[1]){st[okKey]=true;if(D.after&&key==='dxTried')D.after(sim,log,st);if(!exam)div.querySelector('.fb').innerHTML='<span class="ok-t">Oui.</span> '+((key==='actTried'&&D.why2)||D.why||'');after&&after();}
-        else if(!exam){div.querySelector('.fb').innerHTML=`<span class="ko-t">Non.</span> ${(key==='actTried'&&D.hint2)||D.hint||''}`;delete div.dataset.done;}
+        if(o[1]){st[okKey]=true;onOk&&onOk();if(!exam)div.querySelector('.fb').innerHTML='<span class="ok-t">Oui.</span> '+(why||'');after&&after();}
+        else if(!exam){div.querySelector('.fb').innerHTML=`<span class="ko-t">Non.</span> ${hint||''}`;delete div.dataset.done;}
         else after&&after();};div.querySelector('.choices').appendChild(b);});};
-    ask('dxTried','dxOk',D.q1,D.dx,D.act?()=>ask('actTried','actOk',D.q2,D.act,null):null);}
+  const startDiag=()=>{if(!ex.diag)return;const D=ex.diag,box=$('.dmain');box.hidden=false;
+    ask(box,'dxTried','dxOk',D.q1,D.dx,D.why,D.hint,D.act?()=>ask(box,'actTried','actOk',D.q2,D.act,D.why2,D.hint2,null):null,D.after?()=>D.after(sim,log,st):null);};
+  if(ex.look){const L=ex.look;ask($('.look'),'lookTried','lookOk',L.q||'Que montre la courbe de pression ?',L.o,L.why,L.hint||"Regardez la montée systolique, la pression pulsée, la diastolique, l'incisure et les variations d'un battement à l'autre.",()=>{st.lookDone=true;
+      const p=document.createElement('p');p.className='step';p.textContent=ex.step2||'Étape 2 · Confirmez par les mesures (boutons sous le moniteur maintenant actifs).';$('.look').appendChild(p);gate();ctls();startDiag();});}
+  else startDiag();
   $('.val').onclick=()=>{
     if(exam&&st.validated)return;
-    const m=sim.derived();let c=ex.check(S,m,st,sim);
+    const m=sim.derived();let c=ex.check(S,m,st,sim);if(ex.look)c=[{label:'Aspect de la courbe identifié',ok:!!st.lookOk}].concat(c);
     if(!lock&&!ex.noWait){if(S.legs)c=[{label:'Remettez le patient en position demi-assise avant de juger',ok:false}].concat(c);else if(sim.inf>0)c=[{label:'Un bolus est en cours : attendez la fin du remplissage',ok:false}].concat(c);
       else if(sim.t-sim.lastAct<300)c=[{label:'Laissez passer au moins 5 minutes après la dernière action (bouton « Avancer de 10 minutes »)',ok:false}].concat(c);}
     const ok=c.every(x=>x.ok);
@@ -565,7 +652,8 @@ function mountVent(root,ex,opt){
     $('.res').innerHTML=`<ul class="crit">${c.map(x=>`<li class="${x.ok?'ok':'ko'}">${x.ok?'✓':'✗'} ${x.label}</li>`).join('')}</ul>`+(ok?`<div class="debrief"><b>Objectif atteint.</b> ${typeof ex.debrief==='function'?ex.debrief(m,st):ex.debrief}</div>`:'<p class="mut">Ajustez puis vérifiez à nouveau.</p>');
     if(ok)opt.onDone(true,c,ex);
   };
-  sim.step(60);ctls();values();if(ex.intro)log(ex.intro);requestAnimationFrame(t=>{last=t;tick(t);});
+  function gate(){root.querySelectorAll('.vbtns button:not(.frz)').forEach(b=>{b.disabled=gated();b.title=gated()?'Répondez d\'abord à la question sur la courbe':'';});}
+  sim.step(60);gate();ctls();values();if(ex.intro)log(ex.intro);requestAnimationFrame(t=>{last=t;tick(t);});
 }
 
 const DEV=Object.assign({tab:'Au respirateur',how:"Un patient à régler : le respirateur vérifie si l'objectif est atteint.",ex:"l'exercice au respirateur",ep:'épreuve au respirateur',eps:'épreuves au respirateur',link:'../../ventilation/',linkTxt:'ouvrir le simulateur de ventilation complet'},(typeof MOD!=='undefined'&&MOD.dev)||{});
@@ -629,7 +717,7 @@ function chapter(i,step){
   const tab=(k,l,y)=>`<a href="#${c.id}/${k}" class="${step===k?'on':''}">${y?'✓ ':''}${l}</a>`;
   V.innerHTML=`<p class="kick">Chapitre ${i+1} sur ${CH.length}</p><h1>${c.t}</h1><nav class="ctabs">${tab('cours','Cours',p.read)}${tab('ex',DEV.tab,p.sim)}${tab('quiz','Quiz',p.quiz>=QUIZ_PASS)}</nav><div id="cbody"></div>`;
   const B=document.getElementById('cbody');
-  if(step==='cours'){B.innerHTML=`<article class="cours">${c.html}</article><button class="primary" id="bRead">J'ai lu : passer à l'exercice</button>`;
+  if(step==='cours'){const rf=c.refs&&c.refs.length?c.refs:MOD.refs;B.innerHTML=`<article class="cours">${c.html}<section class="crefs"><h4>Références</h4>${c.refs&&c.refs.length?'':'<p class="mut">Références du module :</p>'}<ol>${rf.map(r=>`<li>${r}</li>`).join('')}</ol></section></article><button class="primary" id="bRead">J'ai lu : passer à l'exercice</button>`;
     document.getElementById('bRead').onclick=()=>{p.read=true;save();go(c.id+'/ex');};}
   else if(step==='ex'){B.innerHTML=`<div id="vent"></div><p class="mut small">Pour aller plus loin en dehors du parcours : <a href="${DEV.link}">${DEV.linkTxt}</a>.</p><div id="next"></div>`;
     const ex0=EX[c.id](false),list=Array.isArray(ex0)?ex0:[ex0];let n=0;

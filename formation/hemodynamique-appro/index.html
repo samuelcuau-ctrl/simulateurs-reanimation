@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hémodynamique · niveau Approfondissement — Formation SIM-ICU</title>
+<link rel="manifest" href="../../manifest.webmanifest"><link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><meta name="theme-color" content="#0b1215">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1215;--panel:#111b1f;--panel2:#16242a;--line:#243840;--ink:#e9f1f3;--mut:#93a8af;--p:#ffc53d;--q:#4fd8ea;--v:#b4a0ff;--red:#ff5a4e;--ok:#5fe0a6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--q)}
+.top{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:8px 14px;background:#070c0e;border-bottom:1px solid var(--line);font:500 15px/1.2 system-ui,sans-serif}
+.top a{color:var(--ink);text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+.top a+a{color:var(--mut)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px max(3vw,14px) 60px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
+aside{position:sticky;top:64px;align-self:start}
+.pbar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}.pbar span{display:block;height:100%;background:var(--ok)}
+.pbar.thin{height:4px;margin:6px 0 16px}
+.small{font-size:14px}.mut{color:var(--mut)}
+.toc{list-style:none;padding:0;margin:12px 0;display:grid;gap:2px}
+.toc a{display:block;padding:8px 10px 8px 30px;border-radius:8px;color:var(--ink);text-decoration:none;position:relative}
+.toc a::before{content:"";position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:2px solid var(--mut)}
+.toc .done a::before{background:var(--ok);border-color:var(--ok)}
+.toc .open a::before{border-color:var(--q)}
+.toc .lock a{color:var(--mut);pointer-events:none}.toc .lock a::before{border-style:dotted}
+.toc .cur a{background:var(--panel2)}
+h1{font:600 clamp(30px,3.6vw,42px)/1.08 "Barlow Condensed",sans-serif;margin:0 0 10px}
+h2{font:600 24px/1.15 "Barlow Condensed",sans-serif;margin:26px 0 12px}
+h3{font:600 21px/1.15 "Barlow Condensed",sans-serif;margin:0}
+h4{font:600 19px/1.2 "Barlow Condensed",sans-serif;margin:18px 0 6px;color:var(--p)}
+.lvl{font-size:.55em;vertical-align:middle;padding:3px 10px;border-radius:999px;border:1px solid var(--q);color:var(--q);margin-left:6px}
+.lede{color:var(--mut);font-size:17px;max-width:68ch}
+.kick{color:var(--q);font-weight:600;margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+button,.btn{font:500 15px Barlow,sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{border-color:#3b5862}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}
+.primary:hover{background:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--q);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.howto div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.howto b{display:block;font:600 19px "Barlow Condensed",sans-serif}.howto span{color:var(--mut);font-size:15px}
+.chlist{display:grid;gap:8px}
+.chcard{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+a.chcard[href]:hover{border-color:#3b5862}
+.chcard.locked{opacity:.55}
+.chcard .num{font:600 26px "Barlow Condensed",sans-serif;color:var(--q);text-align:center}
+.chcard small{display:block;color:var(--mut);font-size:14px}
+.chcard .st{font-size:14px;color:var(--mut);white-space:nowrap}
+.steps3{display:flex;gap:4px}.steps3 i{font-style:normal;font-size:12.5px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}.steps3 i.y{border-color:var(--ok);color:var(--ok)}
+.refs{margin-top:22px;color:var(--mut);font-size:14px}.refs summary{cursor:pointer;color:var(--ink)}
+.saverow{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:16px;border-top:1px solid var(--line)}.saverow p{flex-basis:100%;margin:0}
+.ctabs{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:12px;margin:10px 0 18px;max-width:560px}
+.ctabs a{flex:1;text-align:center;padding:8px;border-radius:8px;color:var(--mut);text-decoration:none;font-weight:500}.ctabs a.on{background:var(--panel2);color:var(--ink)}
+.cours{max-width:74ch}.cours p,.cours li{color:#d6e2e5}
+.eq{font:600 18px "Barlow Condensed",sans-serif;background:var(--panel);border-left:3px solid var(--p);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0}
+.key{background:rgba(79,216,234,.08);border:1px solid rgba(79,216,234,.35);border-radius:10px;padding:10px 14px;margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 14px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--panel2)}
+.cours+.primary{margin-top:18px}
+/* respirateur */
+.excard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.excard p{margin:8px 0}.task{color:var(--ink)}
+.tag{font-size:12.5px;color:var(--q);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.vent{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px}
+.vscreen,.vset{background:#060b0d;border:1px solid var(--line);border-radius:12px;padding:10px}
+.vcv{width:100%;height:auto;display:block}
+.alarms{display:flex;gap:6px;min-height:26px}.alarms span{background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:2px 10px;border-radius:6px;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.55}}
+.vvals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:6px}
+.vvals div{background:var(--panel);border-radius:8px;padding:6px 8px;font:600 26px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.vvals small{display:block;font:500 12.5px Barlow,sans-serif;color:var(--mut);margin-bottom:3px}.vvals em{font:400 11.5px Barlow,sans-serif;color:var(--mut);margin-left:3px;font-style:normal}
+.vvals .p{color:var(--p)}.vvals .v{color:var(--v)}.vvals .r{color:#ff8a80}
+.modes{display:grid;grid-template-columns:1fr;gap:4px;margin-bottom:8px}.modes button{min-height:36px;font-size:14px}.modes button.on{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}.mname{font-weight:600;color:var(--q);margin:0 0 8px}
+.sbtbox{margin-top:10px}.sbtbox:empty{display:none}.sbtclock{font-size:16px;margin:6px 0}.dec{display:flex;flex-wrap:wrap;gap:8px}.vvals .q{color:var(--q)}.vvals .s{color:var(--ok)}
+.vbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.vbtns button{font-size:14px;padding:6px 12px}
+.gas{margin-top:8px;font-size:15px;color:#d6e2e5}.gas:empty{display:none}
+.sethead{font-weight:600;margin-bottom:8px}
+.stp{display:grid;grid-template-columns:66px 44px minmax(0,1fr) 44px;gap:6px;align-items:center;margin-bottom:6px}
+.stp .sl{font:600 18px "Barlow Condensed",sans-serif;color:var(--p)}.stp output{text-align:center;font:600 21px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.stp button{padding:0;font-size:20px;min-height:40px}
+.derived{font-size:13.5px;margin-top:8px}.pend{font-size:13.5px;color:var(--q);min-height:1em;margin-top:6px}.warn{color:#ffb35c}
+.shape{display:grid;grid-template-columns:52px 1fr 1fr;gap:6px;align-items:center;margin-top:4px}.shape .sl{font:600 18px "Barlow Condensed",sans-serif;color:var(--p)}.shape button{padding:4px 6px;min-height:40px;font-size:14px}.shape button.on{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}
+.inp{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}.inp input,#nm{font:inherit;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:110px;margin-left:6px}#nm{width:260px}
+.diag{margin-top:12px}.dqt{font-weight:600;margin:12px 0 4px}
+.exfoot{margin-top:14px}.crit{list-style:none;padding:0;margin:10px 0}.crit li{padding:3px 0}.crit .ok{color:var(--ok)}.crit .ko{color:#ff9d95}
+.debrief{background:rgba(95,224,166,.08);border:1px solid rgba(95,224,166,.35);border-radius:10px;padding:10px 14px}
+.done .vset button,.done .vbtns button{pointer-events:none;opacity:.5}
+/* quiz */
+.qq{font-size:18px;font-weight:600;margin:6px 0 10px}
+.choices{display:grid;gap:8px}.choices button{text-align:left;justify-content:flex-start;padding:10px 14px}
+.choices button.ok{border-color:var(--ok);background:rgba(95,224,166,.12)}.choices button.ko{border-color:var(--red);background:rgba(255,90,78,.12)}
+.fb p{margin:10px 0 0}.ok-t{color:var(--ok);font-weight:600}.ko-t{color:#ff9d95;font-weight:600}
+.score{display:inline-block;font:600 28px "Barlow Condensed",sans-serif;padding:8px 18px;border-radius:10px;border:1px solid}.score.ok{color:var(--ok)}.score.ko{color:#ff9d95}
+.rules li{margin:4px 0}
+.review{padding-left:20px}.review>li{margin:12px 0;padding:8px 12px;border-left:3px solid var(--line);background:var(--panel);border-radius:0 8px 8px 0}.review>li.ok{border-color:var(--ok)}.review>li.ko{border-color:var(--red)}.review p{margin:4px 0}
+.cert{margin-top:18px;background:#fff;color:#14212a;border-radius:12px;padding:40px 48px;text-align:center;max-width:760px}
+.cert p{margin:8px 0}.cert .mut{color:#5b6d74}.clogo{height:64px;margin-bottom:12px;background:#0b1215;padding:10px 16px;border-radius:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ct{font:600 34px "Barlow Condensed",sans-serif}.cn{font:600 30px "Barlow Condensed",sans-serif;border-bottom:1px solid #9aaab0;display:inline-block;min-width:60%;padding:4px 10px}.cm{font:600 24px "Barlow Condensed",sans-serif;color:#0b6f7d}
+@media print{.top,aside,.noprint{display:none!important}body{background:#fff}.wrap{display:block;padding:0}.cert{margin:0 auto;box-shadow:none}#view>h1{display:none}}
+@media(max-width:960px){.wrap{grid-template-columns:minmax(0,1fr)}aside{position:static}body.inch .toc{display:none}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.vent{grid-template-columns:minmax(0,1fr)}.vvals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.howto,.two{grid-template-columns:minmax(0,1fr)}.chcard{grid-template-columns:36px minmax(0,1fr)}.chcard .steps3,.chcard .st{grid-column:2}.toc{grid-template-columns:minmax(0,1fr)}.cert{padding:24px 18px}}
+.crefs{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.crefs h4{margin:0 0 6px}.crefs ol{padding-left:20px;margin:0}.crefs li{margin:3px 0}
+</style>
+</head>
+<body>
+<nav class="top"><a href="../">← Formation SIM-ICU</a><a href="../../">Simulateurs</a></nav>
+<div class="wrap"><aside id="side"></aside><main id="view"></main></div>
+<script>
+{
+// ===== Contenu : Hémodynamique, niveau Approfondissement =====
+const MOD={id:'hemodynamique-appro',title:'Hémodynamique',level:'Approfondissement',
+ intro:"Pour l'interne de deuxième à quatrième année : interpréter la courbe artérielle, mesurer le débit et l'oxygénation tissulaire quand cela change la décision, conduire un choc septique qui ne répond pas, un choc cardiogénique et une défaillance du ventricule droit.",
+ dev:{tab:'Au lit du patient',how:"Un patient en défaillance circulatoire : vous mesurez, interprétez et traitez ; le moniteur vérifie l'objectif.",ex:"l'exercice au lit du patient",ep:'épreuve au lit du patient',eps:'épreuves au lit du patient',link:'../../choc-cardiogenique/',linkTxt:'ouvrir le simulateur de choc cardiogénique'},
+ refs:[
+  "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026.",
+  "Monnet X, Teboul JL. Assessment of fluid responsiveness: recent advances. Curr Opin Crit Care 2018 ; Monnet X et al. Prediction of fluid responsiveness. What's new? Ann Intensive Care 2022;12:46.",
+  "De Backer D et al. Pulse pressure variations to predict fluid responsiveness: influence of tidal volume. Intensive Care Med 2005;31:517-523.",
+  "Monnet X, Teboul JL. Transpulmonary thermodilution: advantages and limits. Crit Care 2017;21:147.",
+  "Mallat J et al. Central venous-to-arterial carbon dioxide partial pressure difference in early resuscitation from septic shock. Eur J Anaesthesiol 2014.",
+  "Gordon AC et al. Vasopressin, steroids, and vasopressin-corticosteroid interactions in septic shock (VANISH). JAMA 2016 ; Russell JA et al. VASST. N Engl J Med 2008.",
+  "Annane D et al. Hydrocortisone plus fludrocortisone for adults with septic shock (APROCCHSS). N Engl J Med 2018 ; Venkatesh B et al. ADRENAL. N Engl J Med 2018.",
+  "Naidu SS et al. SCAI SHOCK stage classification expert consensus update. J Am Coll Cardiol 2022.",
+  "Thiele H et al. Extracorporeal life support in infarct-related cardiogenic shock (ECLS-SHOCK). N Engl J Med 2023;389:1286-1297.",
+  "Møller JE et al. Microaxial flow pump or standard care in infarct-related cardiogenic shock (DanGer Shock). N Engl J Med 2024;390:1382-1393.",
+  "Konstantinides SV et al. 2019 ESC guidelines for the diagnosis and management of acute pulmonary embolism. Eur Heart J 2020;41:543-603.",
+  "Vieillard-Baron A et al. Experts' opinion on management of hemodynamics in ARDS patients: focus on the effects of mechanical ventilation. Intensive Care Med 2016."
+ ]};
+
+const CH=[
+{id:'c1',t:'Cœur, poumons et courbe artérielle',
+ goal:"Comprendre ce que la ventilation fait au cœur, utiliser la VPP à bon escient et ne pas se laisser tromper par une pression radiale.",
+ refs:["Michard F, Teboul JL. Predicting fluid responsiveness in ICU patients. Chest 2002;121:2000-2008.", "De Backer D et al. Pulse pressure variations to predict fluid responsiveness: influence of tidal volume. Intensive Care Med 2005;31:517-523.", "Monnet X et al. Predicting volume responsiveness by using the end-expiratory occlusion in mechanically ventilated ICU patients. Crit Care Med 2009;37:951-956.", "Myatra SN et al. The changes in pulse pressure variation or stroke volume variation after a tidal volume challenge reliably predict fluid responsiveness during low tidal volume ventilation. Crit Care Med 2017;45:415-421.", "Vieillard-Baron A et al. Experts' opinion on management of hemodynamics in ARDS patients: focus on the effects of mechanical ventilation. Intensive Care Med 2016;42:739-749.", "Dorman T et al. Radial artery pressure monitoring underestimates central arterial pressure during vasopressor therapy in critically ill surgical patients. Crit Care Med 1998;26:1646-1649."],
+ html:`
+<p>La lecture de la courbe (ses déterminants, l'onde dicrote, les morphologies) est vue au niveau Socle. On va plus loin ici.</p>
+<h4>Ce que la ventilation en pression positive fait au cœur</h4>
+<table><tr><th>Effet de l'insufflation</th><th>Conséquence</th></tr>
+<tr><td>La pression intrathoracique monte</td><td>Le retour veineux vers le cœur droit baisse : le remplissage du VD diminue</td></tr>
+<tr><td>Le poumon se distend</td><td>La postcharge du VD augmente (vaisseaux comprimés), surtout à haute pression et en cas de poumon surdistendu</td></tr>
+<tr><td>La pression autour du VG monte</td><td>La postcharge du VG baisse : effet favorable quand le VG est défaillant</td></tr></table>
+<p>Quelques battements plus tard, la baisse du remplissage droit se transmet au VG : chez un patient précharge-dépendant, le volume d'éjection varie avec la respiration. C'est le principe de la <b>VPP</b>.</p>
+<h4>La VPP et ses limites</h4>
+<p>Une VPP élevée suggère la précharge-dépendance seulement si :</p>
+<ul><li>le patient est <b>passif</b> (aucun effort respiratoire) ;</li><li>le rythme est <b>sinusal</b> ;</li><li>le <b>volume courant</b> est suffisant (les études initiales utilisaient au moins 8 mL/kg ; à 6 mL/kg, une VPP basse ne permet pas de conclure) ;</li><li>la <b>compliance</b> respiratoire n'est pas trop basse ;</li><li>le thorax est fermé ;</li><li>il n'y a pas de <b>cœur pulmonaire aigu</b> : une VPP élevée peut alors traduire l'effet de l'insufflation sur un VD en difficulté (hausse de sa postcharge), et non une précharge-dépendance. Remplir aggraverait le VD.</li></ul>
+<h4>Les autres tests</h4>
+<ul><li><b>Lever de jambes passif</b> mesuré par le débit ou l'ITV (seuil environ 10 %).</li>
+<li><b>Épreuve d'occlusion télé-expiratoire</b> chez le patient ventilé : une pause expiratoire de 15 secondes supprime la baisse du retour veineux ; une hausse du débit d'environ 5 % suggère la précharge-dépendance.</li>
+<li><b>Augmentation transitoire du volume courant</b> (de 6 à 8 mL/kg pendant une minute) : une hausse nette de la VPP rend le test interprétable à petit volume courant.</li>
+<li><b>Mini-remplissage</b> (100 à 250 mL) mesuré par le débit.</li></ul>
+<h4>Pression radiale ou pression centrale</h4>
+<p>De l'aorte vers la périphérie, la systolique s'amplifie et la PAM varie peu. Sous <b>fortes doses de vasopresseurs</b>, en sortie de circulation extracorporelle ou en hypothermie, la relation s'inverse : la radiale sous-estime la pression centrale, parfois de plus de 10 mmHg de PAM. Augmenter la noradrénaline pour corriger une radiale basse peut alors mener à des doses inutiles. Un doute : mesurer une pression fémorale.</p>`},
+{id:'c2',t:'Mesurer le débit et l\'oxygénation des tissus',
+ goal:"Savoir quand une mesure avancée change la décision, et lire ses résultats.",
+ refs:["Monnet X, Teboul JL. Transpulmonary thermodilution: advantages and limits. Crit Care 2017;21:147.", "Mallat J et al. Central venous-to-arterial carbon dioxide partial pressure difference in early resuscitation from septic shock. Eur J Anaesthesiol 2014;31:371-380.", "Cecconi M et al. Consensus on circulatory shock and hemodynamic monitoring. Intensive Care Med 2014;40:1795-1815.", "Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026."],
+ html:`
+<p>Les recommandations internationales de 2026 jugent les preuves insuffisantes pour recommander une mesure du débit cardiaque mini-invasive ou non invasive au-delà des soins courants. Ces outils servent quand le patient ne répond pas comme prévu, quand une défaillance cardiaque et une défaillance respiratoire s'associent, ou quand la question du remplissage devient dangereuse.</p>
+<h4>La thermodilution transpulmonaire</h4>
+<p>Une injection de sérum froid dans la veine cave supérieure, une thermistance dans l'artère fémorale : la courbe de température donne le débit cardiaque, puis calibre une mesure continue sur le contour de la courbe de pression.</p>
+<table><tr><th>Paramètre</th><th>Valeurs habituelles</th><th>Ce qu'il dit</th></tr>
+<tr><td>Index cardiaque</td><td>3 à 5 L/min/m²</td><td>Le débit rapporté à la surface corporelle</td></tr>
+<tr><td>Volume télédiastolique global indexé</td><td>680 à 800 mL/m²</td><td>Une précharge volumétrique : bas, il oriente vers l'hypovolémie</td></tr>
+<tr><td>Eau pulmonaire extravasculaire indexée</td><td>&lt; 10 mL/kg</td><td>L'œdème pulmonaire : élevée, elle impose la prudence avec le remplissage</td></tr>
+<tr><td>Indice de perméabilité vasculaire pulmonaire</td><td>1 à 3</td><td>Au-delà de 3, œdème lésionnel plutôt qu'hydrostatique</td></tr></table>
+<h4>Le cathéter artériel pulmonaire</h4>
+<p>Il mesure les pressions droites et pulmonaires, la pression artérielle pulmonaire d'occlusion et la SvO₂. Il garde une place dans le choc cardiogénique, l'hypertension pulmonaire et la défaillance du VD.</p>
+<h4>ScvO₂ et écart de CO₂</h4>
+<ul><li>La <b>ScvO₂</b> reflète l'équilibre entre apport et consommation d'oxygène. Basse (moins de 70 %), elle signale un apport insuffisant : débit, hémoglobine ou saturation. Normale ou haute, elle n'exclut pas l'hypoperfusion dans le sepsis, où l'extraction est altérée.</li>
+<li>L'<b>écart veino-artériel de CO₂</b> (PCO₂ veineuse centrale moins PaCO₂) augmente quand le débit est trop bas pour laver le CO₂ produit par les tissus. Au-delà de 6 mmHg, il suggère que le débit est insuffisant, même avec une ScvO₂ normale.</li></ul>
+<div class="key">Une mesure avancée ne vaut que par la décision qu'elle change : remplir, ne plus remplir, ou ajouter un inotrope.</div>`},
+{id:'c3',t:'Le choc septique qui ne répond pas',
+ goal:"Conduire l'escalade thérapeutique quand la noradrénaline ne suffit plus, et reconnaître la cardiomyopathie septique.",
+ refs:["Prescott HC, Antonelli M et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026.", "Russell JA et al. Vasopressin versus norepinephrine infusion in patients with septic shock (VASST). N Engl J Med 2008;358:877-887.", "Gordon AC et al. Effect of early vasopressin vs norepinephrine on kidney failure in patients with septic shock (VANISH). JAMA 2016;316:509-518.", "Venkatesh B et al. Adjunctive glucocorticoid therapy in patients with septic shock (ADRENAL). N Engl J Med 2018;378:797-808.", "Annane D et al. Hydrocortisone plus fludrocortisone for adults with septic shock (APROCCHSS). N Engl J Med 2018;378:809-818."],
+ html:`
+<h4>Avant d'escalader, vérifier</h4>
+<ul><li>Le contrôle de la source (drainage, chirurgie, retrait de matériel) et l'antibiothérapie.</li><li>La mesure de pression (courbe fiable, PAM juste).</li><li>La précharge-dépendance, une hypovolémie persistante, un saignement.</li><li>Une dysfonction cardiaque : échographie.</li></ul>
+<h4>Les recommandations 2026</h4>
+<table><tr><th>Situation</th><th>Recommandation</th></tr>
+<tr><td>Noradrénaline à doses croissantes</td><td>Ajouter la vasopressine (conditionnelle)</td></tr>
+<tr><td>Choc septique</td><td>Corticoïdes intraveineux (conditionnelle)</td></tr>
+<tr><td>PAM insuffisante malgré noradrénaline et vasopressine</td><td>Ajouter l'adrénaline (conditionnelle)</td></tr>
+<tr><td>Dysfonction cardiaque avec hypoperfusion persistante malgré remplissage et pression adaptés</td><td>Dobutamine ajoutée à la noradrénaline, ou adrénaline seule (conditionnelle)</td></tr>
+<tr><td>Choc réfractaire</td><td>Preuves insuffisantes pour le bleu de méthylène ; noradrénaline préférée à l'angiotensine II en première ligne</td></tr></table>
+<h4>Comment agissent ces traitements</h4>
+<ul><li><b>Vasopressine</b> : agit sur les récepteurs V1 du muscle lisse vasculaire, indépendamment des récepteurs adrénergiques désensibilisés ; elle corrige un déficit relatif. Dose fixe, le plus souvent 0,03 U/min. Dans VASST, elle n'a pas réduit la mortalité, mais elle permet d'épargner la noradrénaline.</li>
+<li><b>Hydrocortisone</b> (le plus souvent 200 mg/j) : restaure la réponse vasculaire aux catécholamines et corrige une insuffisance surrénalienne relative. Effet en quelques heures. ADRENAL et APROCCHSS : résolution plus rapide du choc ; effet sur la mortalité discordant.</li>
+<li><b>Adrénaline</b> : α et β ; augmente la PAM et le débit ; elle élève le lactate par stimulation β2 du métabolisme, sans signifier une hypoperfusion : à interpréter avec prudence.</li>
+<li><b>Dobutamine</b> : β1 surtout, un peu de β2 ; augmente le débit, peut faire baisser la pression (vasodilatation) et accélérer le cœur.</li></ul>
+<h4>La cardiomyopathie septique</h4>
+<p>Une dysfonction du VG, parfois du VD, réversible en quelques jours, est fréquente dans le choc septique. Elle peut être masquée par la vasoplégie (la postcharge basse « aide » le VG) et se démasquer quand la noradrénaline monte. On la cherche à l'échographie (FEVG, ITV) et sur la perfusion (ScvO₂, écart de CO₂, lactate).</p>`},
+{id:'c4',t:'Le choc cardiogénique',
+ goal:"Classer la gravité, conduire les inotropes et savoir quand appeler pour une assistance.",
+ refs:["Naidu SS et al. SCAI SHOCK stage classification expert consensus update. J Am Coll Cardiol 2022;79:933-946.", "Thiele H et al. Intraaortic balloon support for myocardial infarction with cardiogenic shock (IABP-SHOCK II). N Engl J Med 2012;367:1287-1296.", "Thiele H et al. Extracorporeal life support in infarct-related cardiogenic shock (ECLS-SHOCK). N Engl J Med 2023;389:1286-1297.", "Møller JE et al. Microaxial flow pump or standard care in infarct-related cardiogenic shock (DanGer Shock). N Engl J Med 2024;390:1382-1393."],
+ html:`
+<h4>Reconnaître et classer</h4>
+<p>Le choc cardiogénique associe un débit bas, une hypoperfusion et des pressions de remplissage élevées. La classification <b>SCAI</b> suit la gravité :</p>
+<table><tr><th>Stade</th><th>Description</th></tr>
+<tr><td>A</td><td>À risque (infarctus étendu, insuffisance cardiaque aiguë) sans hypotension ni hypoperfusion</td></tr>
+<tr><td>B</td><td>Début : hypotension ou tachycardie sans hypoperfusion</td></tr>
+<tr><td>C</td><td>Classique : hypoperfusion qui nécessite un traitement au-delà du remplissage (inotrope, vasopresseur, assistance)</td></tr>
+<tr><td>D</td><td>Aggravation : échec du traitement initial</td></tr>
+<tr><td>E</td><td>Extrême : arrêt cardiaque, collapsus sous assistance</td></tr></table>
+<h4>Traiter</h4>
+<ul><li><b>La cause</b> d'abord : coronarographie en urgence dans l'infarctus, complication mécanique, troubles du rythme.</li>
+<li><b>Pas de remplissage à l'aveugle</b> : les pressions de remplissage sont déjà hautes, le poumon est congestif.</li>
+<li><b>Noradrénaline</b> pour maintenir la pression de perfusion (et coronaire).</li>
+<li><b>Dobutamine</b> pour le débit, par paliers de 2,5 µg/kg/min, en surveillant l'ITV, la ScvO₂, le lactate, la fréquence cardiaque et les arythmies.</li>
+<li>Ventilation : la pression positive diminue la postcharge du VG et peut l'aider.</li></ul>
+<h4>Les assistances</h4>
+<ul><li><b>ECLS-SHOCK (2023)</b> : dans le choc de l'infarctus, l'ECMO veino-artérielle de routine n'a pas réduit la mortalité, avec plus de saignements et de complications vasculaires.</li>
+<li><b>DanGer Shock (2024)</b> : chez des patients sélectionnés (infarctus avec sus-décalage de ST, choc), la pompe microaxiale Impella CP a réduit la mortalité à 6 mois (45,8 % contre 58,5 %), avec plus de complications (saignements, ischémie de membre).</li>
+<li>Ballon de contre-pulsion : pas de bénéfice sur la mortalité dans IABP-SHOCK II (2012).</li></ul>
+<div class="key">Au stade D, ou si le lactate monte malgré inotrope et vasopresseur, on appelle tôt l'équipe d'assistance circulatoire : l'indication se discute avant l'état extrême.</div>`},
+{id:'c5',t:'Le ventricule droit et le choc obstructif',
+ goal:"Reconnaître une défaillance du VD, éviter les pièges du remplissage et traiter la cause obstructive.",
+ refs:["Konstantinides SV et al. 2019 ESC guidelines for the diagnosis and management of acute pulmonary embolism. Eur Heart J 2020;41:543-603.", "Vieillard-Baron A et al. Experts' opinion on management of hemodynamics in ARDS patients. Intensive Care Med 2016;42:739-749.", "Mekontso Dessap A et al. Acute cor pulmonale during protective ventilation for ARDS. Intensive Care Med 2016;42:862-870."],
+ html:`
+<h4>Pourquoi le VD est fragile</h4>
+<ul><li>Il est fait pour un circuit à basse pression : une hausse brutale de la postcharge (embolie, SDRA, hypercapnie, pressions de ventilation) le dilate.</li>
+<li><b>Interdépendance</b> : le VD dilaté repousse le septum et comprime le VG, qui se remplit moins. Le débit baisse alors que la PVC monte.</li>
+<li>Sa perfusion coronaire dépend de la pression aortique : une hypotension aggrave l'ischémie du VD, qui aggrave l'hypotension. C'est la spirale de la défaillance droite.</li></ul>
+<h4>Reconnaître</h4>
+<ul><li>Échographie : VD dilaté (rapport VD/VG &gt; 1), septum paradoxal, TAPSE bas, VCI dilatée et fixe.</li>
+<li>PVC élevée, turgescence jugulaire, débit bas.</li></ul>
+<h4>Traiter</h4>
+<ul><li><b>Prudence avec le remplissage</b> : un VD dilaté ne tolère pas le volume ; un bolus peut faire baisser le débit. Petit volume seulement si le VD n'est pas dilaté et la PVC basse.</li>
+<li><b>Noradrénaline</b> pour restaurer la pression de perfusion coronaire droite.</li>
+<li>Inotrope (dobutamine) si le débit reste bas.</li>
+<li>Diminuer la postcharge du VD : corriger l'hypoxémie, l'acidose et l'hypercapnie ; ventilation protectrice ; décubitus ventral dans le SDRA ; NO inhalé en sauvetage.</li></ul>
+<h4>Le choc obstructif</h4>
+<ul><li><b>Embolie pulmonaire à haut risque</b> (choc ou hypotension) : anticoagulation et <b>thrombolyse systémique</b> en l'absence de contre-indication ; embolectomie chirurgicale ou traitement percutané en cas de contre-indication ou d'échec.</li>
+<li><b>Tamponnade</b> : drainage ; remplissage seulement en attendant, pas de vasodilatateur ni de ventilation à haute pression si on peut l'éviter.</li>
+<li><b>Pneumothorax compressif</b> : exsufflation puis drainage.</li></ul>`}
+];
+
+const QB=[
+// ---- c1
+{c:'c1',q:"Que fait l'insufflation en pression positive au retour veineux ?",o:[["Elle le diminue",1],["Elle l'augmente",0],["Elle ne le change pas",0],["Elle l'inverse",0]],e:"La pression intrathoracique monte : le remplissage du VD baisse."},
+{c:'c1',q:"Quel effet de la pression positive peut aider un VG défaillant ?",o:[["La baisse de sa postcharge",1],["La hausse de sa précharge",0],["La hausse de sa fréquence",0],["La baisse de sa contractilité",0]],e:"La pression autour du VG monte : sa pression transmurale d'éjection baisse."},
+{c:'c1',q:"VPP élevée chez un patient avec cœur pulmonaire aigu. Que conclure ?",o:[["Elle peut être fausse : ne pas remplir sur ce seul chiffre",1],["Il est précharge-dépendant : remplir de 500 mL tout de suite",0],["Le VD est hypovolémique : remplir jusqu'à VPP nulle",0],["La VPP est toujours plus fiable quand le VD est dilaté",0]],e:"Elle peut traduire la hausse de postcharge du VD à l'insufflation."},
+{c:'c1',q:"Qu'est-ce que l'épreuve d'occlusion télé-expiratoire ?",o:[["Une pause expiratoire de 15 s, en mesurant le débit",1],["Une pause inspiratoire de 2 s, en mesurant la Pplat",0],["Un arrêt du respirateur de 1 min, en mesurant la SpO₂",0],["Une hausse de PEP de 10 cmH₂O, en mesurant la PAM",0]],e:"Une hausse du débit d'environ 5 % suggère la précharge-dépendance."},
+{c:'c1',q:"À quoi sert l'augmentation transitoire du volume courant ?",o:[["Rendre la VPP interprétable à petit volume courant",1],["Recruter le poumon avant un remplissage important",0],["Mesurer la compliance du ventricule droit",0],["Corriger l'hypercapnie avant un lever de jambes",0]],e:"De 6 à 8 mL/kg pendant une minute : on regarde l'évolution de la VPP."},
+{c:'c1',q:"Pourquoi la systolique radiale est-elle plus haute que l'aortique ?",o:[["Amplification par réflexion des ondes en périphérie",1],["Erreur systématique du capteur placé au poignet",0],["Le cœur éjecte plus fort vers le membre supérieur",0],["La PAM radiale est toujours plus haute",0]],e:"La PAM, elle, varie peu entre l'aorte et la radiale."},
+{c:'c1',q:"Quand la pression radiale peut-elle sous-estimer la pression centrale ?",o:[["Sous fortes doses de vasopresseurs",1],["Chez le patient jeune en bonne santé",0],["En rythme sinusal à 70 /min",0],["Quand la courbe est bien amortie",0]],e:"Aussi en sortie de circulation extracorporelle ou en hypothermie : comparer à une pression fémorale."},
+{c:'c1',q:"Laquelle invalide la VPP ?",o:[["Des efforts respiratoires spontanés",1],["Un patient sédaté, adapté et passif",0],["Un rythme sinusal régulier à 80",0],["Un volume courant réglé à 8 mL/kg",0]],e:"Comme l'arythmie, le petit Vt, la compliance basse et le thorax ouvert."},
+{c:'c1',q:"À 6 mL/kg de Vt, une VPP basse :",o:[["N'exclut pas la précharge-dépendance",1],["Exclut formellement la précharge-dépendance",0],["Prouve une précharge-dépendance majeure",0],["Impose un remplissage de 500 mL",0]],e:"Le petit Vt diminue la sensibilité de la VPP : utiliser un autre test."},
+{c:'c1',q:"Quel test utiliser quand la VPP n'est pas interprétable ?",o:[["Lever de jambes ou occlusion télé-expiratoire",1],["Mesure de la PVC répétée toutes les heures",0],["Radiographie thoracique au lit du patient",0],["Dosage du BNP avant et après remplissage",0]],e:"Ou une épreuve de remplissage mesurée par le débit."},
+// ---- c2
+{c:'c2',q:"Que disent les recommandations 2026 sur la mesure du débit cardiaque ?",o:[["Preuves insuffisantes pour l'utiliser au-delà des soins courants",1],["Recommandation forte de la mesurer chez tout patient en choc",0],["Recommandation forte contre toute mesure du débit cardiaque",0],["Mesure obligatoire par cathéter artériel pulmonaire",0]],e:"Elle sert quand elle change la décision."},
+{c:'c2',q:"Quelle valeur d'index cardiaque est habituelle ?",o:[["3 à 5 L/min/m²",1],["1 à 2 L/min/m²",0],["8 à 10 L/min/m²",0],["0,5 à 1 L/min/m²",0]],e:"Rapporté à la surface corporelle."},
+{c:'c2',q:"Que mesure l'eau pulmonaire extravasculaire indexée ?",o:[["L'œdème pulmonaire, normale sous 10 mL/kg",1],["La précharge du VG, normale sous 10 mL/kg",0],["Le débit cardiaque, normal sous 10 mL/kg",0],["Le volume courant, normal sous 10 mL/kg",0]],e:"Élevée, elle impose la prudence avec le remplissage."},
+{c:'c2',q:"Indice de perméabilité vasculaire pulmonaire à 3,8. Interprétation ?",o:[["Œdème lésionnel plutôt qu'hydrostatique",1],["Œdème hydrostatique par surcharge seule",0],["Absence d'œdème pulmonaire",0],["Hypovolémie à corriger d'urgence",0]],e:"Au-delà de 3, l'œdème est plutôt lié à la perméabilité."},
+{c:'c2',q:"Volume télédiastolique global indexé à 520 mL/m². Qu'évoque-t-il ?",o:[["Une précharge basse",1],["Une surcharge volémique",0],["Un œdème pulmonaire",0],["Une tamponnade",0]],e:"Valeurs habituelles 680 à 800 mL/m²."},
+{c:'c2',q:"ScvO₂ à 55 % chez un patient en choc. Que signifie-t-elle ?",o:[["L'apport d'oxygène est insuffisant pour les besoins",1],["L'extraction d'oxygène est bloquée par le sepsis",0],["La consommation d'oxygène est très diminuée",0],["La mesure est fausse, car elle est trop basse",0]],e:"Chercher un débit bas, une anémie ou une hypoxémie."},
+{c:'c2',q:"ScvO₂ à 78 % dans un choc septique. Peut-on exclure l'hypoperfusion ?",o:[["Non : l'extraction d'oxygène peut être altérée",1],["Oui : une ScvO₂ normale exclut l'hypoperfusion",0],["Oui : le lactate ne sert plus à rien",0],["Non : la ScvO₂ ne se mesure pas en sepsis",0]],e:"D'où l'intérêt de l'écart de CO₂ et du lactate."},
+{c:'c2',q:"Que suggère un écart veino-artériel de CO₂ à 9 mmHg ?",o:[["Un débit cardiaque insuffisant pour laver le CO₂",1],["Une hyperventilation à corriger sur le respirateur",0],["Une production de CO₂ diminuée par la sédation",0],["Une erreur de prélèvement, à refaire",0]],e:"Au-delà de 6 mmHg, le débit est probablement insuffisant."},
+{c:'c2',q:"Quand le cathéter artériel pulmonaire garde-t-il une place ?",o:[["Choc cardiogénique, hypertension pulmonaire, défaillance du VD",1],["Chez tout patient septique dès l'admission en réanimation",0],["Pour guider le remplissage d'un patient en choc hémorragique",0],["Pour remplacer l'échographie chez tous les patients",0]],e:"Il mesure les pressions droites, pulmonaires et la SvO₂."},
+{c:'c2',q:"Comment la thermodilution transpulmonaire mesure-t-elle le débit ?",o:[["Sérum froid dans la veine cave, thermistance fémorale",1],["Doppler pulsé dans la chambre de chasse du VG",0],["Bioimpédance par électrodes collées sur le thorax",0],["Analyse de la pléthysmographie digitale au doigt",0]],e:"Elle calibre ensuite une mesure continue sur la courbe de pression."},
+// ---- c3
+{c:'c3',q:"Que faire avant d'escalader les vasopresseurs ?",o:[["Vérifier la source, la mesure, la précharge, le cœur",1],["Augmenter la noradrénaline jusqu'à 3 µg/kg/min",0],["Débuter le bleu de méthylène sans plus attendre",0],["Arrêter l'antibiothérapie probabiliste en cours",0]],e:"Contrôle de la source, PAM fiable, hypovolémie, dysfonction cardiaque."},
+{c:'c3',q:"Quand ajouter la vasopressine selon les recommandations 2026 ?",o:[["Quand les doses de noradrénaline augmentent",1],["En première ligne, avant la noradrénaline",0],["Seulement après l'échec de l'adrénaline",0],["Jamais : elle n'est plus recommandée",0]],e:"Recommandation conditionnelle, certitude modérée."},
+{c:'c3',q:"Comment agit la vasopressine ?",o:[["Récepteurs V1, hors des récepteurs adrénergiques",1],["Récepteurs β1, comme un inotrope puissant",0],["Récepteurs α1, exactement comme la noradrénaline",0],["Récepteurs D1, en dilatant les artères rénales",0]],e:"Elle corrige un déficit relatif et épargne la noradrénaline."},
+{c:'c3',q:"Quelle dose de vasopressine est habituelle ?",o:[["0,03 U/min, dose fixe",1],["3 U/min, dose croissante",0],["0,3 µg/kg/min, titrée",0],["30 U en bolus unique",0]],e:"On ne la titre pas comme la noradrénaline."},
+{c:'c3',q:"Quel est l'effet principal de l'hydrocortisone dans le choc septique ?",o:[["Restaurer la réponse vasculaire aux catécholamines",1],["Augmenter immédiatement le débit cardiaque",0],["Remplacer l'antibiothérapie dans les formes graves",0],["Diminuer le lactate par un effet métabolique",0]],e:"Effet en quelques heures ; résolution plus rapide du choc."},
+{c:'c3',q:"Pourquoi le lactate monte-t-il sous adrénaline ?",o:[["Stimulation β2 du métabolisme, pas forcément hypoperfusion",1],["Vasoconstriction intense qui crée une ischémie diffuse",0],["Toxicité hépatique directe et immédiate",0],["Erreur de dosage liée à l'adrénaline",0]],e:"Un lactate qui monte sous adrénaline s'interprète avec prudence."},
+{c:'c3',q:"Que recommandent les recommandations 2026 en cas de dysfonction cardiaque avec hypoperfusion persistante ?",o:[["Dobutamine ajoutée à la noradrénaline, ou adrénaline seule",1],["Lévosimendan en première intention, puis milrinone",0],["Remplissage de 2 litres puis réévaluation à 6 heures",0],["Arrêt de la noradrénaline et dobutamine seule",0]],e:"Recommandation conditionnelle ; le lévosimendan est déconseillé."},
+{c:'c3',q:"Pourquoi la cardiomyopathie septique peut-elle être masquée ?",o:[["La vasoplégie abaisse la postcharge et aide le VG",1],["Elle ne se voit jamais à l'échographie cardiaque",0],["Le lactate est toujours normal dans cette forme",0],["La fréquence cardiaque est toujours basse",0]],e:"Elle se démasque quand les vasopresseurs montent."},
+{c:'c3',q:"Que disent les recommandations 2026 du bleu de méthylène ?",o:[["Preuves insuffisantes pour le recommander",1],["Recommandé en première ligne du choc septique",0],["Recommandé avant la vasopressine",0],["Contre-indiqué dans tous les cas",0]],e:"Il reste un traitement de sauvetage discuté au cas par cas."},
+{c:'c3',q:"Quel effet indésirable surveiller sous dobutamine ?",o:[["Hypotension par vasodilatation, tachycardie",1],["Bradycardie extrême et blocs de conduction",0],["Vasoconstriction et ischémie des extrémités",0],["Hyperkaliémie et acidose métabolique",0]],e:"D'où son association fréquente à la noradrénaline."},
+// ---- c4
+{c:'c4',q:"Que définit le stade SCAI C ?",o:[["Hypoperfusion nécessitant plus qu'un remplissage",1],["Hypotension sans aucun signe d'hypoperfusion",0],["Patient à risque sans hypotension ni hypoperfusion",0],["Arrêt cardiaque en cours de réanimation",0]],e:"Inotrope, vasopresseur ou assistance."},
+{c:'c4',q:"Que définit le stade SCAI D ?",o:[["Aggravation malgré le traitement",1],["Hypotension isolée bien tolérée",0],["Arrêt cardiaque réfractaire",0],["Risque sans défaillance actuelle",0]],e:"C'est le moment d'appeler l'équipe d'assistance."},
+{c:'c4',q:"Pourquoi éviter le remplissage dans le choc cardiogénique ?",o:[["Les pressions de remplissage sont déjà élevées",1],["Le débit cardiaque augmente toujours trop vite",0],["Les cristalloïdes sont toxiques pour le myocarde",0],["Le remplissage fait baisser la pression artérielle",0]],e:"Sauf hypovolémie associée prouvée, ou infarctus du VD sans dilatation."},
+{c:'c4',q:"Comment titrer la dobutamine ?",o:[["Par paliers de 2,5 µg/kg/min sur le débit et la perfusion",1],["D'emblée à 20 µg/kg/min puis diminution progressive",0],["Sur la fréquence cardiaque seule, qui doit dépasser 120",0],["Sur la PVC, qui doit baisser sous 5 mmHg",0]],e:"ITV, ScvO₂, lactate, fréquence cardiaque, arythmies."},
+{c:'c4',q:"Qu'a montré ECLS-SHOCK (2023) ?",o:[["Pas moins de décès avec l'ECMO VA de routine",1],["Une mortalité réduite de moitié avec l'ECMO VA",0],["Moins de saignements avec l'ECMO VA de routine",0],["Une supériorité de l'ECMO VA sur l'Impella",0]],e:"Avec plus de saignements et de complications vasculaires."},
+{c:'c4',q:"Qu'a montré DanGer Shock (2024) ?",o:[["Moins de décès à 6 mois avec l'Impella CP",1],["Aucune différence de mortalité à 6 mois",0],["Moins de complications avec l'Impella CP",0],["Plus de décès à 6 mois avec l'Impella CP",0]],e:"45,8 % contre 58,5 %, chez des infarctus avec sus-décalage de ST sélectionnés, au prix de plus de complications."},
+{c:'c4',q:"Qu'a montré IABP-SHOCK II (2012) ?",o:[["Pas de bénéfice du ballon sur la mortalité",1],["Une baisse de mortalité de moitié avec le ballon",0],["Plus de décès avec le ballon de contre-pulsion",0],["Un bénéfice limité aux chocs septiques",0]],e:"Le ballon n'est plus utilisé en routine dans le choc de l'infarctus."},
+{c:'c4',q:"Quel est le premier traitement du choc cardiogénique de l'infarctus ?",o:[["La revascularisation coronaire en urgence",1],["Un remplissage vasculaire rapide de 1 litre",0],["Une ECMO VA posée de façon systématique",0],["Un bolus de lévosimendan en première intention",0]],e:"Traiter la cause avant tout."},
+{c:'c4',q:"Comment la pression positive agit-elle sur le VG défaillant ?",o:[["Elle diminue sa postcharge et peut l'aider",1],["Elle augmente sa postcharge et l'aggrave",0],["Elle n'a aucun effet sur le ventricule gauche",0],["Elle augmente le retour veineux vers le VG",0]],e:"La pression intrathoracique positive diminue la pression transmurale du VG."},
+{c:'c4',q:"Lactate qui monte malgré dobutamine et noradrénaline. Que faire ?",o:[["Appeler tôt l'équipe d'assistance circulatoire",1],["Remplir de 1 litre et réévaluer dans 6 heures",0],["Arrêter la dobutamine pour limiter le lactate",0],["Attendre 24 heures l'effet des traitements",0]],e:"Stade D : l'indication se discute avant l'état extrême."},
+// ---- c5
+{c:'c5',q:"Qu'est-ce que l'interdépendance ventriculaire ?",o:[["Le VD dilaté comprime le VG, qui se remplit moins",1],["Le VG dilaté aspire le VD, qui se vide mieux",0],["Les deux ventricules ont toujours le même débit",0],["Le septum se bombe vers le VD en diastole",0]],e:"Le débit baisse alors que la PVC monte."},
+{c:'c5',q:"Pourquoi l'hypotension aggrave-t-elle la défaillance du VD ?",o:[["La perfusion coronaire droite dépend de la pression aortique",1],["L'hypotension augmente directement la postcharge du VD",0],["L'hypotension provoque une embolie pulmonaire",0],["Le VD se contracte mieux quand la pression baisse",0]],e:"C'est la spirale de la défaillance droite."},
+{c:'c5',q:"Quels signes échographiques évoquent une défaillance du VD ?",o:[["VD/VG > 1, septum paradoxal, TAPSE bas",1],["VD petit, VCI collabée, TAPSE élevé",0],["Épanchement péricardique isolé, VD normal",0],["VG hyperkinétique, lignes A, VCI fine",0]],e:"Avec une VCI dilatée et fixe."},
+{c:'c5',q:"Faut-il remplir un patient en choc avec un VD dilaté ?",o:[["Non : un bolus peut faire baisser le débit",1],["Oui : 1 litre pour augmenter la précharge du VD",0],["Oui : le VD dilaté tolère toujours le volume",0],["Oui, si la PVC dépasse 15 mmHg",0]],e:"Le volume aggrave la compression du VG."},
+{c:'c5',q:"Quel vasopresseur pour une défaillance du VD avec hypotension ?",o:[["La noradrénaline",1],["La dopamine",0],["L'isoprénaline",0],["La phényléphrine",0]],e:"Elle restaure la pression de perfusion coronaire droite."},
+{c:'c5',q:"Quel traitement pour une embolie pulmonaire à haut risque ?",o:[["Thrombolyse systémique sans contre-indication",1],["Anticoagulation seule et surveillance simple",0],["Remplissage de 2 litres puis anticoagulation",0],["Filtre cave en urgence sans anticoagulation",0]],e:"Embolectomie ou traitement percutané en cas de contre-indication ou d'échec."},
+{c:'c5',q:"Comment réduire la postcharge du VD sous ventilation ?",o:[["Corriger hypoxémie, acidose, hypercapnie",1],["Augmenter la PEP à 18 cmH₂O d'emblée",0],["Augmenter le Vt pour mieux oxygéner",0],["Laisser monter la PaCO₂ au-delà de 80",0]],e:"Et ventilation protectrice, décubitus ventral, NO inhalé en sauvetage."},
+{c:'c5',q:"Tamponnade avec collapsus. Quelle conduite ?",o:[["Drainage péricardique en urgence",1],["Diurétique et vasodilatateur",0],["Ventilation à PEP élevée",0],["Dobutamine à forte dose seule",0]],e:"Le remplissage n'est qu'une mesure d'attente."},
+{c:'c5',q:"Pourquoi la PVC monte-t-elle quand le VD défaille ?",o:[["Le sang s'accumule en amont d'une pompe qui faiblit",1],["Le VG éjecte plus, ce qui augmente le retour veineux",0],["La PVC monte toujours quand le débit cardiaque monte",0],["La noradrénaline fait monter la PVC sans autre cause",0]],e:"Une PVC haute avec un débit bas est un signal d'alerte."},
+{c:'c5',q:"Pourquoi un bolus fait-il baisser le débit dans l'embolie massive ?",o:[["Il dilate le VD, qui comprime davantage le VG",1],["Il dilue l'hémoglobine et le transport d'oxygène",0],["Il augmente trop la précharge du VG",0],["Il provoque une vasodilatation réflexe",0]],e:"C'est l'interdépendance ventriculaire."}
+];
+
+// ===== Exercices =====
+const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const crit=(label,ok)=>({label,ok});
+const f0=x=>Math.round(x),f1=x=>x.toFixed(1).replace('.',','),f2=x=>x.toFixed(2).replace('.',',');
+
+
+const ASP={low:"Pression pulsée pincée : volume d'éjection bas",vaso:"Diastolique basse, pulsée large : vasoplégie",alt:"Pouls alternant : dysfonction sévère du VG",pp:"Pouls paradoxal : chute inspiratoire de la PAS",n:"Courbe normale : aucun signe d'alerte visible"};
+const ASPW={low:"Pression pulsée étroite et tachycardie : le volume d'éjection est bas.",vaso:"Diastolique basse avec une pression pulsée large : les résistances sont effondrées.",alt:"Un battement sur deux est plus faible en rythme régulier : dysfonction sévère du VG.",pp:"La systolique baisse nettement à chaque inspiration en ventilation spontanée : pouls paradoxal.",n:"Montée franche, pression pulsée et diastolique normales, incisure bien placée."};
+const look=(k,extra)=>Object.assign({o:[[ASP[k],1]].concat(shuf(Object.keys(ASP).filter(x=>x!==k)).slice(0,3).map(x=>[ASP[x],0])),why:ASPW[k]},extra||{});
+const EX={
+c1:(v)=>{const cases=[
+ {title:'',ctx:"Homme de 55 ans, pneumonie, intubé, en aide inspiratoire depuis ce matin avec des efforts respiratoires bien visibles. PAM 60 mmHg, lactate 3 mmol/L. Le moniteur affiche une VPP.",ppvShown:v?Math.round(rnd(15,19)):17,
+  task:"Jugez la VPP affichée, puis faites un test valable et décidez.",P:{age:55,Vs:420,rvs0:640,hr0:105,lac:3,leak:0,ppv:true,trcAdd:1},S:{},lock:true,noWait:true,setTitle:'Décision',tools:['plrAuto','exam','lac'],
+  look:{q:'Que faites-vous de cette VPP ?',o:[["Non interprétable (efforts spontanés) : autre test",1],["Interprétable : elle impose un remplissage de 500 mL",0],["Interprétable : elle contre-indique le remplissage",0],["Non interprétable : remplir sans aucun test",0]],why:"Avec des efforts spontanés, la VPP ne reflète pas la précharge-dépendance : il faut un autre test.",hint:"Revoyez les conditions de validité de la VPP."},
+  diag:{q1:'Résultat du test et conduite ?',dx:[["Test positif : bolus de 250 mL, puis réévaluer",1],["Test négatif : noradrénaline, sans remplir",0],["Test non interprétable : remplir 1 litre",0],["Test positif : aucun traitement nécessaire",0]],why:"Le lever de jambes augmente l'ITV de plus de 10 % chez un patient hypoperfusé : un bolus est justifié.",hint:"Regardez la variation de l'ITV pendant le lever de jambes."},
+  check(S,m,st){return [crit('Test de précharge-dépendance fait',st.plrN>0),crit('Conduite juste',st.dxOk)];},debrief:"Quand la VPP n'est pas valable, le lever de jambes mesuré à l'ITV prend le relais."},
+ {title:'',ctx:"Femme de 68 ans, choc septique au 2e jour, noradrénaline à 0,9 µg/kg/min, cathéter radial. La PAM radiale est à 58 mmHg ; l'infirmière propose d'augmenter encore la noradrénaline. Diurèse 60 mL/h, TRC 3 secondes, lactate normal.",
+  task:"Avant de toucher à la noradrénaline, vérifiez si la pression radiale reflète la pression centrale.",P:{age:68,Vs:1000,rvs0:160,hr0:100,temp:38,lac:1.6,leak:0,lineFault:'rad',uoAdd:15},S:{ne:0.9},lock:true,noWait:true,setTitle:'Décision',tools:['fem','exam','lac'],
+  look:{q:"Sous 0,9 µg/kg/min de noradrénaline, que suspectez-vous devant cette radiale basse avec une perfusion correcte ?",o:[["Une radiale qui sous-estime la pression centrale",1],["Une vraie hypotension qui impose plus de noradrénaline",0],["Une courbe sous-amortie qui surestime la systolique",0],["Un capteur trop bas qui surestime la pression",0]],why:"À fortes doses de vasopresseurs, la pression radiale peut sous-estimer nettement la pression centrale.",hint:"La perfusion est correcte : la mesure est-elle fiable ?"},
+  diag:{q1:'La pression fémorale est mesurée. Que faites-vous ?',dx:[["Ne pas augmenter : titrer sur la fémorale",1],["Augmenter la noradrénaline de 0,2 µg/kg/min",0],["Ajouter de l'adrénaline pour remonter la radiale",0],["Remplir de 500 mL pour remonter la radiale",0]],why:"La PAM fémorale atteint la cible : la radiale sous-estime la pression centrale. On titre sur la fémorale.",hint:"Comparez la PAM fémorale à la radiale."},
+  check(S,m,st){return [crit('Pression fémorale mesurée',(st.fem||0)>0),crit('Conduite juste',st.dxOk)];},debrief:"Sous fortes doses de vasopresseurs, une dissociation radiale-fémorale de plus de 10 mmHg de PAM n'est pas rare : titrer sur la radiale exposerait à des doses inutiles."},
+ {title:'',ctx:"Homme de 49 ans, SDRA sévère, ventilé en volume contrôlé (Vt 8 mL/kg, PEP 14), sédaté et passif, rythme sinusal. PAM 62 mmHg. La VPP est à 18 % et l'équipe veut remplir.",ppvShown:18,
+  task:"Lisez la courbe, faites l'échographie et un test de précharge-dépendance, puis décidez.",P:{age:49,Vs:900,contr:1,rv:1.2,rvThr:650,rvs0:820,hr0:110,lac:2.8,leak:0,spo2b:90,vent:true,ppv:true,ppvForce:18},S:{},lock:true,noWait:true,setTitle:'Décision',tools:['echo','plrAuto','exam'],
+  look:{q:'Que montre la courbe de pression ?',o:[["Pression pulsée qui varie nettement avec l'insufflation",1],["Pouls alternant, un battement sur deux plus faible",0],["Courbe sur-amortie, arrondie et sans incisure",0],["Courbe stable, sans variation d'un battement à l'autre",0]],why:"La pression pulsée varie avec chaque insufflation : c'est ce que mesure la VPP. Reste à savoir pourquoi.",hint:"Regardez la pression pulsée sur plusieurs cycles respiratoires."},
+  diag:{q1:'Que décidez-vous ?',dx:[["Ne pas remplir : VPP liée au cœur pulmonaire aigu",1],["Remplir 500 mL : la VPP est au-dessus de 13 %",0],["Remplir jusqu'à faire disparaître la VPP",0],["Baisser la PEP à 5 pour faire baisser la VPP",0]],why:"VD dilaté, septum paradoxal, lever de jambes négatif : la VPP traduit l'effet de l'insufflation sur un VD en difficulté. On protège le VD (pressions de ventilation, décubitus ventral, noradrénaline).",hint:"Regardez le VD à l'échographie et le résultat du lever de jambes."},
+  check(S,m,st){return [crit('Échographie faite',st.echo.length>0),crit('Test de précharge-dépendance fait',st.plrN>0),crit('Conduite juste',st.dxOk)];},debrief:"Une VPP élevée n'est pas toujours une précharge-dépendance : avec un cœur pulmonaire aigu, elle peut être fausse, et remplir aggraverait le VD."}];
+ return cases.map((c,i)=>Object.assign(c,{title:`Cœur, poumons et courbe · patient ${i+1} sur 3`}));},
+c2:(v)=>{const j=v?()=>rnd(0.95,1.05):()=>1;
+ const OPT=[["Remplir : précharge basse et poumon encore sec",'fill'],["Ne pas remplir : eau pulmonaire et perméabilité hautes",'dry'],["Inotrope : débit bas malgré une précharge suffisante",'ino'],["Aucun changement : débit et perfusion déjà adaptés",'none']];
+ const mk=(k,P,S,ctx,why,asp)=>({title:'',lock:true,noWait:true,setTitle:'Décision',tools:['thermo','gaz','echo'],ctx,task:"Regardez la courbe, puis faites la thermodilution et le gaz veineux central, enfin décidez.",P:Object.assign({leak:0},P),S,look:look(asp),
+  diag:{q1:'Que décidez-vous ?',dx:OPT.map(o=>[o[0],o[1]===k?1:0]),why,hint:"Regardez l'index cardiaque, le volume télédiastolique, l'eau pulmonaire, la ScvO₂ et l'écart de CO₂."},
+  check(S,c,st){return [crit('Thermodilution faite',(st.thermo||0)>0),crit('Gaz veineux central fait',(st.gaz||0)>0),crit('Décision juste',st.dxOk)];},debrief:why});
+ const cases=[
+  mk('fill',{age:62,Vs:200*j(),rvs0:1150*j(),hr0:110,lac:3.5,coCrit:5},{},"Homme de 62 ans, pancréatite aiguë grave, SDRA débutant, hypotendu. On hésite à remplir à cause du poumon.","Index cardiaque bas, précharge volumétrique basse, eau pulmonaire normale, ScvO₂ basse et écart de CO₂ élevé : il faut remplir, par petits volumes, en surveillant l'eau pulmonaire.",'low'),
+  mk('dry',{age:48,Vs:900*j(),rvs0:500*j(),hr0:100,lac:2,evlw:8,pvpi:3.6,spo2b:91,vo2:200},{ne:0.2},"Femme de 48 ans, pneumonie grave, SDRA, sous noradrénaline. L'équipe propose un remplissage pour « aider la noradrénaline ».","Index cardiaque élevé, précharge suffisante, eau pulmonaire très élevée et perméabilité augmentée : le remplissage aggraverait l'œdème lésionnel sans augmenter le débit.",'vaso'),
+  mk('ino',{age:70,Vs:950*j(),contr:0.42,rvs0:800*j(),hr0:105,lac:4},{ne:0.2},"Homme de 70 ans, choc septique d'origine urinaire, sous noradrénaline, lactate qui ne baisse pas.","Index cardiaque bas avec une précharge déjà haute, ScvO₂ basse et écart de CO₂ élevé : le débit est insuffisant par dysfonction cardiaque. On ajoute un inotrope (dobutamine) après échographie.",'low')];
+ return shuf(cases).map((c,i)=>Object.assign(c,{title:`Mesurer pour décider · patient ${i+1} sur 3`}));},
+c3:(v)=>{const age=v?Math.round(rnd(55,72)):64,ne0=0.6;
+ return {title:'La noradrénaline ne suffit plus',
+  ctx:`${pick(['Homme','Femme'])} de ${age} ans, péritonite opérée il y a 6 heures (source contrôlée), antibiotiques en cours. Noradrénaline montée à ${f2(ne0)} µg/kg/min, PAM autour de 60 mmHg, lactate 5 mmol/L. Le lever de jambes est négatif. Mesure continue du débit en place.`,
+  look:look('low',{why:"Pression pulsée étroite et tachycardie malgré une diastolique basse : le volume d'éjection est bas. Sous noradrénaline à forte dose, cela doit faire chercher une dysfonction cardiaque."}),
+  task:`Regardez d'abord la courbe. Puis amenez la PAM à 65 mmHg ou plus et l'index cardiaque à 3 L/min/m² ou plus, sans dépasser ${f2(ne0)} µg/kg/min de noradrénaline, avec les traitements recommandés.`,
+  P:{age,Vs:v?rnd(970,1030):1000,contr:v?rnd(0.36,0.4):0.38,rvs0:v?rnd(365,395):380,hr0:110,temp:38.8,lac:5,leak:0,coCrit:6,coMon:true,sens:0.7,vo2:230},S:{ne:ne0},
+  tools:['ne','avp','dobu','epi','hc','echo','thermo','gaz','lac','exam','wait','wait1h'],
+  check(S,m,st){return [
+   crit('Vasopressine ajoutée (0,02 à 0,04 U/min)',S.avp>=0.0199&&S.avp<=0.0401),
+   crit('Hydrocortisone débutée',S.hc),
+   crit('Inotrope pour la dysfonction du VG (dobutamine ou adrénaline)',S.dobu>0||S.epi>0),
+   crit(`PAM ≥ 65 mmHg (actuellement ${f0(m.pam)})`,m.pam>=64.5),
+   crit(`Index cardiaque ≥ 3 L/min/m² (actuellement ${f1(m.ci)})`,m.ci>=2.95),
+   crit(`Noradrénaline ≤ ${f2(ne0)} µg/kg/min`,S.ne<=ne0+0.001)];},
+  debrief:"La vasopressine et l'hydrocortisone corrigent la vasoplégie par d'autres voies que les récepteurs adrénergiques. L'échographie montrait une cardiomyopathie septique : la dobutamine (ou l'adrénaline) relève le débit. Si l'on choisit l'adrénaline, le lactate peut monter sans traduire une hypoperfusion."};},
+c4:(v)=>{const age=v?Math.round(rnd(55,75)):66;
+ return {title:'Choc cardiogénique : dobutamine et escalade',
+  ctx:`${pick(['Homme','Femme'])} de ${age} ans, infarctus antérieur revascularisé il y a 2 heures. Noradrénaline 0,10 µg/kg/min, PAM vers 68 mmHg, extrémités froides, lactate 5 mmol/L, crépitants. Mesure continue du débit en place.`,
+  look:look('alt'),
+  task:"Regardez d'abord la courbe. Puis obtenez un index cardiaque ≥ 2 L/min/m², une ScvO₂ ≥ 65 % et une PAM entre 65 et 90 mmHg, sans remplissage. Puis répondez aux questions.",
+  P:{age,Vs:v?rnd(920,980):950,contr:v?rnd(0.39,0.42):0.40,rvs0:1300,hr0:95,lac:5,leak:0,blines:true,wet:900,coMon:true,coCrit:4.5,vo2:200,wave:'alt'},S:{ne:0.1},
+  tools:['ne','dobu','fluid','echo','thermo','gaz','lac','exam','wait','wait1h'],
+  diag:{q1:"À l'arrivée, quel est le stade SCAI ?",dx:[["C : hypoperfusion, au-delà du seul remplissage",1],["B : hypotension isolée, sans aucune hypoperfusion",0],["A : patient à risque, sans aucune défaillance",0],["E : état extrême, arrêt cardiaque en cours",0]],why:"Hypoperfusion (lactate, extrémités froides) sous vasopresseur : stade C.",hint:"Y a-t-il une hypoperfusion ? Le patient s'aggrave-t-il malgré le traitement ?",
+   q2:"Trois heures plus tard, malgré dobutamine et noradrénaline, le lactate remonte à 6 mmol/L. Que faites-vous ?",act:[["Stade D : appeler l'équipe d'assistance",1],["Remplir de 1 litre pour relancer le débit",0],["Arrêter la dobutamine pour baisser le lactate",0],["Attendre 24 heures l'effet des traitements",0]],why2:"Aggravation malgré le traitement initial : stade D. L'indication d'assistance (pompe microaxiale chez certains infarctus, ECMO VA dans d'autres situations) se discute avec le centre expert, avant l'état extrême.",hint2:"Comment s'appelle un choc qui s'aggrave malgré le traitement initial ?"},
+  check(S,m,st){return [
+   crit(`Index cardiaque ≥ 2 L/min/m² (actuellement ${f1(m.ci)})`,m.ci>=1.95),
+   crit(`ScvO₂ ≥ 65 % (actuellement ${f0(m.scvo2)} %)`,m.scvo2>=64.5),
+   crit(`PAM entre 65 et 90 mmHg (actuellement ${f0(m.pam)})`,m.pam>=64.5&&m.pam<=90.5),
+   crit('Pas de remplissage',st.bol.length===0),
+   crit('Stade identifié',st.dxOk),crit('Escalade décidée',st.actOk)];},
+  debrief:"La dobutamine relève le débit par paliers ; la noradrénaline garde la pression de perfusion coronaire. Pas de remplissage : le poumon est déjà congestif. Un lactate qui remonte sous traitement fait passer au stade D et appeler l'équipe d'assistance."};},
+c5:(v)=>{const age=v?Math.round(rnd(30,48)):38;
+ return {title:'Le ventricule droit qui lâche',
+  ctx:`Femme de ${age} ans, contraception œstroprogestative, retour d'un vol de 12 heures il y a 3 jours, dyspnée brutale puis malaise. PAM vers 62 mmHg, SpO₂ 90 % sous oxygène. L'interne des urgences propose « un bon remplissage ».`,
+  look:look('low'),
+  task:"Regardez d'abord la courbe. Puis examinez, faites l'échographie, ramenez la PAM à 65 mmHg ou plus sans aggraver le ventricule droit, puis identifiez la cause et le traitement.",
+  P:{age,Vs:v?rnd(880,920):900,contr:1,rv:1.5,rvThr:650,rvs0:v?rnd(720,760):740,hr0:115,lac:3.8,leak:0,spo2b:90,coCrit:4.5,examAdd:'Turgescence jugulaire, mollet gauche gonflé.'},S:{},
+  tools:['ne','fluid','echo','exam','lac','wait'],
+  diag:{q1:'Quelle est la cause la plus probable ?',dx:[["Une embolie pulmonaire à haut risque",1],["Une tamponnade péricardique abondante",0],["Un choc hémorragique digestif occulte",0],["Un choc cardiogénique gauche aigu",0]],why:"VD dilaté avec septum paradoxal, VG petit et hyperkinétique, PVC haute, contexte post-opératoire et mollet gonflé : embolie pulmonaire grave.",hint:"Regardez le VD à l'échographie.",
+   q2:'Quel traitement de la cause ?',act:[["Thrombolyse systémique sans contre-indication",1],["Remplissage de 2 litres en une heure, puis voir",0],["Dobutamine seule à forte dose, sans autre",0],["Anticoagulation seule et surveillance simple",0]],why2:"Embolie avec choc : thrombolyse systémique, après avoir vérifié l'absence de contre-indication (saignement actif, AVC, chirurgie ou traumatisme récents) ; sinon, traitement percutané ou chirurgical.",hint2:"Que recommande-t-on pour une embolie à haut risque ?"},
+  check(S,m,st){return [
+   crit('Pas de remplissage (VD dilaté)',st.bol.length===0),
+   crit('Noradrénaline débutée',S.ne>0),
+   crit(`PAM ≥ 65 mmHg (actuellement ${f0(m.pam)})`,m.pam>=64.5),
+   crit('Échographie faite',st.echo.length>0),
+   crit('Cause identifiée',st.dxOk),crit('Traitement de la cause choisi',st.actOk)];},
+  debrief:"Devant un VD dilaté, le remplissage aggrave la compression du VG et fait baisser le débit. La noradrénaline restaure la pression de perfusion coronaire droite. Le traitement de la cause (reperfusion) est la priorité."};}
+};
+const EXAM_EX=['c3','c4','c5'];
+
+// ===== Moteur hémodynamique (formation SIM-ICU) =====
+const SPD=20; // secondes simulées par seconde réelle
+function svCurve(pr,contr,rvs){let sv=100*contr*(1-Math.exp(-Math.max(0,pr)/450));sv/=1+Math.max(0,1-contr)*Math.max(0,rvs-900)/1200;return sv;}
+// Forme d'un battement artériel (0 = diastolique, 1 = systolique), x = phase dans le battement
+// tu : durée de la montée ; N : hauteur de l'incisure ; tau : vitesse de la décroissance diastolique ; dic : onde dicrote
+function beatShape(x,o){const ts=o.ts||0.32,G=(m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+  if(x<o.tu)return 0.5-0.5*Math.cos(Math.PI*x/o.tu);
+  if(x<ts){const u=(x-o.tu)/(ts-o.tu);return 1-(1-o.N)*Math.pow(u,o.k||1.7);}
+  const E=Math.exp(-(1-ts)/o.tau),v=o.N*(Math.exp(-(x-ts)/o.tau)-E)/(1-E);
+  return v-(o.dip??0.04)*G(ts+0.006,0.007)+o.dic*G(ts+0.045,0.022);}
+function beatParams(c,w){const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),r=cl(c.rvs/1100,0.3,1.8),k=cl(c.contr,0.3,1.2);
+  const o={tu:0.075+0.06*(1-Math.min(1,k)),N:cl(0.15+0.45*(r-0.4),0.12,0.62),tau:cl(0.1+0.45*(r-0.3),0.09,0.8),dic:0.04+0.07*(1-Math.min(1,r))};
+  if(w==='as')Object.assign(o,{tu:0.26,ts:0.36,N:0.6,k:1.6,dic:0,dip:0,tau:0.5});
+  if(w==='ar')Object.assign(o,{tu:0.06,N:0.12,tau:0.1,dic:0.03,dip:0.02});
+  return o;}
+function makeHemo(P0,S0){
+  const P=Object.assign({sex:'H',age:60,w:75,Vs:800,contr:1,rvs0:900,hr0:90,obs:0,leak:0.3,bleed:0,wet:1500,lac:2,temp:37,vent:false,af:false,blines:false,spo2b:97,coCrit:4,cvc:false,ppv:false,trcAdd:0,uoAdd:0,rvDil:false,bsa:1.9,hb:11,vo2:250,dpk:27,evlw:0,pvpi:2,sens:1,rv:0,rvThr:900,wave:null,coMon:false,lacAdd:0},P0);
+  P.Vbase=P.Vbase??P.Vs;
+  const S=Object.assign({ne:0,dobu:0,epi:0,avp:0,hc:false,legs:false},S0||{});
+  const sim={line:{fault:P.lineFault||null},P,S,t:0,Vs:P.Vs,neEff:S.ne,dobEff:S.dobu,epiEff:S.epi,avpEff:S.avp,hcT:S.hc?-1e9:null,legsEff:S.legs?1:0,inf:0,fluids:0,leaked:0,lac:P.lac,hr:P.hr0,lastAct:-1e9,bol:[]};
+  sim.calc=function(){
+    const ne=sim.neEff,dob=sim.dobEff,epi=sim.epiEff,avp=sim.avpEff,hcF=sim.hcT==null?0:Math.min(1,Math.max(0,(sim.t-sim.hcT)/14400))*0.4,sens=P.sens*(1+hcF);
+    const rvs=P.rvs0*(1+1.6*ne*sens+1.2*epi*sens+18*avp-0.012*dob),contr=P.contr*(1+0.15*ne+0.9*epi+0.035*dob);
+    const vol=sim.Vs*(1+0.35*ne+0.2*epi),pr=(vol+220*sim.legsEff)*(1-P.obs);
+    const rvF=P.rv?1/(1+P.rv*Math.max(0,vol-P.rvThr*(1+0.5*ne+0.3*epi))/300):1;
+    const sv=svCurve(pr,contr,rvs)*rvF,hr=sim.hr,co=sv*hr/1000;
+    const pvc=Math.max(1,1+vol/120+P.obs*14+(contr<0.7?(1-contr)*12:0)+sim.legsEff*1.5+(P.rv?6+Math.max(0,vol-P.rvThr)/60:0));
+    const pam=co*rvs/80+pvc;let pp=sv*0.95*(P.wave==='as'?0.55:P.wave==='ar'?1.6:1);const pad=pam-pp/3,pas=pad+pp;
+    const spo2=Math.max(70,Math.min(100,P.spo2b-Math.max(0,pr-P.wet)/40-sim.leaked/350-(P.blines?3:0)));
+    const ppv=P.ppvForce!=null?P.ppvForce:P.vent&&!P.af?100*(svCurve(pr+70,contr,rvs)-svCurve(pr-70,contr,rvs))/sv*0.9:null;
+    const trc=Math.max(1.5,Math.min(7,2+Math.max(0,P.coCrit-co)*1.4+Math.max(0,60-pam)*0.06+Math.max(0,ne+epi-0.5)*2+P.trcAdd));
+    const uo=Math.max(0,(pam<60?5:pam<65?20:Math.min(90,Math.max(25,co*10)))+P.uoAdd);
+    const def=Math.max(0,(P.coCrit-co)/P.coCrit)*2+Math.max(0,(60-pam)/20);
+    const sat=Math.min(100,P.spo2b)/100,scvo2=Math.max(20,Math.min(90,100*(sat-P.vo2/(co*P.hb*13.4))+5)),dpco2=P.dpk/co;
+    const gedi=450+vol*0.35,evlwi=7+Math.max(0,pr-P.wet)/35+sim.leaked/150+P.evlw;
+    return {ne,rvs,contr,pr,vol,sv,hr,co,pvc,pam,pas,pad,pp,spo2,ppv,trc,mottle:Math.max(0,Math.min(5,Math.round((trc-2.2)*1.3))),uo,def,vti:sv/3.14,dob,epi,avp,ci:co/P.bsa,svi:sv/P.bsa,scvo2,dpco2,gedi,evlwi,pvpi:P.pvpi};
+  };
+  sim.step=function(dt){ // dt en secondes simulées
+    while(dt>0){const h=Math.min(1,dt);dt-=h;sim.t+=h;
+      if(sim.inf>0){const r=Math.min(sim.inf,25/60*h);sim.inf-=r;sim.Vs+=r;sim.fluids+=r;}
+      const ex=sim.Vs-P.Vbase;if(ex>0&&P.leak){const l=ex*P.leak/3600*h;sim.Vs-=l;sim.leaked+=l;}
+      sim.Vs=Math.max(150,sim.Vs-P.bleed/60*h);
+      sim.neEff+=(S.ne-sim.neEff)*Math.min(1,h/120);sim.dobEff+=(S.dobu-sim.dobEff)*Math.min(1,h/150);sim.epiEff+=(S.epi-sim.epiEff)*Math.min(1,h/120);sim.avpEff+=(S.avp-sim.avpEff)*Math.min(1,h/300);
+      sim.legsEff+=((S.legs?1:0)-sim.legsEff)*Math.min(1,h/25);
+      const c=sim.calc();
+      const hrT=Math.max(55,Math.min(150,P.hr0+0.9*(70-c.pam)+(P.temp-37)*6+c.ne*10+c.dob*1.2+c.epi*40));
+      sim.hr+=(hrT-sim.hr)*Math.min(1,h/30);
+      const lt=1+6*c.def+c.epi*5+P.lacAdd;sim.lac+=(lt-sim.lac)*h/(lt>sim.lac?1500:2400);
+    }
+  };
+  sim.derived=function(){const c=sim.calc();return Object.assign(c,{lac:sim.lac,fluids:sim.fluids,t:sim.t});};
+  sim.disp=function(c){const f=sim.line.fault;let s=c.pas,d=c.pad,m=c.pam;
+    if(f==='over'){s=m+(c.pas-m)*0.5;d=m-(m-c.pad)*0.5;}else if(f==='under'){s=c.pas+0.3*c.pp;d=c.pad-0.06*c.pp;}else if(f==='low'){s+=15;d+=15;m+=15;}else if(f==='rad'){s-=22;d-=8;m-=13;}
+    return {pas:s,pad:d,pam:m};};
+  sim.bolus=function(st){sim.inf+=250;sim.lastAct=sim.t;};
+  return sim;
+}
+// ---------- interface ----------
+const fmH=(x,d=0)=>x==null||isNaN(x)?'—':(+x).toFixed(d).replace('.',',');
+function mountVent(root,ex,opt){
+  if(!document.getElementById('hemoCss')){const s=document.createElement('style');s.id='hemoCss';s.textContent=`.hlog{margin-top:8px;font-size:14.5px;color:#d6e2e5;max-height:260px;overflow:auto}.hlog p{margin:4px 0;padding:6px 8px;background:var(--panel);border-radius:8px}.hlog p:first-child{border:1px solid var(--line)}.hlog .ttag{color:var(--mut);font-size:13px;margin-right:6px}.tbtn{width:100%;min-height:42px;margin-bottom:6px;font-size:15px}.tbtn.on{background:var(--ink);color:#0b1215;border-color:var(--ink);font-weight:600}.hsum{font-size:14px;margin-top:8px}\.step{font-weight:600;color:var(--q);margin:4px 0 6px}.vbtns button:disabled,.tbtn:disabled{opacity:.45}.hclock{font:600 18px "Barlow Condensed",sans-serif;color:var(--q);margin-bottom:6px}`;document.head.appendChild(s);}
+  const sim=makeHemo(ex.P,ex.S),P=sim.P,S=sim.S,exam=!!opt.exam,lock=!!ex.lock;
+  const tools=ex.tools||['echo','exam','lac','plr','fluid','ne','wait'],has=k=>tools.includes(k);
+  const gated=()=>!!ex.look&&!st.lookDone;const st={validated:false,dxOk:false,actOk:false,dxTried:0,actTried:0,echo:[],exam:0,lacN:0,plr:null,plrN:0,bol:[],neMax:0};
+  root.innerHTML=`<div class="excard"><div class="exhead"><span class="tag">${DEV.tab}</span><h3>${ex.title}</h3></div>
+  <p>${ex.ctx}</p><p class="task"><b>Objectif.</b> ${ex.task}</p></div>
+  <div class="vent"><div class="vscreen"><div class="alarms"></div><canvas class="vcv" width="760" height="300"></canvas><div class="vvals"></div>
+    <div class="vbtns">${has('echo')?'<button data-a="echo">Échographie : mesurer l\'ITV</button>':''}${has('exam')?'<button data-a="exam">Examen clinique</button>':''}${has('plrAuto')?'<button data-a="plrAuto">Tester la précharge-dépendance (lever de jambes + ITV)</button>':''}${has('lac')?'<button data-a="lac">Lactate artériel</button>':''}${has('thermo')?'<button data-a="thermo">Thermodilution transpulmonaire</button>':''}${has('gaz')?'<button data-a="gaz">Gaz du sang veineux central</button>':''}${has('fem')?'<button data-a="fem">Pression fémorale</button>':''}${has('line')?'<button data-a="flush">Test de purge rapide</button><button data-a="cuff">Pression au brassard</button>':''}<button data-a="frz" class="frz">Figer les courbes</button></div>
+    <div class="hlog"></div></div>
+  <div class="vset"><div class="hclock"></div><div class="sethead">${ex.setTitle||'Traitements'}${lock&&!ex.setTitle?' <span class="mut">(observation seule)</span>':''}</div><div class="ctls"></div><div class="hsum mut"></div></div></div>
+  ${ex.look?'<div class="look diag"><p class="step">Étape 1 · Regardez la courbe et répondez avant toute mesure.</p></div>':''}${ex.diag?`<div class="diag dmain"${ex.look?' hidden':''}>${ex.look?'<p class="step">Étape 3 · Décidez.</p>':''}</div>`:''}
+  <div class="exfoot"><button class="primary val">${exam?'Valider cette épreuve (une seule fois)':'Vérifier'}</button><div class="res"></div></div>`;
+  const $=s=>root.querySelector(s);
+  const narrow=root.clientWidth<600,cv=$('.vcv');if(narrow){cv.width=420;cv.height=300;}
+  const ctx=cv.getContext('2d'),W=cv.width,H=cv.height,X0=34,WIN=narrow?4:6;
+  const buf=new Array(W-X0).fill(null);let par=true,filt=60,flushT=null,xPrev=-1,last=performance.now(),frozen=false,lastV=0,rt=0,ph=0,rr=60/sim.hr;
+  const stamp=()=>`<span class="ttag">T + ${Math.floor(sim.t/60)} min</span>`;
+  const log=h=>{const p=document.createElement('p');p.innerHTML=stamp()+h;$('.hlog').prepend(p);};
+  const g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+  function wave(c){ // échantillon temps réel
+    const f=ph,ecg=(P.af?0.05*Math.sin(rt*41)+0.04*Math.sin(rt*57):0.15*g(f,0.1,0.02))+1.0*g(f,0.2,0.008)-0.25*g(f,0.215,0.008)+0.3*g(f,0.45,0.04);
+    const x=(f-0.24+1)%1,sh=beatShape(x,beatParams(c,P.wave));
+    const resp=c.ppv!=null?1+c.ppv/200*Math.sin(2*Math.PI*rt/4):1;
+    const w=P.wave;let shp=sh;
+    if(w==='alt')shp*=par?1:0.5;
+    if(w==='pp')shp*=1-0.6*(0.5+0.5*Math.sin(2*Math.PI*rt/4));
+    let pa=c.pad+c.pp*resp*shp;const lf=sim.line.fault;
+    if(w==='iabp')pa+=c.pp*1.0*g(x,0.42,0.055)-c.pp*0.25*g(x,0.96,0.03);
+    if(lf==='under')pa+=0.32*c.pp*Math.exp(-x*9)*Math.sin(x*2*Math.PI*7)*(x<0.12?x/0.12:1);
+    if(lf==='low')pa+=15;if(lf==='rad')pa-=8+14*shp;
+    if(lf==='over'){filt+=(pa-filt)*0.06;pa=c.pam+(filt-c.pam)*1.25;}else filt=pa;
+    if(flushT!=null){const t=rt-flushT;if(t<0.45)pa=155;else if(t<2){const u=t-0.45,A=155-pa;
+      pa+=lf==='over'?A*Math.exp(-u/0.18):(lf==='under'?55:-50)*Math.exp(-u/(lf==='under'?0.22:0.05))*Math.sin(2*Math.PI*7*u+(lf==='under'?Math.PI/2:0));}else flushT=null;}
+    const y=(f-0.32+1)%1,pl=(y<0.18?Math.sin(y/0.18*Math.PI/2):Math.exp(-(y-0.18)*2.6))*Math.min(1,c.sv/60);
+    return [ecg,pa,pl];
+  }
+  function tick(now){
+    if(!root.isConnected)return;
+    const dt=Math.min(0.1,(now-last)/1000);last=now;
+    if(!frozen){sim.step(dt*SPD);const c=sim.calc();const n=Math.max(1,Math.round(dt/0.004)),h=dt/n;
+      for(let i=0;i<n;i++){rt+=h;ph+=h/rr;if(ph>=1){ph-=1;par=!par;rr=60/sim.hr*(P.af?0.7+Math.random()*0.6:1);}
+        const x=Math.floor(((rt%WIN)/WIN)*buf.length);buf[x]=wave(c);if(x!==xPrev){for(let k=1;k<=12;k++)buf[(x+k)%buf.length]=null;xPrev=x;}}}
+    draw();if(now-lastV>400){lastV=now;values();}
+    requestAnimationFrame(tick);
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);ctx.font='12px Barlow,sans-serif';
+    const hE=H*0.24,hA=H*0.56,hS=H-hE-hA,pmin=20,pmax=145;
+    const yE=v=>hE*0.62-v*hE*0.45,yA=p=>hE+hA-6-((Math.min(pmax,Math.max(pmin,p))-pmin)/(pmax-pmin))*(hA-16),yS=v=>hE+hA+hS-6-v*(hS-20);
+    ctx.strokeStyle='rgba(147,168,175,.12)';ctx.lineWidth=1;[40,80,120].forEach(p=>{ctx.beginPath();ctx.moveTo(X0,yA(p));ctx.lineTo(W,yA(p));ctx.stroke();ctx.fillStyle='#93a8af';ctx.fillText(p,2,yA(p)+4);});
+    ctx.strokeStyle='rgba(255,90,78,.5)';ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X0,yA(65));ctx.lineTo(W,yA(65));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(255,90,78,.8)';ctx.fillText('65',2,yA(65)+4);
+    ctx.fillStyle='#5fe0a6';ctx.fillText(P.af?'ECG II (FA)':'ECG II',X0+4,13);ctx.fillStyle='#ff6b5e';ctx.fillText('PA (mmHg)',X0+4,hE+13);ctx.fillStyle='#4fd8ea';ctx.fillText('Pléthysmographie',X0+4,hE+hA+13);
+    const tr=(i,f,col)=>{ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();let pen=false;for(let x=0;x<buf.length;x++){const s=buf[x];if(!s){pen=false;continue;}const y=f(s[i]);if(!pen){ctx.moveTo(X0+x,y);pen=true;}else ctx.lineTo(X0+x,y);}ctx.stroke();};
+    tr(0,yE,'#5fe0a6');tr(1,yA,'#ff6b5e');tr(2,yS,'#4fd8ea');
+    if(frozen){ctx.fillStyle='#e9f1f3';ctx.fillText('Courbes figées',W-110,14);}
+  }
+  function values(){
+    const c=Object.assign(sim.derived(),sim.disp(sim.derived())),cell=(l,v,u,k)=>`<div${k?` class="${k}"`:''}><small>${l}</small>${v}<em>${u}</em></div>`;
+    $('.vvals').innerHTML=cell('FC',fmH(c.hr),'/min','s')+cell('PA (mmHg)',fmH(c.pas)+'/'+fmH(c.pad),'','r')+cell('PAM',fmH(c.pam),'mmHg','r')+cell('SpO₂',fmH(c.spo2),'%','q')
+      +(P.cvc?cell('PVC',fmH(c.pvc),'mmHg','v'):'')+(P.ppv?cell('VPP',ex.ppvShown!=null?fmH(ex.ppvShown):P.vent&&!P.af?fmH(c.ppv):'—','%','p'):'')+(P.coMon?cell('IC',fmH(c.ci,1),'L/min/m²','q'):'')+(P.wave==='iabp'?cell('Augm. diast.',fmH(c.pad+c.pp*0.9),'mmHg','r'):'')+cell('Temp.',fmH(P.temp,1),'°C','');
+    const al=[];if(c.pam<65)al.push('PAM basse');if(c.spo2<90)al.push('SpO₂ basse');if(c.hr>130)al.push('Tachycardie');
+    $('.alarms').innerHTML=al.map(a=>`<span>${a}</span>`).join('');
+    $('.hclock').textContent=`T + ${Math.floor(sim.t/60)} min`;
+    $('.hsum').innerHTML=`Remplissage reçu ici : ${Math.round(sim.fluids)} mL${sim.inf>0?` (bolus en cours : ${Math.round(sim.inf)} mL restants)`:''}<br>Noradrénaline : ${fmH(S.ne,2)} µg/kg/min (base)${S.dobu?` · dobutamine ${fmH(S.dobu,1)} µg/kg/min`:''}${S.epi?` · adrénaline ${fmH(S.epi,2)} µg/kg/min`:''}${S.avp?` · vasopressine ${fmH(S.avp,2)} U/min`:''}${S.hc?' · hydrocortisone':''}${Math.abs(sim.neEff-S.ne)>0.02?' · effet en cours d\'installation':''}<br>Position : ${S.legs?'jambes levées, tronc à plat':'demi-assis à 45°'}`;
+  }
+  function ctls(){
+    const b=$('.ctls'),dis=(lock||gated())?'disabled':'';
+    b.innerHTML=(has('ne')?`<div class="stp" data-k="ne"><span class="sl">NAD</span><button data-d="-1" ${dis} aria-label="Diminuer la noradrénaline">−</button><output>${fmH(S.ne,2)}</output><button data-d="1" ${dis} aria-label="Augmenter la noradrénaline">+</button></div><p class="mut small" style="margin:0 0 8px">Noradrénaline en µg/kg/min de base, pas de 0,05</p>`:'')
+      +[['dobu','DOBU','dobutamine',2.5,20,'µg/kg/min, pas de 2,5',1],['epi','ADR','adrénaline',0.05,1,'µg/kg/min, pas de 0,05',2],['avp','AVP','vasopressine',0.01,0.04,'U/min, pas de 0,01',2]].filter(d=>has(d[0])).map(d=>`<div class="stp" data-k="${d[0]}" data-s="${d[3]}" data-m="${d[4]}"><span class="sl">${d[1]}</span><button data-d="-1" ${dis} aria-label="Diminuer la ${d[2]}">−</button><output>${fmH(S[d[0]],d[6])}</output><button data-d="1" ${dis} aria-label="Augmenter la ${d[2]}">+</button></div><p class="mut small" style="margin:0 0 8px">${d[2][0].toUpperCase()+d[2].slice(1)} en ${d[5]}</p>`).join('')
+      +(has('hc')?`<button class="tbtn ${S.hc?'on':''}" data-t="hc" ${dis}>${S.hc?'Hydrocortisone 200 mg/j débutée':'Débuter l\'hydrocortisone 200 mg/j'}</button>`:'')
+      +(has('fluid')?`<button class="tbtn" data-t="bol" ${dis}>Bolus de 250 mL de cristalloïde balancé</button>`:'')
+      +(has('plr')?`<button class="tbtn ${S.legs?'on':''}" data-t="plr" ${dis}>${S.legs?'Remettre en position demi-assise':'Lever de jambes passif'}</button>`:'')
+      +(has('line')?`<button class="tbtn" data-t="purge">Purger la ligne (bulle, caillot), vérifier la poche à 300 mmHg</button><button class="tbtn" data-t="tube">Raccourcir la ligne : tubulure courte et rigide</button><button class="tbtn" data-t="level">Replacer le capteur au niveau de l'oreillette droite</button><button class="tbtn" data-t="zero">Refaire le zéro</button>`:'')+(has('wait')?`<button class="tbtn" data-t="wait">Avancer de 10 minutes</button>`:'')+(has('wait1h')?`<button class="tbtn" data-t="wait1h">Avancer d'une heure</button>`:'');
+    b.querySelectorAll('.stp button').forEach(x=>x.onclick=()=>{if(st.validated&&exam)return;const p=x.parentNode,k=p.dataset.k;if(k==='ne'){S.ne=Math.max(0,Math.min(2,+(S.ne+0.05*x.dataset.d).toFixed(2)));st.neMax=Math.max(st.neMax,S.ne);}else{S[k]=Math.max(0,Math.min(+p.dataset.m,+(S[k]+(+p.dataset.s)*x.dataset.d).toFixed(3)));st[k+'Max']=Math.max(st[k+'Max']||0,S[k]);}sim.lastAct=sim.t;ctls();values();});
+    b.querySelectorAll('.tbtn').forEach(x=>x.onclick=()=>{if(st.validated&&exam)return;const t=x.dataset.t;
+      const fx={purge:'over',tube:'under',level:'low'};
+      if(t in fx||t==='zero'){st.lineActs=(st.lineActs||0)+1;if(sim.line.fault&&fx[t]===sim.line.fault){sim.line.fault=null;st.fixed=true;log({purge:'Ligne purgée : une petite bulle chassée, poche regonflée. La courbe retrouve son incisure dicrote.',tube:'Prolongateur retiré, tubulure courte et rigide : les oscillations disparaissent.',level:"Capteur remonté au niveau de l'oreillette droite et zéro refait : les valeurs baissent de 15 mmHg."}[t]);}
+        else{st.wrongFix=(st.wrongFix||0)+1;log(t==='zero'?"Zéro refait à l'air : les valeurs ne changent pas.":'Action faite : la courbe ne change pas.');}values();return;}
+      if(t==='bol'){const lb=st.bol.length?st.bol[st.bol.length-1].t:-1e9,tested=st.plr&&st.plr.t>lb?(st.plr.pos?'pos':'neg'):'none';st.bol.push({t:sim.t,tested});sim.bolus();log(`Bolus de 250 mL de cristalloïde balancé débuté (sur 10 minutes)${tested==='none'?', sans test de précharge-dépendance depuis le dernier bolus':tested==='neg'?', alors que le dernier test était négatif':''}.`);}
+      else if(t==='plr'){S.legs=!S.legs;log(S.legs?'Lever de jambes passif : tronc mis à plat, jambes levées à 45°. L\'effet maximal survient en 30 à 90 secondes.':'Retour en position demi-assise.');}
+      else if(t==='wait'){frozen=false;sim.step(600);log('10 minutes plus tard.');}else if(t==='wait1h'){frozen=false;sim.step(3600);log('Une heure plus tard.');}else if(t==='hc'){if(!S.hc){S.hc=true;sim.hcT=sim.t;log('Hydrocortisone 200 mg/j débutée (50 mg toutes les 6 heures). Son effet sur la réponse aux vasopresseurs s\'installe en quelques heures.');}}
+      ctls();values();});
+  }
+  function echo(){
+    const c=sim.calc(),legsUp=S.legs&&sim.legsEff>0.85,trans=S.legs&&!legsUp;
+    const vg=P.rv&&c.contr>=0.7?'contraction normale, petite cavité comprimée par le VD':c.contr<0.7?`altérée, FEVG estimée à ${Math.round(60*c.contr/5)*5} %`:sim.Vs<560&&c.contr>=1?'hyperkinétique, petite cavité (contact des parois en fin de systole)':'contraction normale';
+    const vd=P.obs>0.3?'Collapsus diastolique de l\'OD et du VD':(P.rvDil||P.rv)?`VD dilaté (VD/VG ${fmH(P.rv?Math.min(1.6,1.0+Math.max(0,c.vol-P.rvThr)/800+0.15):1.1,1)}), septum paradoxal, TAPSE 12 mm`:'VD non dilaté';
+    const peri=P.obs>0.3?'épanchement péricardique circonférentiel abondant':'péricarde sec';
+    const dv=Math.round(Math.min(27,8+c.pvc*1.0)),vci=`VCI ${dv} mm, ${c.pvc<7?'variabilité respiratoire marquée':c.pvc<12?'variabilité modérée':'sans variabilité'}`;
+    const bl=(c.pr>P.wet||P.blines||sim.leaked>500)?'lignes B bilatérales':'profil A, sans lignes B';
+    const rec={t:sim.t,vti:c.vti,legs:legsUp};st.echo.push(rec);
+    let txt=`<b>Échographie</b> (${legsUp?'jambes levées':S.legs?'jambes en cours d\'élévation':'demi-assis'}) : ITV sous-aortique <b>${fmH(c.vti,1)} cm</b>. VG : ${vg}. ${vd}, ${peri}. ${vci}. Poumons : ${bl}.`;
+    if(trans)txt+=' <span class="warn">Mesure trop précoce : attendez l\'effet maximal du lever de jambes.</span>';
+    if(legsUp){const lb=st.bol.length?st.bol[st.bol.length-1].t+600:-1e9;const base=[...st.echo].reverse().find(e=>!e.legs&&e!==rec&&e.t>=lb&&sim.t-e.t<1200);
+      if(base){const d=(c.vti/base.vti-1)*100;st.plr={t:sim.t,d,pos:d>=10};st.plrN++;txt+=` <br>Par rapport à la mesure de base (${fmH(base.vti,1)} cm) : <b>${d>=0?'+':''}${fmH(d)} %</b>.`;}
+      else txt+=' <span class="warn">Pas de mesure de base récente en position demi-assise (après le dernier bolus) : la variation ne peut pas être calculée.</span>';}
+    log(txt);
+  }
+  function examen(){const c=sim.calc();st.exam++;const cold=c.trc>3.2;
+    log(`<b>Examen</b> : temps de recoloration cutanée <b>${fmH(c.trc)} s</b>, score de marbrures ${c.mottle}${c.mottle?' ('+['','petite zone au centre des genoux','zone de la taille d\'une pièce au genou','jusqu\'au bord supérieur de la rotule','jusqu\'au milieu de la cuisse','jusqu\'au pli de l\'aine'][c.mottle]+')':''}, extrémités ${cold?'froides':'chaudes'}. ${c.pam<55?'Patient confus. ':'Conscience normale. '}Diurèse de la dernière heure : ${fmH(c.uo)} mL.${P.examAdd?' '+P.examAdd:''}`);}
+  root.querySelectorAll('.vbtns button').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+    if(a==='fem'){const c=sim.calc();st.fem=(st.fem||0)+1;log(`<b>Pression artérielle fémorale</b> : ${fmH(c.pas)}/${fmH(c.pad)} mmHg, PAM <b>${fmH(c.pam)} mmHg</b>.`);}else if(a==='thermo'){const c=sim.calc();st.thermo=(st.thermo||0)+1;log(`<b>Thermodilution transpulmonaire</b> : IC <b>${fmH(c.ci,1)} L/min/m²</b>, VES indexé ${fmH(c.svi)} mL/m², volume télédiastolique global indexé <b>${fmH(c.gedi)} mL/m²</b>, eau pulmonaire extravasculaire indexée <b>${fmH(c.evlwi)} mL/kg</b>, indice de perméabilité vasculaire pulmonaire ${fmH(c.pvpi,1)}.`);}
+    else if(a==='gaz'){const c=sim.calc();st.gaz=(st.gaz||0)+1;log(`<b>Gaz du sang veineux central</b> : ScvO₂ <b>${fmH(c.scvo2)} %</b>, écart veino-artériel de CO₂ <b>${fmH(c.dpco2,1)} mmHg</b>, lactate ${fmH(sim.lac,1)} mmol/L.`);}
+    else if(a==='flush'){flushT=rt;st.flush=(st.flush||0)+1;log('<b>Test de purge rapide</b> : regardez la courbe juste après le créneau (figez-la si besoin).');}else if(a==='cuff'){const c=sim.calc(),e=()=>Math.round(Math.random()*4-2);st.cuff=(st.cuff||0)+1;log(`<b>Pression au brassard</b> : ${fmH(c.pas+e())}/${fmH(c.pad+e())} mmHg, PAM ${fmH(c.pam+e())} mmHg.`);}else if(a==='plrAuto'){if(st.plrBusy)return;st.plrBusy=true;b.disabled=true;echo();S.legs=true;log('Lever de jambes passif : tronc à plat, jambes levées à 45°…');setTimeout(()=>{sim.step(90);echo();S.legs=false;sim.step(30);st.plrBusy=false;b.disabled=false;values();},2500);}else if(a==='echo')echo();else if(a==='exam')examen();else if(a==='lac'){st.lacN++;log(`<b>Lactate artériel</b> : ${fmH(sim.lac,1)} mmol/L.`);}
+    else{frozen=!frozen;b.textContent=frozen?'Reprendre le défilement':'Figer les courbes';last=performance.now();}});
+  const ask=(box,key,okKey,title,opts,why,hint,after,onOk)=>{
+      const div=document.createElement('div');div.className='dq';div.innerHTML=`<p class="dqt">${title}</p><div class="choices"></div><div class="fb"></div>`;box.appendChild(div);
+      shuffle(opts.slice()).forEach(o=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>{
+        if(st[okKey]||(exam&&div.dataset.done))return;st[key]++;div.dataset.done=1;b.classList.add(o[1]?'ok':'ko');
+        if(o[1]){st[okKey]=true;onOk&&onOk();if(!exam)div.querySelector('.fb').innerHTML='<span class="ok-t">Oui.</span> '+(why||'');after&&after();}
+        else if(!exam){div.querySelector('.fb').innerHTML=`<span class="ko-t">Non.</span> ${hint||''}`;delete div.dataset.done;}
+        else after&&after();};div.querySelector('.choices').appendChild(b);});};
+  const startDiag=()=>{if(!ex.diag)return;const D=ex.diag,box=$('.dmain');box.hidden=false;
+    ask(box,'dxTried','dxOk',D.q1,D.dx,D.why,D.hint,D.act?()=>ask(box,'actTried','actOk',D.q2,D.act,D.why2,D.hint2,null):null,D.after?()=>D.after(sim,log,st):null);};
+  if(ex.look){const L=ex.look;ask($('.look'),'lookTried','lookOk',L.q||'Que montre la courbe de pression ?',L.o,L.why,L.hint||"Regardez la montée systolique, la pression pulsée, la diastolique, l'incisure et les variations d'un battement à l'autre.",()=>{st.lookDone=true;
+      const p=document.createElement('p');p.className='step';p.textContent=ex.step2||'Étape 2 · Confirmez par les mesures (boutons sous le moniteur maintenant actifs).';$('.look').appendChild(p);gate();ctls();startDiag();});}
+  else startDiag();
+  $('.val').onclick=()=>{
+    if(exam&&st.validated)return;
+    const m=sim.derived();let c=ex.check(S,m,st,sim);if(ex.look)c=[{label:'Aspect de la courbe identifié',ok:!!st.lookOk}].concat(c);
+    if(!lock&&!ex.noWait){if(S.legs)c=[{label:'Remettez le patient en position demi-assise avant de juger',ok:false}].concat(c);else if(sim.inf>0)c=[{label:'Un bolus est en cours : attendez la fin du remplissage',ok:false}].concat(c);
+      else if(sim.t-sim.lastAct<300)c=[{label:'Laissez passer au moins 5 minutes après la dernière action (bouton « Avancer de 10 minutes »)',ok:false}].concat(c);}
+    const ok=c.every(x=>x.ok);
+    if(exam){st.validated=true;root.classList.add('done');$('.val').disabled=true;$('.res').innerHTML='<p class="mut">Épreuve enregistrée. Le détail sera affiché à la fin de l\'examen.</p>';opt.onDone(ok,c,ex);return;}
+    $('.res').innerHTML=`<ul class="crit">${c.map(x=>`<li class="${x.ok?'ok':'ko'}">${x.ok?'✓':'✗'} ${x.label}</li>`).join('')}</ul>`+(ok?`<div class="debrief"><b>Objectif atteint.</b> ${typeof ex.debrief==='function'?ex.debrief(m,st):ex.debrief}</div>`:'<p class="mut">Ajustez puis vérifiez à nouveau.</p>');
+    if(ok)opt.onDone(true,c,ex);
+  };
+  function gate(){root.querySelectorAll('.vbtns button:not(.frz)').forEach(b=>{b.disabled=gated();b.title=gated()?'Répondez d\'abord à la question sur la courbe':'';});}
+  sim.step(60);gate();ctls();values();if(ex.intro)log(ex.intro);requestAnimationFrame(t=>{last=t;tick(t);});
+}
+
+const DEV=Object.assign({tab:'Au respirateur',how:"Un patient à régler : le respirateur vérifie si l'objectif est atteint.",ex:"l'exercice au respirateur",ep:'épreuve au respirateur',eps:'épreuves au respirateur',link:'../../ventilation/',linkTxt:'ouvrir le simulateur de ventilation complet'},(typeof MOD!=='undefined'&&MOD.dev)||{});
+// ===== Parcours : progression, cours, quiz, examen, attestation =====
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='simicu-formation',QUIZ_N=7,QUIZ_PASS=0.7,EXAM_PER_CH=4,EXAM_PASS=0.8,LOCK_MS=24*3600e3;
+let store={};try{store=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+store.modules=store.modules||{};
+const prog=store.modules[MOD.id]=store.modules[MOD.id]||{ch:{},exam:{tries:[]}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}};
+const chP=id=>prog.ch[id]=prog.ch[id]||{read:false,sim:false,quiz:0};
+const chDone=id=>{const c=chP(id);return c.read&&c.sim&&c.quiz>=QUIZ_PASS;};
+const chOpen=i=>i===0||chDone(CH[i-1].id);
+const allDone=()=>CH.every(c=>chDone(c.id));
+const passed=()=>prog.exam.passed;
+function examLock(){const t=prog.exam.tries;if(t.length<2)return 0;const a=t[t.length-1],b=t[t.length-2];
+  if(!a.pass&&!b.pass&&Date.now()-a.at<LOCK_MS)return a.at+LOCK_MS;return 0;}
+
+const V=document.getElementById('view'),SIDE=document.getElementById('side');
+function pct(){let n=0;CH.forEach(c=>{const p=chP(c.id);n+=(p.read?1:0)+(p.sim?1:0)+(p.quiz>=QUIZ_PASS?1:0);});return Math.round(100*(n+(passed()?3:0))/(CH.length*3+3));}
+function sidebar(cur){
+  const li=(id,label,state,on,href)=>`<li class="${state}${cur===id?' cur':''}"><a href="${href}" ${on?'':'aria-disabled="true" tabindex="-1"'}>${label}</a></li>`;
+  SIDE.innerHTML=`<div class="pbar"><span style="width:${pct()}%"></span></div><p class="mut small">Progression ${pct()} %</p>
+  <ol class="toc">${li('home','Présentation','',true,'#')}${CH.map((c,i)=>li(c.id,`${i+1}. ${c.t}`,chDone(c.id)?'done':chOpen(i)?'open':'lock',chOpen(i),'#'+c.id)).join('')}
+  ${li('exam','Examen du module',passed()?'done':allDone()?'open':'lock',allDone(),'#exam')}${li('cert','Attestation',passed()?'open':'lock',!!passed(),'#cert')}</ol>`;
+}
+function go(h){location.hash=h;}
+window.addEventListener('hashchange',route);
+function route(){
+  const h=location.hash.slice(1),[id,step]=h.split('/');window.scrollTo(0,0);
+  document.body.classList.toggle('inch',!!id&&id!=='home');
+  const i=CH.findIndex(c=>c.id===id);
+  if(i>=0&&chOpen(i))return chapter(i,step);
+  if(id==='exam'&&allDone())return exam();
+  if(id==='cert'&&passed())return cert();
+  home();
+}
+
+function home(){
+  sidebar('home');
+  const btn=(i)=>{const c=CH[i],p=chP(c.id);const s=chDone(c.id)?'Terminé':!chOpen(i)?'Verrouillé':p.read||p.sim||p.quiz?'En cours':'À faire';
+    return `<a class="chcard ${chOpen(i)?'':'locked'}" ${chOpen(i)?`href="#${c.id}"`:''}><span class="num">${i+1}</span><span><b>${c.t}</b><small>${c.goal}</small></span>
+    <span class="steps3"><i class="${p.read?'y':''}">Cours</i><i class="${p.sim?'y':''}">Exercice</i><i class="${p.quiz>=QUIZ_PASS?'y':''}">Quiz ${p.quiz?Math.round(p.quiz*100)+' %':''}</i></span><span class="st">${s}</span></a>`;};
+  const lock=examLock();
+  V.innerHTML=`<h1>${MOD.title} <span class="lvl">Niveau ${MOD.level}</span></h1><p class="lede">${MOD.intro}</p>
+  <div class="howto"><div><b>1. Cours</b><span>Dix minutes de lecture, les repères à retenir.</span></div><div><b>2. ${DEV.tab}</b><span>${DEV.how}</span></div><div><b>3. Quiz</b><span>${QUIZ_N} questions tirées au hasard, ${Math.round(QUIZ_PASS*100)} % pour passer au chapitre suivant.</span></div></div>
+  <h2>Chapitres</h2><div class="chlist">${CH.map((c,i)=>btn(i)).join('')}
+  <a class="chcard ${allDone()?'':'locked'}" ${allDone()?'href="#exam"':''}><span class="num">✓</span><span><b>Examen du module</b><small>${CH.length*EXAM_PER_CH} questions sur tout le module et 2 ${DEV.eps} · ${Math.round(EXAM_PASS*100)} % pour valider · 2 tentatives, puis 24 heures d'attente</small></span><span class="st">${passed()?'Validé':lock?'Disponible le '+new Date(lock).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):allDone()?'Disponible':'Verrouillé'}</span></a></div>
+  <details class="refs"><summary>Références</summary><ul>${MOD.refs.map(r=>`<li>${r}</li>`).join('')}</ul></details>
+  <div class="saverow"><p class="mut small">La progression est enregistrée dans ce navigateur, sur cet appareil. Pour changer d'appareil, sauvegardez-la dans un fichier puis importez-la.</p>
+  <button id="bExp">Sauvegarder ma progression</button><label class="btn">Importer une progression<input type="file" id="bImp" accept="application/json" hidden></label></div>`;
+  document.getElementById('bExp').onclick=exportProg;document.getElementById('bImp').onchange=importProg;
+}
+function exportProg(){const b=new Blob([JSON.stringify(store,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sim-icu-progression.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function importProg(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const o=JSON.parse(t);if(!o.modules)throw 0;localStorage.setItem(KEY,JSON.stringify(o));location.reload();}catch(x){alertBox('Ce fichier ne contient pas de progression SIM-ICU.');}});}
+function alertBox(m){const d=document.createElement('p');d.className='ko-t';d.textContent=m;V.appendChild(d);}
+
+function chapter(i,step){
+  const c=CH[i],p=chP(c.id);step=step||(!p.read?'cours':!p.sim?'ex':'quiz');sidebar(c.id);
+  const tab=(k,l,y)=>`<a href="#${c.id}/${k}" class="${step===k?'on':''}">${y?'✓ ':''}${l}</a>`;
+  V.innerHTML=`<p class="kick">Chapitre ${i+1} sur ${CH.length}</p><h1>${c.t}</h1><nav class="ctabs">${tab('cours','Cours',p.read)}${tab('ex',DEV.tab,p.sim)}${tab('quiz','Quiz',p.quiz>=QUIZ_PASS)}</nav><div id="cbody"></div>`;
+  const B=document.getElementById('cbody');
+  if(step==='cours'){const rf=c.refs&&c.refs.length?c.refs:MOD.refs;B.innerHTML=`<article class="cours">${c.html}<section class="crefs"><h4>Références</h4>${c.refs&&c.refs.length?'':'<p class="mut">Références du module :</p>'}<ol>${rf.map(r=>`<li>${r}</li>`).join('')}</ol></section></article><button class="primary" id="bRead">J'ai lu : passer à l'exercice</button>`;
+    document.getElementById('bRead').onclick=()=>{p.read=true;save();go(c.id+'/ex');};}
+  else if(step==='ex'){B.innerHTML=`<div id="vent"></div><p class="mut small">Pour aller plus loin en dehors du parcours : <a href="${DEV.link}">${DEV.linkTxt}</a>.</p><div id="next"></div>`;
+    const ex0=EX[c.id](false),list=Array.isArray(ex0)?ex0:[ex0];let n=0;
+    const mountNext=()=>{const box=document.getElementById('vent');box.innerHTML='';if(list.length>1)box.insertAdjacentHTML('beforebegin','');
+      const hold=document.createElement('div');box.appendChild(hold);if(list.length>1)hold.insertAdjacentHTML('beforebegin',`<p class="kick">Cas ${n+1} sur ${list.length}</p>`);
+      mountVent(hold,list[n],{onDone(){n++;if(n<list.length){document.getElementById('next').innerHTML='<button class="primary" id="bCase">Cas suivant</button>';document.getElementById('bCase').onclick=()=>{document.getElementById('next').innerHTML='';mountNext();window.scrollTo(0,0);};return;}
+        p.sim=true;save();sidebar(c.id);document.getElementById('next').innerHTML=`<a class="primary btn" href="#${c.id}/quiz">Passer au quiz</a>`;}});};
+    mountNext();}
+  else quiz(i,B);
+}
+
+function qButtons(box,q,onPick){
+  const opts=shuffle(q.o.map((o,k)=>({t:o[0],ok:!!o[1],k})));
+  box.innerHTML=`<p class="qq">${q.q}</p><div class="choices">${opts.map((o,j)=>`<button data-j="${j}">${esc(o.t)}</button>`).join('')}</div><div class="fb"></div>`;
+  box.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>onPick(opts[+b.dataset.j],b,opts));
+}
+function quiz(i,B){
+  const c=CH[i],p=chP(c.id),qs=shuffle(QB.filter(q=>q.c===c.id)).slice(0,QUIZ_N);let k=0,good=0;
+  function show(){
+    if(k>=qs.length){const r=good/qs.length,ok=r>=QUIZ_PASS;if(r>p.quiz)p.quiz=r;save();sidebar(c.id);
+      const nx=CH[i+1];
+      B.innerHTML=`<div class="score ${ok?'ok':'ko'}"><b>${good} / ${qs.length}</b> · ${Math.round(r*100)} %</div><p>${ok?(nx?'Chapitre validé : le chapitre suivant est ouvert.':'Dernier chapitre validé.'):`Il faut ${Math.round(QUIZ_PASS*100)} % pour valider. Relisez le cours si besoin, puis recommencez : les questions changent.`}</p>
+      ${!p.sim||!p.read?'<p class="ko-t">Pour terminer le chapitre, il reste '+(!p.read?'le cours':'')+(!p.read&&!p.sim?' et ':'')+(!p.sim?DEV.ex:'')+'.</p>':''}
+      <div class="row"><button id="bAgain">Recommencer le quiz</button>${chDone(c.id)?(nx?`<a class="primary btn" href="#${nx.id}">Chapitre suivant</a>`:allDone()?`<a class="primary btn" href="#exam">Aller à l'examen</a>`:''):''}</div>`;
+      document.getElementById('bAgain').onclick=()=>quiz(i,B);return;}
+    const q=qs[k];B.innerHTML=`<p class="kick">Question ${k+1} sur ${qs.length}</p><div class="qbox"></div><div class="row"><button class="primary" id="bNext" hidden>Question suivante</button></div>`;
+    const box=B.querySelector('.qbox');let done=false;
+    qButtons(box,q,(o,b,opts)=>{if(done)return;done=true;if(o.ok)good++;
+      box.querySelectorAll('.choices button').forEach((x,j)=>{if(opts[j].ok)x.classList.add('ok');});if(!o.ok)b.classList.add('ko');
+      box.querySelector('.fb').innerHTML=`<p>${o.ok?'<span class="ok-t">Exact.</span>':'<span class="ko-t">Non.</span>'} ${q.e}</p>`;
+      const n=document.getElementById('bNext');n.hidden=false;n.textContent=k+1<qs.length?'Question suivante':'Voir le résultat';n.onclick=()=>{k++;show();};});
+  }
+  show();
+}
+
+function exam(){
+  sidebar('exam');const lock=examLock();
+  if(passed()){V.innerHTML=`<h1>Examen du module</h1><p>Module validé le ${new Date(passed().at).toLocaleDateString('fr-FR')} avec ${passed().score} / ${passed().total}.</p><p><a class="primary btn" href="#cert">Voir l'attestation</a></p><p class="mut small">Vous pouvez repasser l'examen pour vous entraîner ; le résultat validé est conservé.</p><button id="bRe">Repasser l'examen</button>`;
+    document.getElementById('bRe').onclick=()=>runExam();return;}
+  if(lock){V.innerHTML=`<h1>Examen du module</h1><p>Deux tentatives non validées : prochaine tentative possible le <b>${new Date(lock).toLocaleString('fr-FR',{dateStyle:'full',timeStyle:'short'})}</b>.</p><p>D'ici là, reprenez les chapitres et les quiz.</p>`;return;}
+  const n=prog.exam.tries.length;
+  V.innerHTML=`<h1>Examen du module</h1><ul class="rules"><li>${CH.length*EXAM_PER_CH} questions tirées au hasard (${EXAM_PER_CH} par chapitre), puis 2 ${DEV.eps}.</li><li>Une seule réponse par question. Les corrections ne s'affichent qu'à la fin.</li><li>Il faut ${Math.round(EXAM_PASS*100)} % du total (questions et épreuves comptent chacune 1 point).</li><li>Après deux tentatives non validées, l'examen se rouvre 24 heures plus tard.</li></ul>
+  <p class="mut">${n?`Tentatives déjà faites : ${n}.`:''}</p><button class="primary" id="bGo">Commencer l'examen</button>`;
+  document.getElementById('bGo').onclick=()=>runExam();
+}
+function runExam(){
+  const qs=[];CH.forEach(c=>qs.push(...shuffle(QB.filter(q=>q.c===c.id)).slice(0,EXAM_PER_CH)));shuffle(qs);
+  const exs=shuffle(EXAM_EX.slice()).slice(0,2).map(id=>EX[id](true));
+  const ans=[],sims=[];let k=0;
+  function show(){
+    if(k<qs.length){const q=qs[k];V.innerHTML=`<p class="kick">Examen · question ${k+1} sur ${qs.length}</p><div class="pbar thin"><span style="width:${100*k/(qs.length+2)}%"></span></div><div class="qbox"></div>`;
+      qButtons(V.querySelector('.qbox'),q,(o,b,opts)=>{ans.push({q,o,opts});k++;show();});return;}
+    const j=k-qs.length;
+    if(j<exs.length){V.innerHTML=`<p class="kick">Examen · ${DEV.ep} ${j+1} sur ${exs.length}</p><div class="pbar thin"><span style="width:${100*k/(qs.length+2)}%"></span></div><div id="vent"></div><div id="next"></div>`;
+      mountVent(document.getElementById('vent'),exs[j],{exam:true,onDone(ok,crit,ex){sims.push({ok,crit,ex});document.getElementById('next').innerHTML='<button class="primary" id="bN">Continuer</button>';document.getElementById('bN').onclick=()=>{k++;show();};}});return;}
+    finish();
+  }
+  function finish(){
+    const sq=ans.filter(a=>a.o.ok).length,ss=sims.filter(s=>s.ok).length,tot=qs.length+sims.length,sc=sq+ss,ok=sc/tot>=EXAM_PASS-1e-9;
+    const t={at:Date.now(),score:sc,total:tot,pass:ok};prog.exam.tries.push(t);if(ok&&!passed())prog.exam.passed=t;save();sidebar('exam');
+    V.innerHTML=`<h1>Résultat de l'examen</h1><div class="score ${ok?'ok':'ko'}"><b>${sc} / ${tot}</b> · ${Math.round(100*sc/tot)} % · ${ok?'module validé':'non validé'}</div>
+    <p>Questions : ${sq} / ${qs.length} · ${DEV.eps} : ${ss} / ${sims.length}.</p>
+    ${ok?'<p><a class="primary btn" href="#cert">Obtenir l\'attestation</a></p>':`<p>Il fallait ${Math.ceil(EXAM_PASS*tot)} points. ${examLock()?'Prochaine tentative dans 24 heures.':'Vous pouvez faire une autre tentative.'}</p>`}
+    <h2>Correction</h2><ol class="review">${ans.map(a=>`<li class="${a.o.ok?'ok':'ko'}"><p class="qq">${a.q.q}</p><p>${a.o.ok?'✓':'✗'} Votre réponse : ${esc(a.o.t)}${a.o.ok?'':`<br>Réponse attendue : <b>${esc(a.opts.find(x=>x.ok).t)}</b>`}</p><p class="mut">${a.q.e}</p></li>`).join('')}
+    ${sims.map(s=>`<li class="${s.ok?'ok':'ko'}"><p class="qq">Épreuve : ${s.ex.title}</p><ul class="crit">${s.crit.map(x=>`<li class="${x.ok?'ok':'ko'}">${x.ok?'✓':'✗'} ${x.label}</li>`).join('')}</ul><p class="mut">${s.ex.debrief}</p></li>`).join('')}</ol>`;
+  }
+  show();
+}
+
+function cert(){
+  sidebar('cert');const p=passed();const nm=prog.name||'';
+  const code=(s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(36).toUpperCase().padStart(7,'0');});
+  V.innerHTML=`<h1>Attestation</h1><p class="noprint"><label>Nom et prénom <input id="nm" value="${esc(nm)}" autocomplete="name"></label> <button class="primary" id="bPr">Imprimer ou enregistrer en PDF</button></p>
+  <div class="cert"><img src="../../logo-sim-icu.svg" alt="SIM-ICU" class="clogo"><p class="ct">Attestation de réussite</p><p>Ce document atteste que</p><p class="cn" id="cn">${esc(nm)||'…'}</p>
+  <p>a validé le module</p><p class="cm">${MOD.title} · niveau ${MOD.level}</p><p>de la formation SIM-ICU pour les internes de DES de médecine intensive-réanimation,</p>
+  <p>le ${new Date(p.at).toLocaleDateString('fr-FR',{dateStyle:'long'})}, avec un score de ${p.score} / ${p.total} (${Math.round(100*p.score/p.total)} %, seuil ${Math.round(EXAM_PASS*100)} %).</p>
+  <p class="mut small" id="cc"></p><p class="mut small">Attestation déclarative : la progression est enregistrée sur l'appareil de l'apprenant et n'est pas vérifiée par un serveur.</p></div>`;
+  const upd=()=>{const v=document.getElementById('nm').value.trim();prog.name=v;save();document.getElementById('cn').textContent=v||'…';document.getElementById('cc').textContent='Code : '+code(v+'|'+MOD.id+'|'+p.at+'|'+p.score);};
+  document.getElementById('nm').oninput=upd;document.getElementById('bPr').onclick=()=>window.print();upd();
+}
+route();
+
+}
+</script>
+</body>
+</html>
